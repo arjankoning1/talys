@@ -97,6 +97,11 @@ Changed multiple.f90 for this, before we go into Ex,J,Pi loops
 we first determine the insignificant contributions. Later corrected
 by GuySten and Claude.
 
+- October 11 2026
+
+Added optical model parameters for light nuclides, i.e. Li-F, in 
+structure/optical/neutron.
+
 - October 29 2026
 
 Changed many 'stop' statement into 'stop 1' so there is an exit code
@@ -109,10 +114,15 @@ it had the L=1 column printed.
 
 - November 17
 
-Repalced all deformation lengths (delta) by deformation parameters (beta)
-in talys/strudture/deformation. Also now read deformation parameters 
+Replaced all deformation lengths (delta) by deformation parameters (beta)
+in talys/structure/deformation. Also now read deformation parameters 
 connected to RIPL OMP for actinides in case that is selected.
 
 - November 18
 
 Added alphaomp 9 (Basak) and 10 (ATOMKI) for the alpha OMPs
+
+- November 19
+
+Solved an indexing error for angular distributions of isomeric targets,
+found by Daniel Lopez Aldama.
