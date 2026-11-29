@@ -2,7 +2,7 @@
 #   title: Ba138(n,g) reaction rate
 #   source: TALYS-2.24
 #   user: Arjan Koning
-#   date: 2026-11-01
+#   date: 2026-11-29
 #   format: YANDF-0.4
 # target: 
 #   Z: 56
@@ -21,4 +21,4 @@
 #     entries: 1
 ##       T        reaction_rate      MACS           G(T)         E-average
 ##   [10^9_K]      [cm3/mol/s]       [mb]            []            [MeV]
-   3.481355E-01   9.185026E+05   6.345620E+00   1.000000E+00   3.000000E-02
+   3.481355E-01   9.185039E+05   6.345629E+00   1.000000E+00   3.000000E-02

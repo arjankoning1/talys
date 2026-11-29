@@ -1,12 +1,12 @@
 
-    TALYS-2.25 (Version: October 20, 2026)
+    TALYS-2.26 (Version: November 18, 2026)
 
  Copyright (C) 2026  A.J. Koning, S. Hilaire and S. Goriely
 
  Dimensions - Cross sections: mb, Energies: MeV, Angles: degrees
 
  User: Arjan Koning
- Date: 2026-11-01
+ Date: 2026-11-29
 
  ########## USER INPUT ##########
 
@@ -152,7 +152,7 @@
  endfecis            y     flagendfecis flag for new ECIS calculation for ENDF-6 files
  radialmodel         2     radialmodel  model for radial matter densities (JLM OMP only)
  jlmmode             0     jlmmode      option for JLM imaginary potential normalization
- alphaomp            6     alphaomp     alpha OMP (1=normal, 2= McFadden-Satchler, 3-5= folding pot., 6,8= Avrigeanu, 7=Nolte)
+ alphaomp            6     alphaomp     alpha OMP (1=normal, 2= McFadden-Satchler, 3-5= folding pot., 6,8= Avrigeanu, 7=Nolte, 9=Basak, 10=ATOMKI)
  deuteronomp         4     deuteronomp  deuteron OMP (1=normal, 2=Daehnick, 3=Bojowald, 4=Han-Shi-Shen, 5=An-Cai)
  ecisstep         0.00E+00 ecisstep     integration step size for ECIS OMP calculation
  #
@@ -337,7 +337,7 @@ file: arrays.out
  ++++++++++ Normalization of reaction cross section ++++++++++
 
  Reaction cross section          :     3194.19995 (A)
- Sum over T(j,l)                 :     3194.17896 (B)
+ Sum over T(j,l)                 :     3194.18188 (B)
  Compound nucleus formation c.s. :     3194.19995 (C)
  Ratio C/B                       :        1.00000
 
@@ -345,23 +345,23 @@ file: arrays.out
 
  GOE model
 
- Parity=-  J= 3.0  j= 1.5  l= 1  T(j,l)= 7.98821E-03  Sum over outgoing channels= 7.98707E-03  Ratio= 1.00014
- Parity=-  J= 4.0  j= 0.5  l= 1  T(j,l)= 4.54099E-03  Sum over outgoing channels= 4.53964E-03  Ratio= 1.00030
- Parity=-  J= 4.0  j= 1.5  l= 1  T(j,l)= 7.98821E-03  Sum over outgoing channels= 7.98598E-03  Ratio= 1.00028
- Parity=-  J= 5.0  j= 0.5  l= 1  T(j,l)= 4.54099E-03  Sum over outgoing channels= 4.54025E-03  Ratio= 1.00016
- Parity=-  J= 5.0  j= 1.5  l= 1  T(j,l)= 7.98821E-03  Sum over outgoing channels= 7.98659E-03  Ratio= 1.00020
- Parity=-  J= 6.0  j= 1.5  l= 1  T(j,l)= 7.98821E-03  Sum over outgoing channels= 7.98986E-03  Ratio= 0.99979
+ Parity=-  J= 3.0  j= 1.5  l= 1  T(j,l)= 7.98822E-03  Sum over outgoing channels= 7.98707E-03  Ratio= 1.00014
+ Parity=-  J= 4.0  j= 0.5  l= 1  T(j,l)= 4.54100E-03  Sum over outgoing channels= 4.53965E-03  Ratio= 1.00030
+ Parity=-  J= 4.0  j= 1.5  l= 1  T(j,l)= 7.98822E-03  Sum over outgoing channels= 7.98599E-03  Ratio= 1.00028
+ Parity=-  J= 5.0  j= 0.5  l= 1  T(j,l)= 4.54100E-03  Sum over outgoing channels= 4.54026E-03  Ratio= 1.00016
+ Parity=-  J= 5.0  j= 1.5  l= 1  T(j,l)= 7.98822E-03  Sum over outgoing channels= 7.98660E-03  Ratio= 1.00020
+ Parity=-  J= 6.0  j= 1.5  l= 1  T(j,l)= 7.98822E-03  Sum over outgoing channels= 7.98987E-03  Ratio= 0.99979
  Parity=+  J= 2.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 1.03098E-06  Ratio= 0.99241
  Parity=+  J= 3.0  j= 1.5  l= 2  T(j,l)= 1.38394E-06  Sum over outgoing channels= 1.40015E-06  Ratio= 0.98842
- Parity=+  J= 3.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 1.03513E-06  Ratio= 0.98843
- Parity=+  J= 4.0  j= 0.5  l= 0  T(j,l)= 2.74961E-02  Sum over outgoing channels= 2.74921E-02  Ratio= 1.00014
+ Parity=+  J= 3.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 1.03514E-06  Ratio= 0.98843
+ Parity=+  J= 4.0  j= 0.5  l= 0  T(j,l)= 2.74961E-02  Sum over outgoing channels= 2.74921E-02  Ratio= 1.00015
  Parity=+  J= 4.0  j= 1.5  l= 2  T(j,l)= 1.38394E-06  Sum over outgoing channels= 1.38692E-06  Ratio= 0.99786
  Parity=+  J= 4.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 1.02535E-06  Ratio= 0.99786
  Parity=+  J= 5.0  j= 0.5  l= 0  T(j,l)= 2.74961E-02  Sum over outgoing channels= 2.74930E-02  Ratio= 1.00011
  Parity=+  J= 5.0  j= 1.5  l= 2  T(j,l)= 1.38394E-06  Sum over outgoing channels= 1.38617E-06  Ratio= 0.99839
  Parity=+  J= 5.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 1.02480E-06  Ratio= 0.99839
  Parity=+  J= 6.0  j= 1.5  l= 2  T(j,l)= 1.38394E-06  Sum over outgoing channels= 1.34537E-06  Ratio= 1.02867
- Parity=+  J= 6.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 9.94601E-07  Ratio= 1.02871
+ Parity=+  J= 6.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 9.94602E-07  Ratio= 1.02871
  Parity=+  J= 7.0  j= 2.5  l= 2  T(j,l)= 1.02315E-06  Sum over outgoing channels= 9.56984E-07  Ratio= 1.06914
 
  ########### REACTION SUMMARY FOR E=   0.01000 ###########
@@ -374,15 +374,15 @@ file: arrays.out
    Shape elastic   = 5.27484E+03
    Reaction        = 3.19420E+03
      Compound elastic= 2.72923E+03
-     Non-elastic     = 4.64970E+02
+     Non-elastic     = 4.64969E+02
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 4.64970E+02
+       Compound non-el = 4.64969E+02
      Total elastic   = 8.00407E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 4.64582E+02
+ gamma   = 4.64581E+02
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -392,8 +392,8 @@ file: arrays.out
 
  3. Total particle production cross sections
 
- gamma   = 1.10591E+03    Multiplicity= 2.37845E+00
- neutron = 1.87138E-02    Multiplicity= 4.02474E-05
+ gamma   = 1.10591E+03    Multiplicity= 2.37846E+00
+ neutron = 1.87145E-02    Multiplicity= 4.02489E-05
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -408,8 +408,8 @@ file: arrays.out
                  cross section       cross section  ratio
 
    41  94 ( 94Nb) 4.64563E+02    0    1.70523E+02  0.36706
-                                 1    2.94040E+02  0.63294   3.75800E+02 sec. 
-   41  93 ( 93Nb) 1.87138E-02    0    1.87138E-02  1.00000
+                                 1    2.94039E+02  0.63294   3.75800E+02 sec. 
+   41  93 ( 93Nb) 1.87145E-02    0    1.87145E-02  1.00000
                                  1    0.00000E+00  0.00000   5.08700E+08 sec. 
    40  93 ( 93Zr) 1.00000E-07    0    0.00000E+00  0.00000
    39  90 ( 90Y ) 1.00000E-07    0    0.00000E+00  0.00000
@@ -420,10 +420,10 @@ file: arrays.out
    A  cross section
 
    94 4.64563E+02
-   93 1.87138E-02
+   93 1.87145E-02
 
- Total residual production cross section:   464.5816650
- Non-elastic cross section              :   464.9699707
+ Total residual production cross section:   464.5814209
+ Non-elastic cross section              :   464.9694824
 
  8. Discrete state angular distributions
 
@@ -468,6 +468,6 @@ file: ng0000.010ang.L28
 file: ng0000.010ang.L29
 file: ng0000.010ang.L30
 
- Execution time:  0 hours  0 minutes  6.36 seconds 
+ Execution time:  0 hours  0 minutes  6.88 seconds 
 
  The TALYS team congratulates you with this successful calculation.
