@@ -273,11 +273,12 @@ subroutine normalization
         xsadd = xsadd + xsdif
         xsfistot = xsfistot * ratio
         xsfistot0 = xsfistot0 * ratio
+        xsfeed(:, :, -1) = xsfeed(:, :, -1) * ratio
         do mtf = 19, 38
           if (mtf > 21 .and. mtf < 38) cycle
           do idc = 0, idnum
             if ((mtf == 19 .and. idchannel(idc) == 000000) .or. (mtf == 20 .and. idchannel(idc) == 100000) .or. &
-              (mtf == 21 .and. idchannel(idc) == 200000) .or. (mtf == 22 .and. idchannel(idc) == 300000)) then
+ &            (mtf == 21 .and. idchannel(idc) == 200000) .or. (mtf == 38 .and. idchannel(idc) == 300000)) then
               R = ratio
               if (Crescue(mtf, is) /= 1.) R = 1. / Crescue(mtf, is)
               xsfischannel(idc) = xsfischannel(idc) * R
