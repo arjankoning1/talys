@@ -126,3 +126,10 @@ Added alphaomp 9 (Basak) and 10 (ATOMKI) for the alpha OMPs
 
 Solved an indexing error for angular distributions of isomeric targets,
 found by Daniel Lopez Aldama.
+
+- December 1
+
+Solve a problem for multi-chance fission found by Daniel Lopez Aldama
+and Alejandra Martinex. Normalization erroneously skip (n,3nf) by
+giving it MT22 instead of MT38. Corrected in normalization.f90
+Also normalized xsfeed there for better consistentcy in fission output.
