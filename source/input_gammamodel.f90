@@ -25,6 +25,7 @@ subroutine input_gammamodel
 !   flaggnorm         ! flag to normalize PSF to average radiative width
 !   ldmodelracap      ! level density model for direct radiative capture
 !   strength          ! E1 strength function model
+!   egafmodel         ! EGAF thermal capture model
 !   strengthM1        ! model for M1 gamma - ray strength function
 ! Variables for reading input lines
 !   inline                ! input line
@@ -78,6 +79,7 @@ subroutine input_gammamodel
   if (strength == 13) strengthM1 = 8
   if (strength <= 2) strengthM1 = 2
   ldmodelracap = 3
+  egafmodel = 0
 !
 ! **************** Read input variables *******************
 !
@@ -110,6 +112,12 @@ subroutine input_gammamodel
 !
 ! getvalues : subroutine to assign values to keywords
 !
+    if (key == 'egaf') then
+      read(value, *, iostat = istat) egafmodel
+      if (istat /= 0) call read_error(line, istat)
+      call range_integer_error('egaf', egafmodel, 0, 3)
+      cycle
+    endif
     if (key == 'e1file') then
       class = 11
       call getvalues(class, word, Zix, Nix, type, ibar, irad, lval, igr, val, ival, cval, flagassign)

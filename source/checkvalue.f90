@@ -899,6 +899,7 @@ subroutine checkvalue
       enddo
     enddo
   enddo
+  call range_integer_error('egaf', egafmodel, 0, 3)
 !
 ! 6. Check of values for pre-equilibrium
 !

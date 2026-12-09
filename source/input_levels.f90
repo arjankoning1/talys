@@ -87,7 +87,9 @@ subroutine input_levels
 !
 ! ************** Defaults *************
 !
+  allocate(branchlevel(0:numZ,0:numN,0:numlev,0:numlev))
   branchlevel = 0
+  allocate(branchratio(0:numZ,0:numN,0:numlev,0:numlev))
   branchratio = 0.
   Risomer = 1.
   flagpseudores = .false.

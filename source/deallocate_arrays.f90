@@ -9,7 +9,9 @@ subroutine deallocate_arrays
   integer :: Nix
   integer :: Zix
 !
-  if (allocated(Erescue)) deallocate(Erescue)
+  if (allocated(xsbranch)) deallocate(xsbranch)
+  if (allocated(branchratio)) deallocate(branchratio)
+  if (allocated(branchlevel)) deallocate(branchlevel)
   if (allocated(frescue)) deallocate(frescue)
   if (allocated(ddxrec)) deallocate(ddxrec)
   if (allocated(phtable1)) deallocate(phtable1)

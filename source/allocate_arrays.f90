@@ -6,6 +6,8 @@ subroutine allocate_arrays
 !
   use A0_talys_mod
   implicit none
+  allocate(xsbranch(0:numZ,0:numN,0:numlev))
+  xsbranch = 0.
 !
   if (flagrescue) then
     allocate(Erescue(nummt,-1:numisom,numen6))

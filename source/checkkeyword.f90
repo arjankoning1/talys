@@ -6,7 +6,7 @@ subroutine checkkeyword
 ! Author    : Arjan Koning
 !
 ! 2021-12-30: Original code
-! 2026-10-04: Latest version
+! 2026-12-09: Latest version
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -20,7 +20,7 @@ subroutine checkkeyword
 ! *** Declaration of local data
 !
   implicit none
-  integer, parameter :: numkey=450        ! number of keywords
+  integer, parameter :: numkey=451        ! number of keywords
   integer            :: i                 ! counter
   integer            :: j                 ! counter
   character(len=132) :: key               ! keyword
@@ -46,9 +46,9 @@ subroutine checkkeyword
  &  'coulomb', 'cpang', 'cstrip', 'ctable', 'ctableadjust', 'ctmglobal', 'd0', 'd1adjust', 'd2adjust', 'd3adjust', 'ddxmode', &
  &  'deformfile', 'deltaw', 'densfile',  &
  &  'deuteronomp', 'disctable', 'dispersion', 'dnfit', 'e0', 'e0adjust', 'e1file', 'eback', 'ebeam', 'eciscalc', 'eciscompound', &
- &  'ecisdwba', 'ecissave', 'ecisstep', 'egr', 'egradjust', 'ejectiles', 'ejoin', 'electronconv', 'element', 'elow', 'elwidth', &
- &  'emsdmin', 'endf', 'endfdetail', 'endfecis', 'energy', 'epr', 'epradjust', 'emaxpseudores','equidistant', 'equispec', &
- &  'estop', 'esurf', 'etable', &
+ &  'ecisdwba', 'ecissave', 'ecisstep', 'egaf', 'egr', 'egradjust', 'ejectiles', 'ejoin', 'electronconv', 'element', 'elow',  &
+ &  'elwidth', 'emsdmin', 'endf', 'endfdetail', 'endfecis', 'energy', 'epr', 'epradjust', 'emaxpseudores','equidistant',  &
+ &  'equispec', 'estop', 'esurf', 'etable', &
  &  'etableadjust', 'exmatch', 'exmatchadjust', 'expmass', 'ffevaporation', 'ffmodel', 'ffspin', 'fileangle', 'filechannels', &
  &  'fileddxa', 'fileddxe', 'filedensity', 'filediscrete', 'fileelastic', 'filefission', 'filegamdis', 'filepsf', 'filerecoil', &
  &  'fileresidual', 'filespectrum', 'filetotal', 'fisbar', 'fisbaradjust', 'fisfeed', 'fishw', 'fishwadjust', 'fismodel', &

@@ -6,7 +6,7 @@ module A0_talys_mod
 ! Author    : Arjan Koning
 !
 ! 2025-12-30: Original code
-! 2026-11-18: Current version
+! 2026-12-09: Current version
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ module A0_talys_mod
   integer, parameter :: numrange=10                          ! number of energy ranges
   integer, parameter :: numadj=500                           ! maximum number of adjustable parameters
   integer, parameter :: numenadj=1000                        ! maximum number of energies for adjustable parameters
-  integer, parameter :: numlev=40                            ! maximum number of discrete levels
+  integer, parameter :: numlev=99                            ! maximum number of discrete levels
   integer, parameter :: numisom=10                           ! number of isomers
   integer, parameter :: numresgrid=1000                      ! number of energies on resonance grid
   integer, parameter :: numflux=100                          ! number of integral experiments
@@ -412,6 +412,7 @@ module A0_talys_mod
   integer                                                 :: ldmodelracap   ! level density model for direct radiative capture
   integer                                                 :: strength       ! E1 strength function model
   integer                                                 :: strengthM1     ! model for M1 gamma-ray strength function
+  integer                                                 :: egafmodel      ! EGAF thermal capture model
   character(len=132), dimension(0:numZ,0:numN,0:1,numgam) :: Exlfile        ! tabulated gamma ray strength function
   real(sgl), dimension(-1:numpar)                         :: fisominit      ! correction factor for isospin forbidden transition
   real(sgl), dimension(0:numZ,0:numN,0:1,numgam,2)        :: egr            ! energy of GR
@@ -856,7 +857,7 @@ module A0_talys_mod
   character(len=1), dimension(0:numZ,0:numN,0:numlev2)         :: eassign     ! flag for assignment of energy
   character(len=1), dimension(0:numZ,0:numN,0:numlev2)         :: jassign     ! flag for assignment of spin
   character(len=1), dimension(0:numZ,0:numN,0:numlev2)         :: passign     ! flag for assignment of parity
-  integer, dimension(0:numZ,0:numN,0:numlev,0:numlev)          :: branchlevel ! level to which branching takes place
+  integer, allocatable :: branchlevel(:,:,:,:)  ! level to which branching takes place
   integer                                                      :: Liso        ! isomeric number of target
   integer, dimension(-1:numZ,-1:numN,0:numisom)                :: Lisomer     ! level number of isomer
   integer                                                      :: Ltarget0    ! excited level of target
@@ -866,7 +867,7 @@ module A0_talys_mod
   integer, dimension(0:numZ,0:numN)                            :: branchdone  ! flag for applying branching ratio normalization
   integer, dimension(0:numZ,0:numN,0:numlev2)                  :: levnum      ! number of level
   integer, dimension(0:numZ,0:numN,0:numlev2)                  :: parlev      ! parity of level
-  real(sgl), dimension(0:numZ,0:numN,0:numlev,0:numlev)        :: branchratio ! gamma-ray branching ratio to level
+  real(sgl), allocatable        :: branchratio(:,:,:,:) ! gamma-ray branching ratio to level
   real(sgl), dimension(0:numZ,0:numN,0:numlev,0:numlev)        :: conv        ! conversion coefficient
   real(sgl), dimension(0:numZ,0:numN,0:numlev2)                :: edis        ! energy of level
   real(sgl), dimension(0:numZ,0:numN,0:numlev2)                :: jdis        ! spin of level
@@ -1472,7 +1473,7 @@ module A0_talys_mod
   real(sgl), dimension(0:numl)                            :: Tlinc        ! transm. coeff. as a function of l for incident channel
   real(sgl)                                               :: xsabs        ! absorption cross section
   real(sgl), dimension(-1:numpar)                         :: xsbinary     ! cross section from initial compound to residual nucleus
-  real(sgl), dimension(0:numZ, 0:numN, 0:numlev)          :: xsbranch     ! branching ratio for isomeric cross section
+  real(sgl), allocatable          :: xsbranch(:,:,:)     ! branching ratio for isomeric cross section
   real(sgl), dimension(0:numpar, 0:numJph, -1:1, 0:numen) :: xscollcontJP ! total collective cross section per spin and parity
   real(sgl), dimension(0:numpar)                          :: xscollconttot! total collective cross section in the continuum
   real(sgl), dimension(0:numpar)                          :: xscompcont   ! compound cross section for continuum

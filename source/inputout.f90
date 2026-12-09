@@ -5,7 +5,7 @@ subroutine inputout
 !
 ! Author    : Arjan Koning
 !
-! 2026-03-10: Original code
+! 2026-12-09: Original code
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -513,6 +513,7 @@ subroutine inputout
   write(*, '(" strengthjp          ", a1, "   flagstrengthjp flag for J,P-dependent photon strength function")') &
  & yesno(flagstrengthjp)
   write(*, '(" gnorm               ", a1, "     flaggnorm    flag to normalize PSF to average radiative width")') yesno(flaggnorm)
+  write(*, '(" egaf                ", i2, "     egafmodel    EGAF thermal capture model")') egafmodel
 ! 
 ! 6. Pre-equilibrium
 !
