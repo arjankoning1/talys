@@ -1,0 +1,36 @@
+# EGAF_TALYS 2
+# source j_EGAF_Li7_NG_Li8.json sha256=0abc44aa36341b7c63d4327fc0b782d3674698a8fe55829f69ad50050d0f8b88
+# Units: MeV, mb, s, photons/capture; unknown = -1 (mix = -999)
+# TARGET
+# Z  A  Zres  Ares  status  Nlevel  Ngamma  Nprimary  Nsecondary
+  3  7     3     8       1       3       3         2           1
+#
+# NORMALIZATION
+#   E_thermal     Sn_AME      dSn_AME  Sn_EGAF     dSn_EGAF    xs_cap  dxs_cap        M       dM
+  2.53000E-08  2.0326182  4.72000E-05  2.03257  4.00000E-05  45.00000  3.00000  1.08210  0.00050
+#
+# LEVELS
+# index  capture        E           dE  lifetime_flag    half_life   dhalf_life  Nspin
+      0        0  0.00000      0.00000              1      0.83800      0.00600      1
+      1        0  0.98060  7.00000E-05              1  8.00000E-15  3.00000E-15      1
+      2        1  2.03257  4.00000E-05              0     -1.00000     -1.00000      2
+#
+# SPINS
+# level  spin_id        J  parity  Jtent  Ptent  Jlimit  spin_limits
+      0        1  2.00000       1      0      0       0            -
+      1        1  1.00000       1      0      0       0            -
+      2        1  1.00000      -1      1      0       0            -
+      2        2  2.00000      -1      1      0       0            -
+#
+# GAMMAS
+# id  primary  candidate  i  j       Ei       Ej       Eg          dEg        xs       dxs         Y         dY     alpha    dalpha  mult  Mtent  Massumed         mix      dmix  Nint
+   1        0          1  1  0  0.98060  0.00000  0.98053  7.00000E-05   4.49071  0.140688  0.099794  0.0073509  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+   2        1          1  2  1  2.03257  0.98060  1.05190  7.00000E-05   4.47989  0.129868  0.099553  0.0072372  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+   3        1          1  2  0  2.03257  0.00000  2.03230  4.00000E-05  41.22801   0.86589   0.91618   0.064038  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+#
+# INTENSITIES
+# gamma  int_id   xs_elem  dxs_elem    xs_iso   dxs_iso         Y         dY
+      1       1   4.15000   0.13000   4.49071  0.140688  0.099794  0.0073509
+      2       1   4.14000   0.12000   4.47989  0.129868  0.099553  0.0072372
+      3       1  38.10000   0.80000  41.22801   0.86589   0.91618   0.064038
+# END

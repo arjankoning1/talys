@@ -1,0 +1,37 @@
+# EGAF_TALYS 2
+# source j_EGAF_Xe124_NG_Xe125.json sha256=ea435a32c6d0e4351736568344258f28566cb325741b69c8eec96cda5fd317d1
+# Units: MeV, mb, s, photons/capture; unknown = -1 (mix = -999)
+# TARGET
+#  Z    A  Zres  Ares  status  Nlevel  Ngamma  Nprimary  Nsecondary
+  54  124    54   125       1       4       3         0           3
+#
+# NORMALIZATION
+#   E_thermal     Sn_AME    dSn_AME  Sn_EGAF  dSn_EGAF        xs_cap      dxs_cap           M         dM
+  2.53000E-08  7.6032739  0.0003999  7.60330   0.00040  165000.00000  20000.00000  1110.00000  120.00000
+#
+# LEVELS
+# index  capture        E       dE  lifetime_flag    half_life  dhalf_life  Nspin
+      0        0  0.00000  0.00000              1  60840.00000   720.00000      1
+      1        0  0.11182  0.00014              0     -1.00000    -1.00000      1
+      2        0  0.33547  0.00014              0     -1.00000    -1.00000      1
+      3        0  7.60330  0.00040              0     -1.00000    -1.00000      1
+#
+# SPINS
+# level  spin_id        J  parity  Jtent  Ptent  Jlimit  spin_limits
+      0        1  0.50000       1      1      0       0            -
+      1        1  1.50000       1      1      0       0            -
+      2        1  2.50000       1      1      1       0            -
+      3        1  0.50000       1      0      0       0            -
+#
+# GAMMAS
+# id  primary  candidate  i  j       Ei       Ej       Eg      dEg          xs         dxs           Y          dY     alpha    dalpha  mult  Mtent  Massumed         mix      dmix  Nint
+   1        0          1  1  0  0.11182  0.00000  0.11181  0.00015     0.00000     0.00000     0.00000     0.00000  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+   2        0          1  2  1  0.33547  0.11182  0.22370  0.00030   555.00000   229.96521  0.00336364  0.00145214  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+   3        0          1  2  0  0.33547  0.00000  0.33546  0.00016  5994.00000  1481.25892    0.036327    0.009999  -1.00000  -1.00000     -      0         0  -999.00000  -1.00000     1
+#
+# INTENSITIES
+# gamma  int_id  xs_elem  dxs_elem      xs_iso     dxs_iso           Y          dY
+      1       1  0.00000   0.00000     0.00000     0.00000     0.00000     0.00000
+      2       1  0.50000   0.20000   555.00000   229.96521  0.00336364  0.00145214
+      3       1  5.40000   1.20000  5994.00000  1481.25892    0.036327    0.009999
+# END
