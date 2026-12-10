@@ -169,15 +169,15 @@ subroutine residualout
 !
 ! ************* Check of residual production cross section *************
 !
-  write(*, '(/" Total residual production cross section:", f14.7)') xsresprod
+  write(*, '(/" Total residual production cross section:", es12.5)') xsresprod
   if (flagfission) then
-    write(*, '(" Total fission cross section            :", f14.7)') xsfistot
-    write(*, '(" Fission + res. production cross section:", f14.7)') xsresprod + xsfistot
+    write(*, '(" Total fission cross section            :", es12.5)') xsfistot
+    write(*, '(" Fission + res. production cross section:", es12.5)') xsresprod + xsfistot
   endif
   if (flaginitpop) then
-    write(*, '(" Initial population cross section       :", f14.7)') xsinitpop
+    write(*, '(" Initial population cross section       :", es12.5)') xsinitpop
   else
-    write(*, '(" Non-elastic cross section              :", f14.7)') xsnonel
+    write(*, '(" Non-elastic cross section              :", es12.5)') xsnonel
   endif
 !
 ! Write results to separate file
