@@ -522,14 +522,14 @@ Loop2:    do in = 0, numin
       enddo
     enddo
   endif
-  write(*, '(/" Absorption cross section                 :", f12.5)') xsabs
-  write(*, '(/" Sum over exclusive channel cross sections:", f12.5)') channelsum
-  write(*, '(" (n,gn) + (n,gp) +...(n,ga) cross sections:", f12.5)') xsngnsum
-  write(*, '(" Total                                    :", f12.5)') channelsum + xsngnsum
+  write(*, '(/" Absorption cross section                 :", es12.5)') xsabs
+  write(*, '(/" Sum over exclusive channel cross sections:", es12.5)') channelsum
+  write(*, '(" (n,gn) + (n,gp) +...(n,ga) cross sections:", es12.5)') xsngnsum
+  write(*, '(" Total                                    :", es12.5)') channelsum + xsngnsum
   if (flaginitpop) then
-    write(*, '(" Initial population cross section         :", f12.5)') xsinitpop
+    write(*, '(" Initial population cross section         :", es12.5)') xsinitpop
   else
-    write(*, '(" Non-elastic cross section                :", f12.5)') xsnonel
+    write(*, '(" Non-elastic cross section                :", es12.5)') xsnonel
   endif
 !
 ! Write results on separate files
