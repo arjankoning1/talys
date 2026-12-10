@@ -11,6 +11,7 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_continuum_widths, egaf_applied
 !
 ! Definition of single and double precision variables
 !   sgl            ! single precision kind
@@ -403,6 +404,8 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
     if (iloop == 1) then
       if (denomhf /= 0.) then
         feed = (1. - Dmulti(nex)) * pop(Zcomp,Ncomp)%xspop(J, parity, nex) / denomhf
+        if (egaf_applied .and. egafmodel >= 2 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) &
+ &        call egaf_continuum_widths(Zcomp, Ncomp, nex, nexmax(0), feed)
       else
 !
 ! Prevent trapping of cross section in the continuum.

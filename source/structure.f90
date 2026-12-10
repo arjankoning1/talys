@@ -13,6 +13,7 @@ subroutine structure(Zix, Nix)
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_initialize
 !
 ! All global variables
 !   numNph          ! maximum number of neutrons away from the initial compound nucleus
@@ -72,6 +73,7 @@ subroutine structure(Zix, Nix)
 ! All the nuclear structure info is read and/or calculated for the nucleus under consideration.
 !
   call levels(Zix, Nix)
+  if (Zix == 0 .and. Nix == 0 .and. k0 == 1 .and. egafmodel > 0) call egaf_initialize
   if (flagendf .or. flagbasic) then
     call levelsout(Zix, Nix)
     call gammadecay(Zix, Nix)

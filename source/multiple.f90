@@ -11,6 +11,7 @@ subroutine multiple
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_continuum_report, egaf_applied, egaf_check_capture
 !
 ! Definition of single and double precision variables
 !   sgl             ! single precision kind
@@ -743,10 +744,13 @@ Loop1:  do type = 1, 6
 !
 ! Make new population cross section per nucleus
 !
+      if (egaf_applied .and. egafmodel >= 2 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) &
+ &      call egaf_continuum_report(Zcomp, Ncomp)
       xspopnuc(Zcomp, Ncomp) = pop(Zcomp,Ncomp)%xspopex(0)
       do nex = 1, min(Nlast(Zcomp, Ncomp, 0), ubound(pop(Zcomp,Ncomp)%xspopex, 1))
         if (tau(Zcomp, Ncomp, nex) /= 0.) xspopnuc(Zcomp, Ncomp) = xspopnuc(Zcomp, Ncomp) + pop(Zcomp,Ncomp)%xspopex(nex)
       enddo
+      if (egaf_applied .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) call egaf_check_capture(Zcomp, Ncomp)
       if (flagcompo) then
         xsmax = 0.
         Smax = 0.

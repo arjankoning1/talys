@@ -11,6 +11,7 @@ subroutine thermal
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_applied, egaf_write_primary
 !
 ! Definition of single and double precision variables
 !   sgl              ! single precision kind
@@ -306,6 +307,12 @@ subroutine thermal
             fxschaniso(nen, idc, nex) = xs * fexclbranch(nen, idc, nex)
           endif
         enddo
+        if (egaf_applied .and. idchannel(idc) == 0 .and. xschannel(idc) > 0.) then
+! Preserve the capture-conditional photon yields of the constrained HF cascade.
+          fxsgamchannel(nen, idc) = xsgamchannel(idc) * fxschannel(nen, idc) / xschannel(idc)
+          fxsgamdischan(nen, idc, :, :) = xsgamdischan(idc, :, :) * fxschannel(nen, idc) / xschannel(idc)
+          cycle
+        endif
         xsa = xsgamchannel(idc)
         if (xsa < xseps) cycle
         if (eninc(nen) > E1v) then
@@ -567,6 +574,8 @@ subroutine thermal
     fxsdirdiscsum(nen) = xsdirdiscsum
     fxspreeqsum(nen) = xspreeqsum
     fxsracape(nen) = xsracape
+    if (egaf_applied .and. xscap1 > 0.) &
+ &    call egaf_write_primary(real(eninc(nen),dbl),real(fxspopnuc(nen,0,0),dbl)/real(xscap1,dbl))
   enddo
   return
 end subroutine thermal

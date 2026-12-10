@@ -11,6 +11,7 @@ subroutine talysreaction
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_reset
 !
 ! Variables for numerics
 !   xseps           ! limit for cross sections
@@ -103,6 +104,7 @@ subroutine talysreaction
       Einc = eninc(nin)
       call energies
       call reacinitial
+      if (egafmodel > 0) call egaf_reset
       if (parinclude(0)) call gamma(0, 0)
       if (Einc < eninclow) cycle
 !

@@ -1,4 +1,5 @@
 module A0_talys_mod
+  use egaf_mod, only: egaf_data_type, egaf_dp
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
 ! Purpose   : General module with all global variables
@@ -413,6 +414,7 @@ module A0_talys_mod
   integer                                                 :: strength       ! E1 strength function model
   integer                                                 :: strengthM1     ! model for M1 gamma-ray strength function
   integer                                                 :: egafmodel      ! EGAF thermal capture model
+  type(egaf_data_type) :: egaf_data   ! thermal capture data for current target
   character(len=132), dimension(0:numZ,0:numN,0:1,numgam) :: Exlfile        ! tabulated gamma ray strength function
   real(sgl), dimension(-1:numpar)                         :: fisominit      ! correction factor for isospin forbidden transition
   real(sgl), dimension(0:numZ,0:numN,0:1,numgam,2)        :: egr            ! energy of GR

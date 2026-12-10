@@ -11,6 +11,7 @@ subroutine cascade(Zcomp, Ncomp, nex)
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_branch_ratio, egaf_applied
 !
 ! Definition of single and double precision variables
 !   dbl             ! double precision kind
@@ -64,6 +65,8 @@ subroutine cascade(Zcomp, Ncomp, nex)
     Jres = int(jdis(Zcomp, Ncomp, k))
     Pres = parlev(Zcomp, Ncomp, k)
     intens = xsJP * branchratio(Zcomp, Ncomp, nex, i)
+    if (egaf_applied .and. egafmodel >= 3 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) &
+ &    intens = xsJP * egaf_branch_ratio(Zcomp, Ncomp, nex, i)
     pop(Zcomp,Ncomp)%xspop(Jres, Pres, k) = pop(Zcomp,Ncomp)%xspop(Jres, Pres, k) + intens
     popdecay(Jres, Pres, k, 0) = popdecay(Jres, Pres, k, 0) + intens
     pop(Zcomp,Ncomp)%xspopex(k) = pop(Zcomp,Ncomp)%xspopex(k) + intens

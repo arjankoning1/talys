@@ -11,6 +11,7 @@ subroutine comptarget
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_begin, egaf_active, egaf_record, egaf_finish
 !
 ! Definition of single and double precision variables
 !   sgl             ! single precision kind
@@ -362,6 +363,7 @@ subroutine comptarget
     enddo
   enddo
   nex = maxex(Zcomp, Ncomp)
+  if (egafmodel > 0) call egaf_begin(J2end / 2)
 !
 ! Initialisation of total astrophysical transmission coefficient
 !
@@ -697,6 +699,7 @@ subroutine comptarget
                     enddo
                   enddo
                   pop(Zix,Nix)%xspop(Ir, Pprime, nexout) = pop(Zix,Nix)%xspop(Ir, Pprime, nexout) + sumjl
+                  if (egaf_active .and. type == 0) call egaf_record(J, parity, Ir, Pprime, nexout, sumjl)
                   sumIP = sumIP + sumjl
                   if (flagpop) then
                     xspopnucP(Pprime, Nix, Zix) = xspopnucP(Pprime, Nix, Zix) + sumjl
@@ -819,6 +822,7 @@ subroutine comptarget
 ! raynalcomp  : subroutine for ECIS calculation of compound cross sections (reference only)
 !
   if (flageciscomp) call raynalcomp
+  if (egafmodel > 0) call egaf_finish
   return
 end subroutine comptarget
 ! Copyright A.J. Koning 2021
