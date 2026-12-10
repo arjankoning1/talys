@@ -15,6 +15,7 @@ module A1_egaf_interface_mod
   public :: egaf_initialize, egaf_begin, egaf_record, egaf_finish, egaf_active, egaf_applied, &
  & egaf_continuum_widths, egaf_continuum_report, egaf_branch_ratio, egaf_write_primary, egaf_reset, egaf_check_capture
   logical :: egaf_active = .false., egaf_applied = .false., feeding = .false.
+  integer :: egaf_diag_unit = 0
   integer :: nl = -1, m = -1, jm = -1
   real(dbl), parameter :: emin = 1.d-6, emax = 1.d-3
   real(dbl) :: weight = 0.d0, capture = 0.d0, remaining = 0.d0
@@ -38,14 +39,16 @@ contains
     feeding = .false.
     egaf_data%loaded=.false.
     if (egafmodel == 0 .or. k0 /= 1) return
+    if (egaf_diag_unit /= 0) close(egaf_diag_unit)
+    open(newunit=egaf_diag_unit,file='EGAF.diag',status='replace',action='write')
     write(masschar,'(i3.3)') Atarget
     filename = trim(path)//'egaf/'//trim(nuc(Ztarget))//masschar//'.egaf'
     call egafread(trim(filename),Ztarget,Atarget,egaf_data,ierr,message)
     if (ierr /= egaf_ok) then
-      write(*,'(a)') ' EGAF: '//trim(message)
+      write(egaf_diag_unit,'(a)') ' EGAF: '//trim(message)
       return
     endif
-    if (egaf_data%status /= 1) write(*,'(a)') ' EGAF: database flagged for review; using TALYS.'
+    if (egaf_data%status /= 1) write(egaf_diag_unit,'(a)') ' EGAF: database flagged for review; using TALYS.'
     open(newunit=iu,file='egaf_primary.out',status='replace',iostat=ios)
     if (ios==0) close(iu)
   end subroutine
@@ -71,18 +74,18 @@ contains
     if (egaf_data%status /= 1 .or. Ltarget /= 0 .or. flagastro .or. flaginitpop) return
     ! Angular/recoil observables and noncompound gamma mechanisms are not yet coupled.
     if (flagcompang .or. flagrecoil .or. flagddx .or. flagracap) then
-      if (nin==Ninclow+1) write(*,'(a)') ' EGAF: angular, recoil, DDX or direct capture mode not yet supported.'
+      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: angular, recoil, DDX or direct capture mode not yet supported.'
       return
     endif
     if (flagfission .and. nfisbar(0,0) /= 0) then
-      if (nin==Ninclow+1) write(*,'(a)') ' EGAF: competing fission not yet supported.'
+      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: competing fission not yet supported.'
       return
     endif
     if (xsdirdisctot(0) > 0. .or. xspreeqtot(0) > 0. .or. xsgrtot(0) > 0.) return
     ! Do not extrapolate a thermal shape from a reference calculation above the gate.
     elo = max(emin,real(eninc(Ninclow+1),dbl))
     if (elo >= emax) then
-      if (nin==Ninclow+1) write(*,'(a)') ' EGAF: first HF energy is >= 1 keV; set elow 1.e-6.'
+      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: first HF energy is >= 1 keV; set elow 1.e-6.'
       return
     endif
     if (Einc >= emax) return
@@ -99,7 +102,7 @@ contains
     if (any(jdis(0,0,0:nl)<0.) .or. any(jdis(0,0,0:nl)>=real(numJ+1,sgl))) return
     if (any(abs(parlev(0,0,0:nl))/=1)) return
     if (int(numJ+1,8)*3_8*int(m+1,8)*int(jm+1,8)*3_8 > 12000000_8) then
-      write(*,'(a)') ' EGAF: HF workspace limit exceeded; using TALYS.'
+      write(egaf_diag_unit,'(a)') ' EGAF: HF workspace limit exceeded; using TALYS.'
       return
     endif
     call egafmatch(egaf_data,nl,real(edis(0,0,0:nl),egaf_dp),real(jdis(0,0,0:nl),egaf_dp), &
@@ -137,13 +140,13 @@ contains
     enddo
     call egafprimary(work,.false.,0.02_dbl,p,fixed,raw,scale,ierr)
     if (ierr /= egaf_ok) return
-    if (scale < 1.d0) write(*,'(a,f12.6)') ' EGAF: small primary excess, downward scale=',scale
+    if (scale < 1.d0) write(egaf_diag_unit,'(a,f12.6)') ' EGAF: small primary excess, downward scale=',scale
     if (egafmodel >= 2) then
       ! Unknown ICC=0 here gives a conservative photon-based lower bound.
       call egaffeed(work,.true.,p,fixed,secondary,lower,ierr)
       if (ierr /= egaf_ok) then
         secondary=0.d0
-        write(*,'(a)') ' EGAF: inconsistent external feeding; primary constraints only.'
+        write(egaf_diag_unit,'(a)') ' EGAF: inconsistent external feeding; primary constraints only.'
       endif
     endif
     ! Only a separately certified complete EGAF decay scheme can replace branching.
@@ -273,17 +276,17 @@ contains
     enddo
     ! A bin can straddle Sn by the tiny incident energy.  Permit at most
     ! 0.1% potentially non-capture flux, and check again after reweighting.
-    write(*,'(a,i0,a,i0,a,es12.5)') ' EGAF: Nlast=',nl,' constrained=',count(fixed),' sum p=',sum(p)
-    write(*,'(a,es12.5,a,es12.5)') ' EGAF: first gamma flux [mb]=',capture,' xsbinary(0)=',xsbinary(0)
-    write(*,'(a,es12.5,a,es12.5)') ' EGAF: minimum separation [MeV]=',limit,' unsafe fraction=',unsafe/capture
+    write(egaf_diag_unit,'(a,i0,a,i0,a,es12.5)') ' EGAF: Nlast=',nl,' constrained=',count(fixed),' sum p=',sum(p)
+    write(egaf_diag_unit,'(a,es12.5,a,es12.5)') ' EGAF: first gamma flux [mb]=',capture,' xsbinary(0)=',xsbinary(0)
+    write(egaf_diag_unit,'(a,es12.5,a,es12.5)') ' EGAF: minimum separation [MeV]=',limit,' unsafe fraction=',unsafe/capture
     do t=1,6
-      if (.not.parskip(t)) write(*,'(a,i0,a,es12.5)') ' EGAF: particle type=',t,' S [MeV]=',S(0,0,t)
+      if (.not.parskip(t)) write(egaf_diag_unit,'(a,i0,a,es12.5)') ' EGAF: particle type=',t,' S [MeV]=',S(0,0,t)
     enddo
     do n=0,m
       if (.not.unbound(n)) cycle
       v=sum(oldpop(:,:,n))
       if (v<=0.d0) cycle
-      write(*,'(a,i0,3(a,es12.5))') ' EGAF: unbound bin=',n,' Ex=',Ex(n,0,0), &
+      write(egaf_diag_unit,'(a,i0,3(a,es12.5))') ' EGAF: unbound bin=',n,' Ex=',Ex(n,0,0), &
  &      ' dEx=',deltaEx(n,0,0),' flux/capture=',v/capture
     enddo
     reason=3
@@ -292,7 +295,7 @@ contains
     if (abs(capture-real(xsbinary(0),dbl))>1.d-5*capture) goto 900
     reason=5
     v=maxval(abs(oldpop-pop(0,0)%xspop(:,:,0:m)))/capture
-    write(*,'(a,es12.5)') ' EGAF: population mismatch/capture=',v
+    write(egaf_diag_unit,'(a,es12.5)') ' EGAF: population mismatch/capture=',v
     if (maxval(abs(oldpop-pop(0,0)%xspop(:,:,0:m)))>1.d-5*capture) goto 900
     ct=sum(base,dim=1)
     do n=0,nl
@@ -301,11 +304,11 @@ contains
       ct(c)=(1.d0-weight)*ct(c)+weight*capture*p(n)
     enddo
     ct(nc)=capture-sum(ct(1:nc-1))
-    write(*,'(a)') ' EGAF: level     Ex [MeV]      HF yield      requested yield'
+    write(egaf_diag_unit,'(a)') ' EGAF: level     Ex [MeV]      HF yield      requested yield'
     do n=0,nl
       if (.not.fixed(n)) cycle
       c=group(n)
-      write(*,'(i12,3es16.7)') n,edis(0,0,n),sum(base(:,c))/capture,ct(c)/capture
+      write(egaf_diag_unit,'(i12,3es16.7)') n,edis(0,0,n),sum(base(:,c))/capture,ct(c)/capture
     enddo
     reason=6
     if (ct(nc)<-1.d-12*capture) goto 900
@@ -320,9 +323,9 @@ contains
           mat(:,c)=mat(:,c)*(ct(c)/tot)
         else
           reason=7
-          write(*,'(a,i0,a,es12.5)') ' EGAF: inaccessible destination group=',c,' target fraction=',ct(c)
+          write(egaf_diag_unit,'(a,i0,a,es12.5)') ' EGAF: inaccessible destination group=',c,' target fraction=',ct(c)
           do n=0,nl
-            if (fixed(n).and.group(n)==c) write(*,'(a,i0,a,es12.5)') ' EGAF: level=',n,' Ex=',edis(0,0,n)
+            if (fixed(n).and.group(n)==c) write(egaf_diag_unit,'(a,i0,a,es12.5)') ' EGAF: level=',n,' Ex=',edis(0,0,n)
           enddo
           goto 900
         endif
@@ -335,7 +338,7 @@ contains
           mat(r,:)=mat(r,:)*(rt(r)/tot)
         else
           reason=8
-          write(*,'(a,i0,a,es12.5)') ' EGAF: inaccessible initial spin/parity row=',r,' target fraction=',rt(r)
+          write(egaf_diag_unit,'(a,i0,a,es12.5)') ' EGAF: inaccessible initial spin/parity row=',r,' target fraction=',rt(r)
           goto 900
         endif
       enddo
@@ -344,7 +347,7 @@ contains
     enddo
     reason=9
     if (it>10000) then
-      write(*,'(a,es12.5)') ' EGAF: final IPF residual=',err
+      write(egaf_diag_unit,'(a,es12.5)') ' EGAF: final IPF residual=',err
       goto 900
     endif
     fac=0.d0
@@ -370,7 +373,7 @@ contains
     enddo
     reason=10
     if (unsafe>1.d-2*capture) then
-      write(*,'(a,es12.5)') ' EGAF: post-fit unsafe fraction=',unsafe/capture
+      write(egaf_diag_unit,'(a,es12.5)') ' EGAF: post-fit unsafe fraction=',unsafe/capture
       goto 900
     endif
     pop(0,0)%xspop(:,:,0:m)=newpop
@@ -391,29 +394,29 @@ contains
     demand=weight*capture*secondary
     actual=0.d0
     feeding=egafmodel>=2.and.sum(demand)>0.d0.and.sum(demand)<=remaining+1.d-8*capture
-    if (sum(demand)>0.d0.and..not.feeding) write(*,'(a)') ' EGAF: secondary demand exceeds available continuum flux.'
+    if (sum(demand)>0.d0.and..not.feeding) write(egaf_diag_unit,'(a)') ' EGAF: secondary demand exceeds available continuum flux.'
     egaf_applied=.true.
     call egaf_write_primary(real(Einc,dbl),1.d0)
-    if (unsafe>0.d0) write(*,'(a,es12.5)') ' EGAF: potentially non-capture gamma fraction=',unsafe/capture
-    write(*,'(a,es12.5,a,f10.6,a,i0)') ' EGAF: Einc=',Einc,' weight=',weight,' constrained primaries=',count(fixed)
+    if (unsafe>0.d0) write(egaf_diag_unit,'(a,es12.5)') ' EGAF: potentially non-capture gamma fraction=',unsafe/capture
+    write(egaf_diag_unit,'(a,es12.5,a,f10.6,a,i0)') ' EGAF: Einc=',Einc,' weight=',weight,' constrained primaries=',count(fixed)
     deallocate(flux)
     return
 900 continue
-    write(*,'(a,i0)') ' EGAF: rejection reason code=',reason
+    write(egaf_diag_unit,'(a,i0)') ' EGAF: rejection reason code=',reason
     select case(reason)
-    case(1); write(*,'(a)') ' EGAF: nonfinite capture flux'
-    case(2); write(*,'(a)') ' EGAF: zero/negative flux'
-    case(3); write(*,'(a)') ' EGAF: original HF flux above particle threshold exceeds 0.1 percent'
-    case(4); write(*,'(a)') ' EGAF: mismatch with xsbinary(0)'
-    case(5); write(*,'(a)') ' EGAF: mismatch with initial population'
-    case(6); write(*,'(a)') ' EGAF: negative remaining primary probability'
-    case(7); write(*,'(a)') ' EGAF: zero HF support for measured destination'
-    case(8); write(*,'(a)') ' EGAF: zero support for initial spin/parity row'
-    case(9); write(*,'(a)') ' EGAF: IPF iteration did not converge'
-    case(10); write(*,'(a)') ' EGAF: adjusted HF flux above particle threshold exceeds 0.1 percent'
-    case(11); write(*,'(a)') ' EGAF: adjusted total gamma flux not conserved'
+    case(1); write(egaf_diag_unit,'(a)') ' EGAF: nonfinite capture flux'
+    case(2); write(egaf_diag_unit,'(a)') ' EGAF: zero/negative flux'
+    case(3); write(egaf_diag_unit,'(a)') ' EGAF: original HF flux above particle threshold exceeds 0.1 percent'
+    case(4); write(egaf_diag_unit,'(a)') ' EGAF: mismatch with xsbinary(0)'
+    case(5); write(egaf_diag_unit,'(a)') ' EGAF: mismatch with initial population'
+    case(6); write(egaf_diag_unit,'(a)') ' EGAF: negative remaining primary probability'
+    case(7); write(egaf_diag_unit,'(a)') ' EGAF: zero HF support for measured destination'
+    case(8); write(egaf_diag_unit,'(a)') ' EGAF: zero support for initial spin/parity row'
+    case(9); write(egaf_diag_unit,'(a)') ' EGAF: IPF iteration did not converge'
+    case(10); write(egaf_diag_unit,'(a)') ' EGAF: adjusted HF flux above particle threshold exceeds 0.1 percent'
+    case(11); write(egaf_diag_unit,'(a)') ' EGAF: adjusted total gamma flux not conserved'
     end select
-    write(*,'(a,es12.5)') ' EGAF: primary HF constraints infeasible or not capture-only; using TALYS at E=',Einc
+    write(egaf_diag_unit,'(a,es12.5)') ' EGAF: primary HF constraints infeasible or not capture-only; using TALYS at E=',Einc
     deallocate(flux)
   end subroutine
 
@@ -458,13 +461,13 @@ contains
     integer,intent(in)::z,n
     if (.not.egaf_applied.or.z/=0.or.n/=0.or.capture<=0.d0) return
     if (abs(xspopnuc(0,0)-capture)>1.d-3*capture) &
- &    write(*,'(a,es12.5)') ' EGAF: warning, final capture/primary gamma flux = ',xspopnuc(0,0)/capture
+ &    write(egaf_diag_unit,'(a,es12.5)') ' EGAF: warning, final capture/primary gamma flux = ',xspopnuc(0,0)/capture
   end subroutine
 
   subroutine egaf_continuum_report(z,n)
     integer,intent(in)::z,n
     if (.not.egaf_applied.or..not.feeding.or.z/=0.or.n/=0) return
-    write(*,'(a,es12.5,a,es12.5)') ' EGAF: unmet secondary lower bound (mb)=',sum(demand), &
+    write(egaf_diag_unit,'(a,es12.5,a,es12.5)') ' EGAF: unmet secondary lower bound (mb)=',sum(demand), &
  & ' remaining crossing budget (mb)=',remaining
   end subroutine
 
