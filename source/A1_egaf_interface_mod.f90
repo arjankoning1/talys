@@ -218,7 +218,7 @@ contains
     ! Iterative proportional fitting of WFC-corrected gamma exit flux.
     ! Rows: compound J/parity. Columns: observed destinations + all others.
     ! The total for each row and all non-gamma channels remain unchanged.
-    integer :: n,j,pp,r,c,nr,nc,it,t
+    integer :: n,j,pp,r,c,nr,nc,it,t,reason
     integer,allocatable :: group(:)
     real(dbl),allocatable :: mat(:,:),base(:,:),rt(:),ct(:),fac(:,:),newpop(:,:,:),oldpop(:,:,:)
     real(dbl) :: v,tot,err,limit,cut,unsafe
@@ -228,6 +228,7 @@ contains
       return
     endif
     egaf_active=.false.
+    reason=0
     nr=2*(jm+1)
     nc=count(fixed)+1
     allocate(group(0:m),mat(nr,nc),base(nr,nc),rt(nr),ct(nc),fac(nr,nc), &
@@ -251,7 +252,9 @@ contains
     enddo
     rt=sum(base,dim=2)
     capture=sum(rt)
+    reason=1
     if (.not.ieee_is_finite(capture)) goto 900
+    reason=2
     if (capture<=0.d0 .or. any(base<0.d0)) goto 900
     ! If a populated gamma exit is above ANY open particle threshold, the
     ! first gamma cross section is not necessarily the capture cross section.
@@ -270,8 +273,26 @@ contains
     enddo
     ! A bin can straddle Sn by the tiny incident energy.  Permit at most
     ! 0.1% potentially non-capture flux, and check again after reweighting.
+    write(*,'(a,i0,a,i0,a,es12.5)') ' EGAF: Nlast=',nl,' constrained=',count(fixed),' sum p=',sum(p)
+    write(*,'(a,es12.5,a,es12.5)') ' EGAF: first gamma flux [mb]=',capture,' xsbinary(0)=',xsbinary(0)
+    write(*,'(a,es12.5,a,es12.5)') ' EGAF: minimum separation [MeV]=',limit,' unsafe fraction=',unsafe/capture
+    do t=1,6
+      if (.not.parskip(t)) write(*,'(a,i0,a,es12.5)') ' EGAF: particle type=',t,' S [MeV]=',S(0,0,t)
+    enddo
+    do n=0,m
+      if (.not.unbound(n)) cycle
+      v=sum(oldpop(:,:,n))
+      if (v<=0.d0) cycle
+      write(*,'(a,i0,3(a,es12.5))') ' EGAF: unbound bin=',n,' Ex=',Ex(n,0,0), &
+ &      ' dEx=',deltaEx(n,0,0),' flux/capture=',v/capture
+    enddo
+    reason=3
     if (unsafe>1.d-3*capture) goto 900
+    reason=4
     if (abs(capture-real(xsbinary(0),dbl))>1.d-5*capture) goto 900
+    reason=5
+    v=maxval(abs(oldpop-pop(0,0)%xspop(:,:,0:m)))/capture
+    write(*,'(a,es12.5)') ' EGAF: population mismatch/capture=',v
     if (maxval(abs(oldpop-pop(0,0)%xspop(:,:,0:m)))>1.d-5*capture) goto 900
     ct=sum(base,dim=1)
     do n=0,nl
@@ -280,6 +301,13 @@ contains
       ct(c)=(1.d0-weight)*ct(c)+weight*capture*p(n)
     enddo
     ct(nc)=capture-sum(ct(1:nc-1))
+    write(*,'(a)') ' EGAF: level     Ex [MeV]      HF yield      requested yield'
+    do n=0,nl
+      if (.not.fixed(n)) cycle
+      c=group(n)
+      write(*,'(i12,3es16.7)') n,edis(0,0,n),sum(base(:,c))/capture,ct(c)/capture
+    enddo
+    reason=6
     if (ct(nc)<-1.d-12*capture) goto 900
     ct(nc)=max(0.d0,ct(nc))
     mat=base/capture; rt=rt/capture; ct=ct/capture
@@ -291,6 +319,11 @@ contains
         else if (tot>0.d0) then
           mat(:,c)=mat(:,c)*(ct(c)/tot)
         else
+          reason=7
+          write(*,'(a,i0,a,es12.5)') ' EGAF: inaccessible destination group=',c,' target fraction=',ct(c)
+          do n=0,nl
+            if (fixed(n).and.group(n)==c) write(*,'(a,i0,a,es12.5)') ' EGAF: level=',n,' Ex=',edis(0,0,n)
+          enddo
           goto 900
         endif
       enddo
@@ -301,13 +334,19 @@ contains
         else if (tot>0.d0) then
           mat(r,:)=mat(r,:)*(rt(r)/tot)
         else
+          reason=8
+          write(*,'(a,i0,a,es12.5)') ' EGAF: inaccessible initial spin/parity row=',r,' target fraction=',rt(r)
           goto 900
         endif
       enddo
       err=max(maxval(abs(sum(mat,dim=1)-ct)),maxval(abs(sum(mat,dim=2)-rt)))
       if (err<=1.d-10) exit
     enddo
-    if (it>10000) goto 900
+    reason=9
+    if (it>10000) then
+      write(*,'(a,es12.5)') ' EGAF: final IPF residual=',err
+      goto 900
+    endif
     fac=0.d0
     do r=1,nr
       do c=1,nc
@@ -323,12 +362,17 @@ contains
         enddo
       enddo
     enddo
+    reason=11
     if (abs(sum(newpop)-capture)>1.d-8*capture) goto 900
     unsafe=0.d0
     do n=0,m
       if (unbound(n)) unsafe=unsafe+sum(newpop(:,:,n))
     enddo
-    if (unsafe>1.d-3*capture) goto 900
+    reason=10
+    if (unsafe>1.d-3*capture) then
+      write(*,'(a,es12.5)') ' EGAF: post-fit unsafe fraction=',unsafe/capture
+      goto 900
+    endif
     pop(0,0)%xspop(:,:,0:m)=newpop
     do n=0,m
       v=sum(newpop(:,:,n))
@@ -355,6 +399,20 @@ contains
     deallocate(flux)
     return
 900 continue
+    write(*,'(a,i0)') ' EGAF: rejection reason code=',reason
+    select case(reason)
+    case(1); write(*,'(a)') ' EGAF: nonfinite capture flux'
+    case(2); write(*,'(a)') ' EGAF: zero/negative flux'
+    case(3); write(*,'(a)') ' EGAF: original HF flux above particle threshold exceeds 0.1 percent'
+    case(4); write(*,'(a)') ' EGAF: mismatch with xsbinary(0)'
+    case(5); write(*,'(a)') ' EGAF: mismatch with initial population'
+    case(6); write(*,'(a)') ' EGAF: negative remaining primary probability'
+    case(7); write(*,'(a)') ' EGAF: zero HF support for measured destination'
+    case(8); write(*,'(a)') ' EGAF: zero support for initial spin/parity row'
+    case(9); write(*,'(a)') ' EGAF: IPF iteration did not converge'
+    case(10); write(*,'(a)') ' EGAF: adjusted HF flux above particle threshold exceeds 0.1 percent'
+    case(11); write(*,'(a)') ' EGAF: adjusted total gamma flux not conserved'
+    end select
     write(*,'(a,es12.5)') ' EGAF: primary HF constraints infeasible or not capture-only; using TALYS at E=',Einc
     deallocate(flux)
   end subroutine
