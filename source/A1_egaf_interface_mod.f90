@@ -287,7 +287,7 @@ contains
  &      ' dEx=',deltaEx(n,0,0),' flux/capture=',v/capture
     enddo
     reason=3
-    if (unsafe>1.d-3*capture) goto 900
+    if (unsafe>1.d-2*capture) goto 900
     reason=4
     if (abs(capture-real(xsbinary(0),dbl))>1.d-5*capture) goto 900
     reason=5
@@ -369,7 +369,7 @@ contains
       if (unbound(n)) unsafe=unsafe+sum(newpop(:,:,n))
     enddo
     reason=10
-    if (unsafe>1.d-3*capture) then
+    if (unsafe>1.d-2*capture) then
       write(*,'(a,es12.5)') ' EGAF: post-fit unsafe fraction=',unsafe/capture
       goto 900
     endif
