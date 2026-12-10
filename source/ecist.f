@@ -3422,6 +3422,8 @@ c input of level description.                                           lecl-097
       wv(4,1)=dsqrt(ck*wv(3,1)*wv(1,1)*wv(2,1)/(wv(1,1)+wv(2,1)))       lecl-121
       go to 7                                                           lecl-122
 c relativistic c.-m. energy ecm=sqrt((m1+m2)**2+2*m2*elab))-m1-m2.      lecl-123
+c 6 wv(3,1)=cm*(dsqrt((wv(1,1)+wv(2,1))**2+2.d0*wv(2,1)*e/cm)-wv(1,1)-  lecl-124
+c    1wv(2,1))                                                          lecl-125
 c cancellation-free form of the same expression (exact at low e)
     6 wv(3,1)=2.d0*wv(2,1)*e/(dsqrt((wv(1,1)+wv(2,1))**2+2.d0*          lecl-124
      1wv(2,1)*e/cm)+wv(1,1)+wv(2,1))                                    lecl-125
