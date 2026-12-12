@@ -20,7 +20,7 @@ subroutine checkkeyword
 ! *** Declaration of local data
 !
   implicit none
-  integer, parameter :: numkey=451        ! number of keywords
+  integer, parameter :: numkey=453        ! number of keywords
   integer            :: i                 ! counter
   integer            :: j                 ! counter
   character(len=132) :: key               ! keyword
@@ -46,7 +46,8 @@ subroutine checkkeyword
  &  'coulomb', 'cpang', 'cstrip', 'ctable', 'ctableadjust', 'ctmglobal', 'd0', 'd1adjust', 'd2adjust', 'd3adjust', 'ddxmode', &
  &  'deformfile', 'deltaw', 'densfile',  &
  &  'deuteronomp', 'disctable', 'dispersion', 'dnfit', 'e0', 'e0adjust', 'e1file', 'eback', 'ebeam', 'eciscalc', 'eciscompound', &
- &  'ecisdwba', 'ecissave', 'ecisstep', 'egaf', 'egr', 'egradjust', 'ejectiles', 'ejoin', 'electronconv', 'element', 'elow',  &
+ &  'ecisdwba', 'ecissave', 'ecisstep', 'egaf', 'egafeend', 'egafestart', &
+ &  'egr', 'egradjust', 'ejectiles', 'ejoin', 'electronconv', 'element', 'elow',  &
  &  'elwidth', 'emsdmin', 'endf', 'endfdetail', 'endfecis', 'energy', 'epr', 'epradjust', 'emaxpseudores','equidistant',  &
  &  'equispec', 'estop', 'esurf', 'etable', &
  &  'etableadjust', 'exmatch', 'exmatchadjust', 'expmass', 'ffevaporation', 'ffmodel', 'ffspin', 'fileangle', 'filechannels', &

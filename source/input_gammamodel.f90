@@ -12,6 +12,7 @@ subroutine input_gammamodel
 !
   use A0_talys_mod
   use A1_error_handling_mod
+  use, intrinsic :: ieee_arithmetic, only: egaf_is_finite => ieee_is_finite
 !
 ! Definition of single and double precision variables
 !   sgl               ! single precision kind
@@ -80,6 +81,8 @@ subroutine input_gammamodel
   if (strength <= 2) strengthM1 = 2
   ldmodelracap = 3
   egafmodel = 0
+  egafestart = 0.d0
+  egafeend = 0.d0
 !
 ! **************** Read input variables *******************
 !
@@ -116,6 +119,20 @@ subroutine input_gammamodel
       read(value, *, iostat = istat) egafmodel
       if (istat /= 0) call read_error(line, istat)
       call range_integer_error('egaf', egafmodel, 0, 3)
+      cycle
+    endif
+    if (key == 'egafestart') then
+      read(value, *, iostat = istat) egafestart
+      if (istat /= 0) call read_error(line, istat)
+      if (.not.egaf_is_finite(egafestart) .or. egafestart < 0.d0) &
+ &      error stop 'TALYS: egafestart must be nonnegative and finite (MeV)'
+      cycle
+    endif
+    if (key == 'egafeend') then
+      read(value, *, iostat = istat) egafeend
+      if (istat /= 0) call read_error(line, istat)
+      if (.not.egaf_is_finite(egafeend) .or. egafeend < 0.d0) &
+ &      error stop 'TALYS: egafeend must be nonnegative and finite (MeV)'
       cycle
     endif
     if (key == 'e1file') then
@@ -189,6 +206,8 @@ subroutine input_gammamodel
       cycle
     endif
   enddo
+  if (egafestart > 0.d0 .and. egafeend > 0.d0 .and. egafestart >= egafeend) &
+ &  error stop 'TALYS: egafestart must be smaller than egafeend'
   return
 end subroutine input_gammamodel
 ! Copyright A.J. Koning 2021

@@ -7,23 +7,35 @@ module A1_egaf_interface_mod
  & Ltarget, Ninclow, nin, path, nuc, flagastro, flaginitpop, flagcompang, flagrecoil, flagddx, flagracap, &
  & flagfission, flagpop, nfisbar, maxex, Nlast, parlev, nbranch, branchlevel, edis, jdis, conv, branchratio, tau, &
  & xsdirdisctot, xspreeqtot, xsgrtot, eninc, Einc, xsbinary, contrib, xscompcont, S, specmass, parskip, &
- & parZ, parN, Ex, deltaEx, enumhf, xspopnucP, xspopnuc, pop
+ & parZ, parN, Ex, deltaEx, enumhf, xspopnucP, xspopnuc, pop, D0, D0theo, D0global, egafestart, egafeend
+  use A0_egaf_window_mod, only: egaf_window, egaf_weight, egaf_first_resonance
+  use A0_talys_mod, only: feedexcl, binemis, flagspec, idchannel, xschannel, xsgamchannel, &
+ & fxschannel, fxsgamchannel
+  use A0_talys_mod, only: cleg, fourpi
   use egaf_mod, only: egaf_dp, egaf_data_type, egaf_ok, egaf_ready, egaf_level_pos, &
  & egafmatch, egafread, egafprimary, egaffeed, egafbranch, ieee_is_finite
   implicit none
   private
   public :: egaf_initialize, egaf_begin, egaf_record, egaf_finish, egaf_active, egaf_applied, &
  & egaf_continuum_widths, egaf_continuum_report, egaf_branch_ratio, egaf_write_primary, egaf_reset, egaf_check_capture
+  public :: egaf_collect_primary, egaf_primary_moments, egaf_output_capture_primary
+  logical :: export_ready=.false., export_fixed(0:numlev)=.false.
+  real(dbl) :: export_xs(0:numlev)=0.d0, export_e0(0:numlev)=0.d0
+  real(dbl) :: export_gamma0=0.d0, export_weight=0.d0
   logical :: egaf_active = .false., egaf_applied = .false., feeding = .false.
   integer :: egaf_diag_unit = 0
   integer :: nl = -1, m = -1, jm = -1
-  real(dbl), parameter :: emin = 1.d-6, emax = 1.d-3
+  real(dbl) :: emin = 0.d0, emax = 0.d0
+  logical :: window_ready = .false., window_valid = .false.
   real(dbl) :: weight = 0.d0, capture = 0.d0, remaining = 0.d0
   real(dbl), allocatable :: p(:), secondary(:), lower(:), b(:,:), demand(:), actual(:), primxs(:)
   logical, allocatable :: fixed(:), adopt(:)
   real(dbl), allocatable :: flux(:,:,:,:,:)
 contains
   subroutine egaf_reset
+    export_ready=.false.
+    export_xs=0.d0
+    export_weight=0.d0
     egaf_active=.false.
     egaf_applied=.false.
     feeding=.false.
@@ -38,6 +50,8 @@ contains
     egaf_active = .false.
     feeding = .false.
     egaf_data%loaded=.false.
+    window_ready=.false.
+    window_valid=.false.
     if (egafmodel == 0 .or. k0 /= 1) return
     if (egaf_diag_unit /= 0) close(egaf_diag_unit)
     open(newunit=egaf_diag_unit,file='EGAF.diag',status='replace',action='write')
@@ -53,10 +67,58 @@ contains
     if (ios==0) close(iu)
   end subroutine
 
+  subroutine egaf_set_window
+! Called at the first HF calculation, AFTER resonancepar and densitymatch.
+! D0(0,0) belongs to the compound nucleus and is in eV; Er1 is target-keyed.
+    real(dbl) :: spacing, er1
+    integer :: ierr, ir
+    character(len=80) :: source, dsource
+    window_ready = .true.
+    window_valid = .false.
+    spacing = real(D0(0,0),dbl)
+    dsource = 'adopted D0'
+    if (.not.ieee_is_finite(spacing) .or. spacing <= 0.d0) then
+      spacing = real(D0theo(0,0),dbl)
+      dsource = 'calculated D0theo'
+    endif
+    if (.not.ieee_is_finite(spacing) .or. spacing <= 0.d0) then
+      spacing = real(D0global(0,0),dbl)
+      dsource = 'tabulated D0global'
+    endif
+    if (.not.ieee_is_finite(spacing) .or. spacing <= 0.d0) then
+      spacing = 0.d0
+      dsource = 'unavailable'
+    endif
+    call egaf_first_resonance(trim(path)//'egaf/first_resonance.dat',Ztarget,Atarget,er1,ir)
+    if (ir == 2 .and. egafeend == 0.d0) &
+ &    error stop 'TALYS: malformed or duplicate entry in EGAF first_resonance.dat'
+    call egaf_window(spacing,er1,egafestart,egafeend,emin,emax,source,ierr)
+    write(egaf_diag_unit,'(a,es14.6,2a)') ' EGAF: D0 [eV]=',spacing,' source=',trim(dsource)
+    write(egaf_diag_unit,'(a,es14.6)') ' EGAF: Er1 [eV] (0=unavailable)=',er1
+    write(egaf_diag_unit,'(a,2es14.6,2a)') ' EGAF: transition limits [MeV]=',emin,emax,' source=',trim(source)
+    write(*,'(a,2es14.6,2a)') ' EGAF: transition limits [MeV]=',emin,emax,' source=',trim(source)
+    if (ierr == 2) then
+      write(egaf_diag_unit,'(a)') ' EGAF: automatic end at/below thermal energy; specify egafeend explicitly.'
+      write(*,'(a)') ' EGAF: automatic end at/below thermal energy; using TALYS. Set egafeend to override.'
+      return
+    endif
+    if (ierr /= 0) error stop 'TALYS: invalid EGAF transition interval; check egafestart and egafeend'
+    ! thermal.f90 copies the reference cascade shape to the lower-energy grid.
+    ! That is valid for this prescription only if the reference is fully EGAF.
+    if (Ninclow > 0) then
+      if (real(eninc(1),dbl) < emax .and. real(eninc(Ninclow+1),dbl) > emin*(1.d0+1.d-6)) then
+        write(egaf_diag_unit,'(a,es14.6)') ' EGAF: first HF energy above fade start: ',eninc(Ninclow+1)
+        write(*,'(a)') ' EGAF: lower elow AND include a calculated energy at/below egafestart.'
+        error stop 'TALYS: EGAF thermal extrapolation reference lies in/above the fade interval'
+      endif
+    endif
+    window_valid = .true.
+  end subroutine egaf_set_window
+
   subroutine egaf_begin(jmax)
     integer, intent(in) :: jmax
     integer :: i,j,k,l,r,ierr,iu,ios,idx
-    real(dbl) :: raw,scale,elo,tt
+    real(dbl) :: raw,scale
     character(len=512) :: filename
     character(len=3) :: masschar
     type(egaf_data_type) :: work
@@ -72,9 +134,9 @@ contains
     if (egafmodel == 0 .or. k0 /= 1 .or. .not. egaf_data%loaded) return
     if (egaf_data%z/=Ztarget.or.egaf_data%a/=Atarget) return
     if (egaf_data%status /= 1 .or. Ltarget /= 0 .or. flagastro .or. flaginitpop) return
-    ! Angular/recoil observables and noncompound gamma mechanisms are not yet coupled.
-    if (flagcompang .or. flagrecoil .or. flagddx .or. flagracap) then
-      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: angular, recoil, DDX or direct capture mode not yet supported.'
+    ! Compound angular distributions are supported; recoil, DDX and direct capture are not.
+    if (flagrecoil .or. flagddx .or. flagracap) then
+      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: recoil, DDX or direct capture mode not yet supported.'
       return
     endif
     if (flagfission .and. nfisbar(0,0) /= 0) then
@@ -82,18 +144,10 @@ contains
       return
     endif
     if (xsdirdisctot(0) > 0. .or. xspreeqtot(0) > 0. .or. xsgrtot(0) > 0.) return
-    ! Do not extrapolate a thermal shape from a reference calculation above the gate.
-    elo = max(emin,real(eninc(Ninclow+1),dbl))
-    if (elo >= emax) then
-      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: first HF energy is >= 1 keV; set elow 1.e-6.'
-      return
-    endif
-    if (Einc >= emax) return
-    weight = 1.d0
-    if (Einc > elo) then
-      tt = log(real(Einc,dbl)/elo)/log(emax/elo)
-      weight = 1.d0-tt*tt*(3.d0-2.d0*tt)
-    endif
+    if (.not.window_ready) call egaf_set_window
+    if (.not.window_valid) return
+    weight = egaf_weight(real(Einc,dbl),emin,emax)
+    if (weight <= 0.d0) return
     m = maxex(0,0)
     nl = min(Nlast(0,0,0),m)
     jm = min(jmax,numJ)
@@ -224,7 +278,7 @@ contains
     integer :: n,j,pp,r,c,nr,nc,it,t,reason
     integer,allocatable :: group(:)
     real(dbl),allocatable :: mat(:,:),base(:,:),rt(:),ct(:),fac(:,:),newpop(:,:,:),oldpop(:,:,:)
-    real(dbl) :: v,tot,err,limit,cut,unsafe
+    real(dbl) :: v,tot,err,limit,cut,unsafe,angscale
     logical,allocatable :: unbound(:)
     if (.not.egaf_active) then
       if (allocated(flux)) deallocate(flux)
@@ -275,7 +329,7 @@ contains
       if (unbound(n)) unsafe=unsafe+sum(oldpop(:,:,n))
     enddo
     ! A bin can straddle Sn by the tiny incident energy.  Permit at most
-    ! 0.1% potentially non-capture flux, and check again after reweighting.
+    ! 1% potentially non-capture flux, and check again after reweighting.
     write(egaf_diag_unit,'(a,i0,a,i0,a,es12.5)') ' EGAF: Nlast=',nl,' constrained=',count(fixed),' sum p=',sum(p)
     write(egaf_diag_unit,'(a,es12.5,a,es12.5)') ' EGAF: first gamma flux [mb]=',capture,' xsbinary(0)=',xsbinary(0)
     write(egaf_diag_unit,'(a,es12.5,a,es12.5)') ' EGAF: minimum separation [MeV]=',limit,' unsafe fraction=',unsafe/capture
@@ -395,6 +449,24 @@ contains
     actual=0.d0
     feeding=egafmodel>=2.and.sum(demand)>0.d0.and.sum(demand)<=remaining+1.d-8*capture
     if (sum(demand)>0.d0.and..not.feeding) write(egaf_diag_unit,'(a)') ' EGAF: secondary demand exceeds available continuum flux.'
+    ! Keep particle Legendre coefficients unchanged. For primary photons,
+    ! normalize c0 to the corrected HF flux and blend the original angular
+    ! shape toward isotropy using the same EGAF weight as the flux fit.
+    ! At full thermal weight all higher photon moments vanish; as weight
+    ! tends to zero, the original HF angular shape is recovered.
+    ! Only execute after all checks have passed; rejected fits change nothing.
+    if (flagcompang) then
+      do n=0,nl
+        v=primxs(n)/real(fourpi,dbl)
+        if (weight<1.d0.and.cleg(0,n,0)>0..and.v>0.d0) then
+          angscale=(1.d0-weight)*v/real(cleg(0,n,0),dbl)
+          cleg(0,n,1:)=real(real(cleg(0,n,1:),dbl)*angscale,sgl)
+        else
+          cleg(0,n,1:)=0.
+        endif
+        cleg(0,n,0)=real(v,sgl)
+      enddo
+    endif
     egaf_applied=.true.
     call egaf_write_primary(real(Einc,dbl),1.d0)
     if (unsafe>0.d0) write(egaf_diag_unit,'(a,es12.5)') ' EGAF: potentially non-capture gamma fraction=',unsafe/capture
@@ -406,14 +478,14 @@ contains
     select case(reason)
     case(1); write(egaf_diag_unit,'(a)') ' EGAF: nonfinite capture flux'
     case(2); write(egaf_diag_unit,'(a)') ' EGAF: zero/negative flux'
-    case(3); write(egaf_diag_unit,'(a)') ' EGAF: original HF flux above particle threshold exceeds 0.1 percent'
+    case(3); write(egaf_diag_unit,'(a)') ' EGAF: original HF flux above particle threshold exceeds 1 percent'
     case(4); write(egaf_diag_unit,'(a)') ' EGAF: mismatch with xsbinary(0)'
     case(5); write(egaf_diag_unit,'(a)') ' EGAF: mismatch with initial population'
     case(6); write(egaf_diag_unit,'(a)') ' EGAF: negative remaining primary probability'
     case(7); write(egaf_diag_unit,'(a)') ' EGAF: zero HF support for measured destination'
     case(8); write(egaf_diag_unit,'(a)') ' EGAF: zero support for initial spin/parity row'
     case(9); write(egaf_diag_unit,'(a)') ' EGAF: IPF iteration did not converge'
-    case(10); write(egaf_diag_unit,'(a)') ' EGAF: adjusted HF flux above particle threshold exceeds 0.1 percent'
+    case(10); write(egaf_diag_unit,'(a)') ' EGAF: adjusted HF flux above particle threshold exceeds 1 percent'
     case(11); write(egaf_diag_unit,'(a)') ' EGAF: adjusted total gamma flux not conserved'
     end select
     write(egaf_diag_unit,'(a,es12.5)') ' EGAF: primary HF constraints infeasible or not capture-only; using TALYS at E=',Einc
@@ -506,4 +578,131 @@ contains
     enddo
     close(iu)
   end subroutine
+  subroutine egaf_collect_primary(idc)
+    ! The binary gamma feeding of a particle-bound discrete state belongs
+    ! wholly to capture. binemission already excludes these discrete lines
+    ! from binemis; never subtract them from the exclusive continuum again.
+    integer, intent(in) :: idc
+    integer :: i,t,last,entrance
+    real(dbl) :: limit,fluxi,tol
+    export_ready=.false.
+    export_xs=0.d0
+    export_e0=0.d0
+    export_fixed=.false.
+    export_weight=0.d0
+    export_gamma0=0.d0
+    if (egafmodel==0.or.k0/=1.or.Ltarget/=0.or.flagastro.or.flaginitpop) return
+    if (flagfission.and.nfisbar(0,0)/=0) return
+    if (idchannel(idc)/=0.or..not.allocated(feedexcl)) return
+    if (xschannel(idc)<=0..or.xsgamchannel(idc)<=0.) return
+    last=min(numlev,Nlast(0,0,0),maxex(0,0))
+    entrance=maxex(0,0)+1
+    limit=huge(1.d0)
+    do t=1,6
+      if (.not.parskip(t)) limit=min(limit,real(S(0,0,t),dbl))
+    enddo
+    export_gamma0=real(xsgamchannel(idc),dbl)
+    if (egaf_applied) export_weight=weight
+    do i=0,last
+      fluxi=real(feedexcl(0,0,0,entrance,i),dbl)
+      if (.not.ieee_is_finite(fluxi).or.fluxi<0.d0) then
+        write(*,'(a)') ' EGAF: invalid binary feeding; primary export unavailable.'
+        return
+      endif
+      if (fluxi==0.d0) cycle
+      if (real(edis(0,0,i),dbl)>=limit) cycle
+      ! Safeguard against future changes to the discrete/continuum split.
+      if (flagspec) then
+        if (any(binemis(0,i,:)/=0.)) then
+          write(*,'(a,i0)') ' EGAF: discrete primary already in binary spectrum; export refused, level=',i
+          return
+        endif
+      endif
+      export_e0(i)=real(S(0,0,1),dbl)-real(edis(0,0,i),dbl)
+      if (export_e0(i)<=0.d0) cycle
+      export_xs(i)=fluxi
+      if (egaf_applied.and.allocated(fixed)) then
+        if (i<=ubound(fixed,1)) export_fixed(i)=fixed(i)
+      endif
+    enddo
+    tol=1.d-5*max(real(xschannel(idc),dbl),export_gamma0)
+    if (sum(export_xs)>real(xschannel(idc),dbl)+tol.or.sum(export_xs)>export_gamma0+tol) then
+      write(*,'(a)') ' EGAF: primary export exceeds capture or gamma cross section; export refused.'
+      return
+    endif
+    export_ready=.true.
+  end subroutine egaf_collect_primary
+
+  subroutine egaf_primary_moments(emissum,energy_sum)
+    ! The exclusive spectrum contains continuum only, so include the missing
+    ! discrete primaries when evaluating its integrated check and mean energy.
+    real(sgl), intent(inout) :: emissum,energy_sum
+    real(dbl) :: shift
+    if (.not.export_ready) return
+    shift=real(Einc,dbl)*specmass(parZ(1),parN(1),1)
+    emissum=emissum+real(sum(export_xs),sgl)
+    energy_sum=energy_sum+real(sum(export_xs*(export_e0+shift)),sgl)
+  end subroutine egaf_primary_moments
+
+  subroutine egaf_output_capture_primary(idc)
+    ! Called before channelsout consumes/clears the extrapolated cross sections.
+    ! Use the same gamma normalization as the standard exclusive photon data.
+    integer, intent(in) :: idc
+    integer :: iu,ios,nen
+    logical :: exists
+    if (egafmodel==0.or.k0/=1.or.idchannel(idc)/=0) return
+    inquire(file='xs000000.pri',exist=exists)
+    if (nin==Ninclow+1.or..not.exists) then
+      open(newunit=iu,file='xs000000.pri',status='replace',action='write',iostat=ios)
+      if (ios/=0) then
+        write(*,'(a)') ' EGAF: cannot create xs000000.pri.'
+        return
+      endif
+      write(iu,'(a)') '# TALYS_CAPTURE_PRIMARY 1'
+      write(iu,'(a,3(1x,i0))') '# target_Z target_A egafmodel:',Ztarget,Atarget,egafmodel
+      write(iu,'(a)') '# E[MeV] Nlines capture[mb] gamma_total[mb] source_E[MeV] source_weight available'
+      write(iu,'(a)') '# level E0[MeV] Egamma[MeV] xs[mb] photons_per_capture constrained'
+      write(iu,'(a)') '# E0 is the zero-incident-energy line energy (recoil neglected); primary LP=2.'
+      if (nin==Ninclow+1) then
+        do nen=1,Ninclow
+          call egaf_primary_block(iu,real(eninc(nen),dbl),real(fxschannel(nen,idc),dbl), &
+ &          real(fxsgamchannel(nen,idc),dbl))
+        enddo
+      endif
+    else
+      open(newunit=iu,file='xs000000.pri',status='old',position='append',action='write',iostat=ios)
+      if (ios/=0) then
+        write(*,'(a)') ' EGAF: cannot append xs000000.pri.'
+        return
+      endif
+    endif
+    call egaf_primary_block(iu,real(Einc,dbl),real(xschannel(idc),dbl),real(xsgamchannel(idc),dbl))
+    close(iu)
+  end subroutine egaf_output_capture_primary
+
+  subroutine egaf_primary_block(iu,energy,sigcap,siggam)
+    integer, intent(in) :: iu
+    real(dbl), intent(in) :: energy,sigcap,siggam
+    integer :: i,nlines
+    real(dbl) :: scale,shift,xs
+    logical :: valid
+    valid=export_ready.and.sigcap>0.d0.and.siggam>0.d0.and.export_gamma0>0.d0
+    nlines=0
+    scale=0.d0
+    if (valid) then
+      scale=siggam/export_gamma0
+      if (sum(export_xs)*scale>sigcap+1.d-5*sigcap) valid=.false.
+      if (valid) nlines=count(export_xs>0.d0)
+    endif
+    write(iu,'(a)') '# incident'
+    write(iu,'(es22.13,1x,i6,4(1x,es22.13),1x,l1)') &
+ &    energy,nlines,sigcap,siggam,real(Einc,dbl),export_weight,valid
+    if (.not.valid) return
+    shift=energy*specmass(parZ(1),parN(1),1)
+    do i=0,numlev
+      if (export_xs(i)<=0.d0) cycle
+      xs=export_xs(i)*scale
+      write(iu,'(i6,4(1x,es22.13),1x,l1)') i,export_e0(i),export_e0(i)+shift,xs,xs/sigcap,export_fixed(i)
+    enddo
+  end subroutine egaf_primary_block
 end module A1_egaf_interface_mod

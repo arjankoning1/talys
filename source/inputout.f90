@@ -514,6 +514,10 @@ subroutine inputout
  & yesno(flagstrengthjp)
   write(*, '(" gnorm               ", a1, "     flaggnorm    flag to normalize PSF to average radiative width")') yesno(flaggnorm)
   write(*, '(" egaf                ", i2, "     egafmodel    EGAF thermal capture model")') egafmodel
+  if (egafmodel > 0) then
+    write(*, '(" egafestart       ", es12.5, "  EGAF fade start [MeV]; 0=auto")') egafestart
+    write(*, '(" egafeend         ", es12.5, "  EGAF fade end   [MeV]; 0=auto")') egafeend
+  endif
 ! 
 ! 6. Pre-equilibrium
 !

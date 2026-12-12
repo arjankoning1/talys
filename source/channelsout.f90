@@ -11,6 +11,7 @@ subroutine channelsout
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_output_capture_primary
 !
 ! Definition of single and double precision variables
 !   sgl               ! single precision kind
@@ -187,6 +188,14 @@ subroutine channelsout
 !
 ! ****************** Output of channel cross sections ******************
 !
+  ! Export before fxschannel and fxsgamchannel are cleared by output.
+  if (egafmodel>0.and.k0==1) then
+    do idc=0,idnum
+      if (idchannel(idc)/=0) cycle
+      call egaf_output_capture_primary(idc)
+      exit
+    enddo
+  endif
   indent = 0
   id2 = indent + 2
   id4 = indent + 4

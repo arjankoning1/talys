@@ -11,6 +11,7 @@ subroutine channels
 ! *** Use data from other modules
 !
   use A0_talys_mod
+  use A1_egaf_interface_mod, only: egaf_collect_primary, egaf_primary_moments
 !
 ! Definition of single and double precision variables
 !   sgl               ! single precision kind
@@ -482,6 +483,7 @@ subroutine channels
 ! The result will appear in the output, if requested.
 ! Also the exclusive spectra are integrated so that they can be compared with the exclusive cross sections.
 !
+        if (egafmodel>0.and.k0==1.and.npart==0) call egaf_collect_primary(idnum)
         if (flagcheck) then
           xsparcheck(1) = xsparcheck(1) + in * xschannel(idnum)
           xsparcheck(2) = xsparcheck(2) + ip * xschannel(idnum)
@@ -511,6 +513,7 @@ subroutine channels
                     endif
                   enddo
                 enddo
+                if (egafmodel>0.and.k0==1.and.npart==0) call egaf_primary_moments(emissum,Eaveragesum)
               endif
               if (npart == 1) then
                 NL = Nlast(Zix, Nix, 0)

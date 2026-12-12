@@ -414,6 +414,8 @@ module A0_talys_mod
   integer                                                 :: strength       ! E1 strength function model
   integer                                                 :: strengthM1     ! model for M1 gamma-ray strength function
   integer                                                 :: egafmodel      ! EGAF thermal capture model
+  real(dbl) :: egafestart   ! EGAF fade start [MeV], 0 = automatic
+  real(dbl) :: egafeend     ! EGAF fade end [MeV], 0 = automatic
   type(egaf_data_type) :: egaf_data   ! thermal capture data for current target
   character(len=132), dimension(0:numZ,0:numN,0:1,numgam) :: Exlfile        ! tabulated gamma ray strength function
   real(sgl), dimension(-1:numpar)                         :: fisominit      ! correction factor for isospin forbidden transition
