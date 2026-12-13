@@ -112,24 +112,28 @@ even when TALYS gracefully stops becaue of wrong user input.
 Corrected an error found by Frank Gunsing in the printing of the E2 psf,
 it had the L=1 column printed.
 
-- November 17
+- November 17 2026
 
 Replaced all deformation lengths (delta) by deformation parameters (beta)
 in talys/structure/deformation. Also now read deformation parameters 
 connected to RIPL OMP for actinides in case that is selected.
 
-- November 18
+- November 18 2026
 
 Added alphaomp 9 (Basak) and 10 (ATOMKI) for the alpha OMPs
 
-- November 19
+- November 19 2026
 
 Solved an indexing error for angular distributions of isomeric targets,
 found by Daniel Lopez Aldama.
 
-- December 1
+- December 1 2026
 
 Solve a problem for multi-chance fission found by Daniel Lopez Aldama
 and Alejandra Martinex. Normalization erroneously skip (n,3nf) by
 giving it MT22 instead of MT38. Corrected in normalization.f90
 Also normalized xsfeed there for better consistentcy in fission output.
+
+- December 13 2026
+
+Add EGAF-based gamma-ray intenstities at and around thermal energies.
