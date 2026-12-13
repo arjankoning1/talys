@@ -135,8 +135,9 @@ contains
     if (egaf_data%z/=Ztarget.or.egaf_data%a/=Atarget) return
     if (egaf_data%status /= 1 .or. Ltarget /= 0 .or. flagastro .or. flaginitpop) return
     ! Compound angular distributions are supported; recoil, DDX and direct capture are not.
-    if (flagrecoil .or. flagddx .or. flagracap) then
-      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') ' EGAF: recoil, DDX or direct capture mode not yet supported.'
+    if (flagracap) then
+      if (nin==Ninclow+1) write(egaf_diag_unit,'(a)') &
+ &      ' EGAF: direct capture mode not yet supported.'
       return
     endif
     if (flagfission .and. nfisbar(0,0) /= 0) then
