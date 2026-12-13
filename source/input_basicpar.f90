@@ -52,7 +52,7 @@ subroutine input_basicpar
 ! ************** Defaults *************
 !
   if (k0 == 1 .and. flagendf) then
-    eninclow = 0.
+    eninclow = 1.e-11
   else
     eninclow = 1.e-6
   endif
