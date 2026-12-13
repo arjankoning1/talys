@@ -90,8 +90,10 @@ contains
       dsource = 'unavailable'
     endif
     call egaf_first_resonance(trim(path)//'egaf/first_resonance.dat',Ztarget,Atarget,er1,ir)
-    if (ir == 2 .and. egafeend == 0.d0) &
- &    error stop 'TALYS: malformed or duplicate entry in EGAF first_resonance.dat'
+    if (ir == 2 .and. egafeend == 0.d0) then
+      error stop 'TALYS: malformed or duplicate entry in EGAF first_resonance.dat'
+      STOP 1
+    endif
     call egaf_window(spacing,er1,egafestart,egafeend,emin,emax,source,ierr)
     write(egaf_diag_unit,'(a,es14.6,2a)') ' EGAF: D0 [eV]=',spacing,' source=',trim(dsource)
     write(egaf_diag_unit,'(a,es14.6)') ' EGAF: Er1 [eV] (0=unavailable)=',er1
@@ -102,7 +104,10 @@ contains
       write(*,'(a)') ' EGAF: automatic end at/below thermal energy; using TALYS. Set egafeend to override.'
       return
     endif
-    if (ierr /= 0) error stop 'TALYS: invalid EGAF transition interval; check egafestart and egafeend'
+    if (ierr /= 0) then
+      error stop 'TALYS: invalid EGAF transition interval; check egafestart and egafeend'
+      STOP 1
+    endif
     ! thermal.f90 copies the reference cascade shape to the lower-energy grid.
     ! That is valid for this prescription only if the reference is fully EGAF.
     if (Ninclow > 0) then
@@ -110,6 +115,7 @@ contains
         write(egaf_diag_unit,'(a,es14.6)') ' EGAF: first HF energy above fade start: ',eninc(Ninclow+1)
         write(*,'(a)') ' EGAF: lower elow AND include a calculated energy at/below egafestart.'
         error stop 'TALYS: EGAF thermal extrapolation reference lies in/above the fade interval'
+        STOP 1
       endif
     endif
     window_valid = .true.
