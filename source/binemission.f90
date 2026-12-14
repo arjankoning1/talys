@@ -200,16 +200,16 @@ subroutine binemission
           binemis(type, nexout, nenbeg) = binemis(type, nexout, nenbeg) * (1. - fracbot)
           binemis(type, nexout, nenend) = binemis(type, nexout, nenend) * (1. - fractop)
         endif
-      enddo
-      if (type == 0) then
-        emissum = 0.
-        do nen = nenbeg, nenend
-          emissum = emissum + binemis(type, nexout, nen) * deltaE(nen)
-        enddo
-        if (emissum > 0.) then
-          binemis(type, nexout, nenbeg:nenend) = binemis(type, nexout, nenbeg:nenend) * feedbinary(type, nexout) / emissum
+        if (type == 0) then
+          emissum = 0.
+          do nen = nenbeg, nenend
+            emissum = emissum + binemis(type, nexout, nen) * deltaE(nen)
+          enddo
+          if (emissum > 0.) then
+            binemis(type, nexout, nenbeg:nenend) = binemis(type, nexout, nenbeg:nenend) * feedbinary(type, nexout) / emissum
+          endif
         endif
-      endif
+      enddo
     endif
   enddo
   return
