@@ -5,7 +5,7 @@ subroutine channels
 !
 ! Author    : Marieke Duijvestijn and Arjan Koning
 !
-! 2021-12-30: Original code
+! 2026-12-14: Original code
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -155,6 +155,8 @@ subroutine channels
   integer          :: Zix                                                  ! charge number index for residual nucleus
   integer          :: Ztot                                                 ! number of nucleon units in exit channel
   integer          :: nexcl
+  integer          :: kbranch                                              ! branching index
+  real(sgl)        :: termgam                                              ! photon production cross section
   real(sgl)        :: Eaveragesum                                          ! help variable
   real(sgl)        :: emissum                                              ! integrated binary emission spectrum
   real(sgl)        :: fissum                                               ! help variable
@@ -362,11 +364,21 @@ subroutine channels
               term2 = term1 * xsexcl(idorg, nex)
               xsexcl(idnum, nexout) = xsexcl(idnum, nexout) + term2
               if (type == 0) then
-                gamexcl(idnum, nexout) = gamexcl(idnum, nexout) + term2
-                if (nex <= Nlast(Zcomp, Ncomp, 0)) xsgamdischan(idnum, nex, nexout) = term2
+                termgam = term2
+                if (nex <= Nlast(Zcomp, Ncomp, 0)) then
+                  if (flagelectron) then
+                    do kbranch = 1, nbranch(Zcomp, Ncomp, nex)
+                      if (branchlevel(Zcomp, Ncomp, nex, kbranch) == nexout) then
+                        termgam = term2 / (1. + conv(Zcomp, Ncomp, nex, kbranch))
+                        exit
+                      endif
+                    enddo
+                  endif
+                  xsgamdischan(idnum, nex, nexout) = termgam
+                endif
+                gamexcl(idnum, nexout) = gamexcl(idnum, nexout) + termgam
               endif
-                gamexcl(idnum, nexout) = gamexcl(idnum, nexout) + term1 * gamexcl(idorg, nex)
-!   endif
+              gamexcl(idnum, nexout) = gamexcl(idnum, nexout) + term1 * gamexcl(idorg, nex)
 !
 ! 6. Exclusive spectra per excitation energy
 !
