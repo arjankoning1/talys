@@ -37,7 +37,7 @@ subroutine separation
 !
 ! For consistency, separation energies are always calculated using two nuclear masses of the same type,
 ! i.e. both experimental or both theoretical.
-! Hence if (Zix,Nix) is in the AME2020 table but (Zr,Nr) is not, for both nuclides the theoretical masses are used.
+! Hence if (Zix,Nix) is in the AME2026 table but (Zr,Nr) is not, for both nuclides the theoretical masses are used.
 ! For the calculation of separation energies, Zix and Nix act as compound nucleus indices.
 !
   do Zix = 0, maxZ+2
