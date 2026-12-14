@@ -92,7 +92,7 @@ subroutine masses
 !
 ! ************************ Read nuclear masses *************************
 !
-! We read both the experimental masses, from AME2020, and the theoretical masses from the masstable.
+! We read both the experimental masses, from AME2026, and the theoretical masses from the masstable.
 ! The default option is to adopt the experimental nuclear mass, when available.
 ! We also read the experimental and theoretical mass excess, to enable a more precise calculation of separation energies.
 ! If we need separation energies and specific masses for nuclides up to (maxZ,maxN), we need nuclear masses up to (maxZ+4,maxN+4).
@@ -114,7 +114,7 @@ subroutine masses
     Aend = Z + Nend
     masschar = trim(nuc(Z))//'.mass'
     if (flagexpmass) then
-      massfile = trim(path)//'masses/ame2020/'//masschar
+      massfile = trim(path)//'masses/ame2026/'//masschar
       inquire (file = massfile, exist = lexist)
       if (lexist) then
         open (unit = 1, file = massfile, status = 'old', iostat = istat)
