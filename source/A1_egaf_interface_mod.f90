@@ -604,10 +604,7 @@ contains
     if (xschannel(idc)<=0..or.xsgamchannel(idc)<=0.) return
     last=min(numlev,Nlast(0,0,0),maxex(0,0))
     entrance=maxex(0,0)+1
-    limit=huge(1.d0)
-    do t=1,6
-      if (.not.parskip(t)) limit=min(limit,real(S(0,0,t),dbl))
-    enddo
+    limit = real(S(0,0,1),dbl)
     export_gamma0=real(xsgamchannel(idc),dbl)
     if (egaf_applied) export_weight=weight
     do i=0,last
@@ -617,7 +614,7 @@ contains
         return
       endif
       if (fluxi==0.d0) cycle
-      if (real(edis(0,0,i),dbl)>=limit) cycle
+      if (real(edis(0,0,i),dbl)>limit) cycle
       ! Safeguard against future changes to the discrete/continuum split.
       if (flagspec) then
         if (any(binemis(0,i,:)/=0.)) then
