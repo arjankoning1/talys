@@ -1,0 +1,30 @@
+c
+c                          STRUCTURE.CMB
+c
+c +---------------------------------------------------------------------
+c | Author: Arjan Koning 
+c | Date  : January 11, 2025
+c | Task  : File with common blocks and declarations for STRUCTURE
+c +---------------------------------------------------------------------
+c
+c ********** Every local and global variable must be declared **********
+c
+      implicit none
+      integer numZ,numN,nummodel
+      parameter (numZ=124,numN=300,nummodel=3)
+c
+c ************************ subroutine machine **************************
+c
+      common /machinec/ path
+      character*60 path
+c
+c ************************ subroutine initmaker ************************
+c
+      common /initmakerc/ nuc(0:numZ)
+      common /initmakeri/ inuc,mainis(numZ),
+     +                    parityhfb(nummodel,0:numZ,0:numN)
+      common /initmakerd/ amu,spinhfb(nummodel,0:numZ,0:numN),
+     +                    abun(0:numZ,0:numN)
+      character*2      nuc
+      integer          inuc,mainis,parityhfb
+      double precision amu,spinhfb,abun
