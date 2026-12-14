@@ -5,7 +5,7 @@ subroutine binemission
 !
 ! Author    : Arjan Koning
 !
-! 2021-12-30: Original code
+! 2026-12-14: Original code
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -201,6 +201,15 @@ subroutine binemission
           binemis(type, nexout, nenend) = binemis(type, nexout, nenend) * (1. - fractop)
         endif
       enddo
+      if (type == 0) then
+        emissum = 0.
+        do nen = nenbeg, nenend
+          emissum = emissum + binemis(type, nexout, nen) * deltaE(nen)
+        enddo
+        if (emissum > 0.) then
+          binemis(type, nexout, nenbeg:nenend) = binemis(type, nexout, nenbeg:nenend) * feedbinary(type, nexout) / emissum
+        endif
+      endif
     endif
   enddo
   return
