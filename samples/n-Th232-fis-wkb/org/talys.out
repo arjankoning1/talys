@@ -3,14 +3,14 @@
  OMP retrieval flag=  0  RIPL OMP retrieval succeeded                                      
  ******************************************************************************************
 
-    TALYS-2.26 (Version: November 18, 2026)
+    TALYS-2.26 (Version: December 8, 2026)
 
  Copyright (C) 2026  A.J. Koning, S. Hilaire and S. Goriely
 
  Dimensions - Cross sections: mb, Energies: MeV, Angles: degrees
 
  User: Arjan Koning
- Date: 2026-11-29
+ Date: 2026-12-15
 
  ########## USER INPUT ##########
 
@@ -181,7 +181,7 @@
  #
  # Compound nucleus
  #
- widthfluc           6.440 ewfc         off-set incident energy for width fluctuation calculation
+ widthfluc           6.438 ewfc         off-set incident energy for width fluctuation calculation
  widthmode           1     wmode        designator for width fluctuation model
  WFCfactor           1     WFCfactor    enhancement factor for WFC: 1: Original, 2: Ernebjerg and Herman 3: Kawano
  compound            y     flagcomp     flag for compound nucleus model
@@ -206,6 +206,7 @@
  globalwtable        y flagglobalwtable flag for global average wtable value instead of 1.
  strengthjp          n   flagstrengthjp flag for J,P-dependent photon strength function
  gnorm               n     flaggnorm    flag to normalize PSF to average radiative width
+ egaf                 0     egafmodel    EGAF thermal capture model
  #
  # Pre-equilibrium
  #
@@ -318,7 +319,7 @@
  ########## BASIC REACTION PARAMETERS ##########
 
  Projectile           : neutron     Mass in a.m.u.      :   1.008665
- Target               : Th232       Mass in a.m.u.      : 232.038054
+ Target               : Th232       Mass in a.m.u.      : 232.038055
 
  Included channels:
                      fission 
@@ -357,11 +358,11 @@
 
  Q(n,g):  4.78639
  Q(n,n):  0.00000
- Q(n,p): -2.92529
- Q(n,d): -5.38071
- Q(n,t): -5.27006
- Q(n,h): -5.92901
- Q(n,a):  8.53145
+ Q(n,p): -2.92391
+ Q(n,d): -5.37933
+ Q(n,t): -5.26867
+ Q(n,h): -5.92762
+ Q(n,a):  8.53283
 
  ########## RESULTS FOR E=   1.00000 ##########
 
@@ -391,7 +392,7 @@
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 5.82487E+00
+ fission = 5.82492E+00
  gamma   = 1.28305E+02
  neutron = 2.42633E+03
  proton  = 0.00000E+00
@@ -402,14 +403,14 @@
 
  3. Total particle production cross sections
 
- gamma   = 3.90210E+02    Multiplicity= 1.52398E-01
+ gamma   = 3.90211E+02    Multiplicity= 1.52398E-01
  neutron = 2.43173E+03    Multiplicity= 9.49719E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
  alpha   = 0.00000E+00    Multiplicity= 0.00000E+00
- fission = 5.82506E+00
+ fission = 5.82511E+00
 
  4. Residual production cross sections
 
@@ -418,7 +419,7 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.22905E+02    0    1.22905E+02  1.00000
+   90 233 (233Th) 1.22906E+02    0    1.22906E+02  1.00000
    90 232 (232Th) 2.43173E+03    0    2.43173E+03  1.00000
    88 229 (229Ra) 1.00000E-07    0    0.00000E+00  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
@@ -427,17 +428,17 @@
 
    A  cross section
 
-  233 1.22905E+02
+  233 1.22906E+02
   232 2.43173E+03
 
- Total residual production cross section:  2554.6315918
- Total fission cross section            :     5.8250628
- Fission + res. production cross section:  2560.4565430
- Non-elastic cross section              :  2560.4680176
+ Total residual production cross section: 2.55463E+03
+ Total fission cross section            : 5.82511E+00
+ Fission + res. production cross section: 2.56046E+03
+ Non-elastic cross section              : 2.56047E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 5.82506E+00
+   90 233 (233Th) 5.82511E+00
 file: rp090233.fis
 
  +++ Prompt fission neutron  spectrum +++
@@ -748,21 +749,21 @@ file: pfns0001.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.22905E+02  (n,g)                                                     4.81028E-02
+    0   0   0   0   0   0    1.22906E+02  (n,g)                                                     4.81029E-02
     1   0   0   0   0   0    2.42633E+03  (n,n')                                                    9.49617E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    5.82506E+00  (n,gf)           
+    0   0   0   0   0   0    5.82511E+00  (n,gf)           
 
- Absorption cross section                 :   128.73051
+ Absorption cross section                 : 1.28731E+02
 
- Sum over exclusive channel cross sections:  2555.05762
- (n,gn) + (n,gp) +...(n,ga) cross sections:     5.39924
- Total                                    :  2560.45679
- Non-elastic cross section                :  2560.46802
+ Sum over exclusive channel cross sections: 2.55506E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 5.39921E+00
+ Total                                    : 2.56046E+03
+ Non-elastic cross section                : 2.56047E+03
 
  ########## RESULTS FOR E=   2.00000 ##########
 
@@ -783,35 +784,35 @@ file: pfns0001.000.fis
  Total           = 7.23642E+03
    Shape elastic   = 3.58516E+03
    Reaction        = 3.65126E+03
-     Compound elastic= 6.08483E+01
-     Non-elastic     = 3.59041E+03
+     Compound elastic= 5.97378E+01
+     Non-elastic     = 3.59152E+03
        Direct          = 6.84085E+02
-       Pre-equilibrium = 2.80515E+01
-       Giant resonance = 2.66896E+01
-       Compound non-el = 2.85158E+03
-     Total elastic   = 3.64601E+03
+       Pre-equilibrium = 2.75396E+01
+       Giant resonance = 8.03535E+01
+       Compound non-el = 2.79954E+03
+     Total elastic   = 3.64490E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.22035E+02
- gamma   = 6.53385E+01
- neutron = 3.40303E+03
+ fission = 1.19809E+02
+ gamma   = 6.41462E+01
+ neutron = 3.40756E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 2.97340E-14
+ alpha   = 2.96979E-14
 
  3. Total particle production cross sections
 
- gamma   = 1.94529E+03    Multiplicity= 5.41801E-01
- neutron = 3.41849E+03    Multiplicity= 9.52116E-01
+ gamma   = 1.96689E+03    Multiplicity= 5.47647E-01
+ neutron = 3.42274E+03    Multiplicity= 9.53004E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 2.97340E-14    Multiplicity= 8.28151E-18
- fission = 1.22066E+02
+ alpha   = 2.96979E-14    Multiplicity= 8.26888E-18
+ fission = 1.19839E+02
 
  4. Residual production cross sections
 
@@ -820,26 +821,26 @@ file: pfns0001.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 4.98494E+01    0    4.98494E+01  1.00000
-   90 232 (232Th) 3.42008E+03    0    3.42008E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    6.10988E-16  0.00000
+   90 233 (233Th) 4.89398E+01    0    4.89398E+01  1.00000
+   90 232 (232Th) 3.42589E+03    0    3.42589E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    5.99837E-16  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 4.98494E+01
-  232 3.42008E+03
+  233 4.89398E+01
+  232 3.42589E+03
 
- Total residual production cross section:  3469.9250488
- Total fission cross section            :   122.0661316
- Fission + res. production cross section:  3591.9912109
- Non-elastic cross section              :  3590.4116211
+ Total residual production cross section: 3.47483E+03
+ Total fission cross section            : 1.19839E+02
+ Fission + res. production cross section: 3.59467E+03
+ Non-elastic cross section              : 3.59152E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.22066E+02
+   90 233 (233Th) 1.19839E+02
 file: rp090233.fis
 
  +++ Prompt fission neutron  spectrum +++
@@ -1150,21 +1151,21 @@ file: pfns0002.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    4.98494E+01  (n,g)                                                     1.39379E-02
-    1   0   0   0   0   0    3.40461E+03  (n,n')                                                    9.51932E-01
+    0   0   0   0   0   0    4.89398E+01  (n,g)                                                     1.36723E-02
+    1   0   0   0   0   0    3.41071E+03  (n,n')                                                    9.52848E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.22066E+02  (n,gf)           
+    0   0   0   0   0   0    1.19839E+02  (n,gf)           
 
- Absorption cross section                 :   171.91556
+ Absorption cross section                 : 1.68778E+02
 
- Sum over exclusive channel cross sections:  3576.53052
- (n,gn) + (n,gp) +...(n,ga) cross sections:    15.49083
- Total                                    :  3592.02124
- Non-elastic cross section                :  3590.41162
+ Sum over exclusive channel cross sections: 3.57949E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 1.52081E+01
+ Total                                    : 3.59470E+03
+ Non-elastic cross section                : 3.59152E+03
 
  ########## RESULTS FOR E=   3.00000 ##########
 
@@ -1185,35 +1186,35 @@ file: pfns0002.000.fis
  Total           = 7.83128E+03
    Shape elastic   = 4.20560E+03
    Reaction        = 3.62568E+03
-     Compound elastic= 5.51736E+00
-     Non-elastic     = 3.62016E+03
+     Compound elastic= 5.35401E+00
+     Non-elastic     = 3.62033E+03
        Direct          = 6.67686E+02
-       Pre-equilibrium = 9.26998E+01
-       Giant resonance = 3.57089E+01
-       Compound non-el = 2.82407E+03
-     Total elastic   = 4.21112E+03
+       Pre-equilibrium = 8.99553E+01
+       Giant resonance = 1.22226E+02
+       Compound non-el = 2.74046E+03
+     Total elastic   = 4.21095E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.26558E+02
- gamma   = 4.01288E+01
- neutron = 3.45346E+03
+ fission = 1.22812E+02
+ gamma   = 3.89408E+01
+ neutron = 3.45856E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 2.43160E-12
+ alpha   = 2.43203E-12
 
  3. Total particle production cross sections
 
- gamma   = 3.35982E+03    Multiplicity= 9.28084E-01
- neutron = 3.47417E+03    Multiplicity= 9.59671E-01
+ gamma   = 3.35339E+03    Multiplicity= 9.26267E-01
+ neutron = 3.47865E+03    Multiplicity= 9.60867E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 2.43160E-12    Multiplicity= 6.71683E-16
- fission = 1.26746E+02
+ alpha   = 2.43203E-12    Multiplicity= 6.71771E-16
+ fission = 1.22994E+02
 
  4. Residual production cross sections
 
@@ -1222,26 +1223,26 @@ file: pfns0002.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.92401E+01    0    1.92401E+01  1.00000
-   90 232 (232Th) 3.47762E+03    0    3.47762E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    6.14940E-15  0.00000
+   90 233 (233Th) 1.86705E+01    0    1.86705E+01  1.00000
+   90 232 (232Th) 3.48428E+03    0    3.48428E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    5.96734E-15  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.92401E+01
-  232 3.47762E+03
+  233 1.86705E+01
+  232 3.48428E+03
 
- Total residual production cross section:  3496.8637695
- Total fission cross section            :   126.7464218
- Fission + res. production cross section:  3623.6101074
- Non-elastic cross section              :  3620.1625977
+ Total residual production cross section: 3.50295E+03
+ Total fission cross section            : 1.22994E+02
+ Fission + res. production cross section: 3.62595E+03
+ Non-elastic cross section              : 3.62033E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.26746E+02
+   90 233 (233Th) 1.22994E+02
 file: rp090233.fis
 
  +++ Prompt fission neutron  spectrum +++
@@ -1552,21 +1553,21 @@ file: pfns0003.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.92401E+01  (n,g)                                                     5.34016E-03
-    1   0   0   0   0   0    3.45692E+03  (n,n')                                                    9.59481E-01
+    0   0   0   0   0   0    1.86705E+01  (n,g)                                                     5.17783E-03
+    1   0   0   0   0   0    3.46419E+03  (n,n')                                                    9.60712E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.26746E+02  (n,gf)           
+    0   0   0   0   0   0    1.22994E+02  (n,gf)           
 
- Absorption cross section                 :   145.98650
+ Absorption cross section                 : 1.41665E+02
 
- Sum over exclusive channel cross sections:  3602.90186
- (n,gn) + (n,gp) +...(n,ga) cross sections:    20.89161
- Total                                    :  3623.79346
- Non-elastic cross section                :  3620.16260
+ Sum over exclusive channel cross sections: 3.60585E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 2.02731E+01
+ Total                                    : 3.62612E+03
+ Non-elastic cross section                : 3.62033E+03
 
  ########## RESULTS FOR E=   4.00000 ##########
 
@@ -1587,35 +1588,35 @@ file: pfns0003.000.fis
  Total           = 7.89018E+03
    Shape elastic   = 4.37995E+03
    Reaction        = 3.51023E+03
-     Compound elastic= 5.88934E-01
-     Non-elastic     = 3.50964E+03
-       Direct          = 5.57684E+02
-       Pre-equilibrium = 1.34595E+02
-       Giant resonance = 2.69599E+01
-       Compound non-el = 2.79040E+03
-     Total elastic   = 4.38054E+03
+     Compound elastic= 5.74580E-01
+     Non-elastic     = 3.50966E+03
+       Direct          = 5.57683E+02
+       Pre-equilibrium = 1.31315E+02
+       Giant resonance = 9.82643E+01
+       Compound non-el = 2.72239E+03
+     Total elastic   = 4.38052E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.45877E+02
- gamma   = 2.78718E+01
- neutron = 3.33591E+03
- proton  = 1.37987E-34
+ fission = 1.42322E+02
+ gamma   = 2.71925E+01
+ neutron = 3.34016E+03
+ proton  = 1.35466E-34
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 1.14411E-10
+ alpha   = 1.14528E-10
 
  3. Total particle production cross sections
 
- gamma   = 4.45340E+03    Multiplicity= 1.26890E+00
- neutron = 3.35578E+03    Multiplicity= 9.56160E-01
- proton  = 1.37987E-34    Multiplicity= 3.93167E-38
+ gamma   = 4.42339E+03    Multiplicity= 1.26035E+00
+ neutron = 3.35954E+03    Multiplicity= 9.57228E-01
+ proton  = 1.35466E-34    Multiplicity= 3.85980E-38
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 1.14411E-10    Multiplicity= 3.25991E-14
- fission = 1.46277E+02
+ alpha   = 1.14528E-10    Multiplicity= 3.26323E-14
+ fission = 1.42712E+02
 
  4. Residual production cross sections
 
@@ -1624,26 +1625,26 @@ file: pfns0003.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 7.60682E+00    0    7.60682E+00  1.00000
-   90 232 (232Th) 3.35960E+03    0    3.35960E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    5.45154E-14  0.00000
+   90 233 (233Th) 7.42144E+00    0    7.42144E+00  1.00000
+   90 232 (232Th) 3.36492E+03    0    3.36492E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    5.31842E-14  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 7.60682E+00
-  232 3.35960E+03
+  233 7.42144E+00
+  232 3.36492E+03
 
- Total residual production cross section:  3367.2062988
- Total fission cross section            :   146.2773438
- Fission + res. production cross section:  3513.4836426
- Non-elastic cross section              :  3509.6411133
+ Total residual production cross section: 3.37234E+03
+ Total fission cross section            : 1.42712E+02
+ Fission + res. production cross section: 3.51505E+03
+ Non-elastic cross section              : 3.50966E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.46277E+02
+   90 233 (233Th) 1.42712E+02
 file: rp090233.fis
 
  +++ Prompt fission neutron  spectrum +++
@@ -1655,7 +1656,7 @@ file: rp090233.fis
 
      1.0000E-03     2.0016E-02     8.7303E-01     1.0981E-01
      2.0000E-03     2.8312E-02     8.7031E-01     1.0981E-01
-     3.0000E-03     3.4860E-02     8.7399E-01     1.0981E-01
+     3.0000E-03     3.4860E-02     8.7400E-01     1.0981E-01
      4.0000E-03     4.0350E-02     8.7582E-01     1.0981E-01
      5.0000E-03     4.4995E-02     8.7564E-01     1.5162E-01
      6.0000E-03     4.9294E-02     8.7572E-01     1.5162E-01
@@ -1671,7 +1672,7 @@ file: rp090233.fis
      7.0000E-02     1.6427E-01     8.9585E-01     4.5885E-01
      8.0000E-02     1.7483E-01     8.9850E-01     4.7985E-01
      9.0000E-02     1.8449E-01     9.0058E-01     4.9824E-01
-     1.0000E-01     1.9337E-01     9.0212E-01     5.1446E-01
+     1.0000E-01     1.9337E-01     9.0212E-01     5.1445E-01
      1.1000E-01     2.0174E-01     9.0406E-01     5.2881E-01
      1.2000E-01     2.0970E-01     9.0642E-01     5.4156E-01
      1.3000E-01     2.1727E-01     9.0905E-01     5.5291E-01
@@ -1724,7 +1725,7 @@ file: rp090233.fis
      1.1250E+00     3.3823E-01     1.0129E+00     3.8395E-01
      1.1500E+00     3.3601E-01     1.0141E+00     3.7600E-01
      1.1750E+00     3.3369E-01     1.0152E+00     3.6816E-01
-     1.2000E+00     3.3129E-01     1.0162E+00     3.6044E-01
+     1.2000E+00     3.3129E-01     1.0162E+00     3.6045E-01
      1.2250E+00     3.2881E-01     1.0172E+00     3.5284E-01
      1.2500E+00     3.2627E-01     1.0181E+00     3.4462E-01
      1.2750E+00     3.2366E-01     1.0189E+00     3.3727E-01
@@ -1813,7 +1814,7 @@ file: rp090233.fis
      4.4000E+00     5.6271E-02     9.9779E-01     1.6284E-02
      4.5000E+00     5.2665E-02     9.9552E-01     1.4706E-02
      4.6000E+00     4.9276E-02     9.9320E-01     1.3312E-02
-     4.7000E+00     4.6092E-02     9.9083E-01     1.2050E-02
+     4.7000E+00     4.6092E-02     9.9082E-01     1.2050E-02
      4.8000E+00     4.3101E-02     9.8840E-01     1.0879E-02
      4.9000E+00     4.0293E-02     9.8593E-01     9.8466E-03
      5.0000E+00     3.7658E-02     9.8342E-01     8.8890E-03
@@ -1824,7 +1825,7 @@ file: rp090233.fis
      5.5000E+00     2.6756E-02     9.7015E-01     5.3656E-03
      5.6000E+00     2.4971E-02     9.6737E-01     4.8545E-03
      5.7000E+00     2.3300E-02     9.6454E-01     4.3809E-03
-     5.8000E+00     2.1736E-02     9.6168E-01     3.9633E-03
+     5.8000E+00     2.1736E-02     9.6167E-01     3.9633E-03
      5.9000E+00     2.0274E-02     9.5877E-01     3.5854E-03
      6.0000E+00     1.8906E-02     9.5583E-01     3.2353E-03
      6.1000E+00     1.7627E-02     9.5284E-01     2.9266E-03
@@ -1840,7 +1841,7 @@ file: rp090233.fis
      7.1000E+00     8.6672E-03     9.2103E-01     1.0613E-03
      7.2000E+00     8.0663E-03     9.1766E-01     9.5736E-04
      7.3000E+00     7.5060E-03     9.1426E-01     8.6575E-04
-     7.4000E+00     6.9835E-03     9.1084E-01     7.8290E-04
+     7.4000E+00     6.9836E-03     9.1084E-01     7.8290E-04
      7.5000E+00     6.4966E-03     9.0738E-01     7.0618E-04
      7.6000E+00     6.0428E-03     9.0389E-01     6.3858E-04
      7.7000E+00     5.6199E-03     9.0038E-01     5.7598E-04
@@ -1854,23 +1855,23 @@ file: rp090233.fis
      8.5000E+00     3.1312E-03     8.7130E-01     2.5539E-04
      8.6000E+00     2.9089E-03     8.6756E-01     2.3091E-04
      8.7000E+00     2.7020E-03     8.6379E-01     2.0825E-04
-     8.8000E+00     2.5096E-03     8.6000E-01     1.8828E-04
+     8.8000E+00     2.5096E-03     8.5999E-01     1.8828E-04
      8.9000E+00     2.3307E-03     8.5618E-01     1.7022E-04
      9.0000E+00     2.1642E-03     8.5236E-01     1.5351E-04
      9.1000E+00     2.0095E-03     8.4850E-01     1.3879E-04
      9.2000E+00     1.8656E-03     8.4463E-01     1.2516E-04
      9.3000E+00     1.7318E-03     8.4074E-01     1.1315E-04
      9.4000E+00     1.6075E-03     8.3683E-01     1.0230E-04
-     9.5000E+00     1.4919E-03     8.3290E-01     9.2250E-05
+     9.5000E+00     1.4919E-03     8.3289E-01     9.2250E-05
      9.6000E+00     1.3845E-03     8.2895E-01     8.3399E-05
      9.7000E+00     1.2847E-03     8.2498E-01     7.5206E-05
      9.8000E+00     1.1920E-03     8.2100E-01     6.7989E-05
-     9.9000E+00     1.1059E-03     8.1701E-01     6.1309E-05
+     9.9000E+00     1.1059E-03     8.1700E-01     6.1309E-05
      1.0000E+01     1.0259E-03     8.1300E-01     5.5424E-05
      1.0500E+01     7.0382E-04     7.9273E-01     3.3293E-05
      1.1000E+01     4.8180E-04     7.7216E-01     1.9995E-05
      1.1500E+01     3.2914E-04     7.5135E-01     1.2007E-05
-     1.2000E+01     2.2441E-04     7.3038E-01     7.2096E-06
+     1.2000E+01     2.2441E-04     7.3038E-01     7.2097E-06
      1.2500E+01     1.5273E-04     7.0929E-01     4.3285E-06
      1.3000E+01     1.0375E-04     6.8814E-01     2.5985E-06
      1.3500E+01     7.0367E-05     6.6700E-01     1.5598E-06
@@ -1885,62 +1886,62 @@ file: rp090233.fis
      1.8000E+01     2.0010E-06     4.8424E-01     1.5742E-08
      1.8500E+01     1.3388E-06     4.6543E-01     9.4451E-09
      1.9000E+01     8.9472E-07     4.4701E-01     5.6668E-09
-     1.9500E+01     5.9729E-07     4.2900E-01     3.3998E-09
+     1.9500E+01     5.9730E-07     4.2900E-01     3.3998E-09
      2.0000E+01     3.9832E-07     4.1143E-01     2.0397E-09
      2.0500E+01     2.6536E-07     3.9429E-01     1.2237E-09
      2.1000E+01     1.7661E-07     3.7761E-01     7.3410E-10
      2.1500E+01     1.1743E-07     3.6139E-01     4.4039E-10
-     2.2000E+01     7.8007E-08     3.4564E-01     2.6419E-10
-     2.2500E+01     5.1772E-08     3.3036E-01     1.5848E-10
+     2.2000E+01     7.8007E-08     3.4563E-01     2.6419E-10
+     2.2500E+01     5.1772E-08     3.3035E-01     1.5848E-10
      2.3000E+01     3.4329E-08     3.1554E-01     9.5071E-11
-     2.3500E+01     2.2744E-08     3.0121E-01     5.7030E-11
+     2.3500E+01     2.2744E-08     3.0121E-01     5.7031E-11
      2.4000E+01     1.5056E-08     2.8735E-01     3.4211E-11
      2.4500E+01     9.9581E-09     2.7397E-01     2.0521E-11
      2.5000E+01     6.5812E-09     2.6105E-01     1.2279E-11
-     2.5500E+01     4.3461E-09     2.4860E-01     7.3653E-12
+     2.5500E+01     4.3461E-09     2.4860E-01     7.3654E-12
      2.6000E+01     2.8679E-09     2.3660E-01     4.4180E-12
      2.6500E+01     1.8910E-09     2.2506E-01     2.6501E-12
      2.7000E+01     1.2460E-09     2.1397E-01     1.5896E-12
      2.7500E+01     8.2040E-10     2.0331E-01     9.5348E-13
      2.8000E+01     5.3980E-10     1.9308E-01     5.7192E-13
      2.8500E+01     3.5493E-10     1.8327E-01     3.4305E-13
-     2.9000E+01     2.3322E-10     1.7387E-01     2.0576E-13
+     2.9000E+01     2.3322E-10     1.7386E-01     2.0576E-13
      2.9500E+01     1.5315E-10     1.6486E-01     1.2342E-13
      3.0000E+01     1.0050E-10     1.5625E-01     7.4027E-14
-     3.0500E+01     6.5913E-11     1.4802E-01     4.4401E-14
-     3.1000E+01     4.3201E-11     1.4015E-01     2.6632E-14
+     3.0500E+01     6.5913E-11     1.4802E-01     4.4402E-14
+     3.1000E+01     4.3202E-11     1.4015E-01     2.6632E-14
      3.1500E+01     2.8299E-11     1.3264E-01     1.5974E-14
      3.2000E+01     1.8526E-11     1.2547E-01     9.5809E-15
      3.2500E+01     1.2121E-11     1.1863E-01     5.7465E-15
      3.3000E+01     7.9260E-12     1.1212E-01     3.4467E-15
      3.3500E+01     5.1800E-12     1.0592E-01     2.0673E-15
      3.4000E+01     3.3835E-12     1.0002E-01     1.2399E-15
-     3.4500E+01     2.2089E-12     9.4408E-02     7.4367E-16
+     3.4500E+01     2.2089E-12     9.4408E-02     7.4368E-16
      3.5000E+01     1.4413E-12     8.9073E-02     4.4604E-16
-     3.5500E+01     9.3995E-13     8.4004E-02     2.6752E-16
+     3.5500E+01     9.3996E-13     8.4004E-02     2.6752E-16
      3.6000E+01     6.1269E-13     7.9192E-02     1.6045E-16
-     3.6500E+01     3.9918E-13     7.4626E-02     9.6234E-17
+     3.6500E+01     3.9918E-13     7.4626E-02     9.6235E-17
      3.7000E+01     2.5994E-13     7.0295E-02     5.7718E-17
-     3.7500E+01     1.6919E-13     6.6190E-02     3.4617E-17
-     3.8000E+01     1.1007E-13     6.2301E-02     2.0762E-17
-     3.8500E+01     7.1575E-14     5.8618E-02     1.2452E-17
-     3.9000E+01     4.6522E-14     5.5133E-02     7.4685E-18
+     3.7500E+01     1.6919E-13     6.6190E-02     3.4618E-17
+     3.8000E+01     1.1007E-13     6.2300E-02     2.0762E-17
+     3.8500E+01     7.1575E-14     5.8618E-02     1.2453E-17
+     3.9000E+01     4.6522E-14     5.5132E-02     7.4685E-18
      3.9500E+01     3.0224E-14     5.1835E-02     4.4793E-18
      4.0000E+01     1.9628E-14     4.8718E-02     2.6865E-18
-     4.0500E+01     1.2741E-14     4.5772E-02     1.6112E-18
-     4.1000E+01     8.2667E-15     4.2988E-02     9.6634E-19
+     4.0500E+01     1.2741E-14     4.5771E-02     1.6112E-18
+     4.1000E+01     8.2667E-15     4.2988E-02     9.6635E-19
      4.1500E+01     5.3615E-15     4.0360E-02     5.7957E-19
-     4.2000E+01     3.4758E-15     3.7880E-02     3.4759E-19
+     4.2000E+01     3.4758E-15     3.7880E-02     3.4760E-19
      4.2500E+01     2.2525E-15     3.5540E-02     2.0847E-19
      4.3000E+01     1.4591E-15     3.3334E-02     1.2503E-19
-     4.3500E+01     9.4478E-16     3.1254E-02     7.4986E-20
+     4.3500E+01     9.4479E-16     3.1254E-02     7.4986E-20
      4.4000E+01     6.1153E-16     2.9295E-02     4.4972E-20
      4.4500E+01     3.9567E-16     2.7450E-02     2.6972E-20
      4.5000E+01     2.5591E-16     2.5713E-02     1.6176E-20
      4.5500E+01     1.6546E-16     2.4078E-02     9.7014E-21
      4.6000E+01     1.0693E-16     2.2541E-02     5.8183E-21
-     4.6500E+01     6.9086E-17     2.1095E-02     3.4894E-21
-     4.7000E+01     4.4619E-17     1.9736E-02     2.0927E-21
+     4.6500E+01     6.9086E-17     2.1095E-02     3.4895E-21
+     4.7000E+01     4.4619E-17     1.9736E-02     2.0928E-21
      4.7500E+01     2.8806E-17     1.8459E-02     1.2551E-21
      4.8000E+01     1.8591E-17     1.7260E-02     7.5272E-22
      4.8500E+01     1.1994E-17     1.6134E-02     4.5143E-22
@@ -1954,21 +1955,21 @@ file: pfns0004.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    7.60682E+00  (n,g)                                                     2.17736E-03
-    1   0   0   0   0   0    3.33972E+03  (n,n')                                                    9.55953E-01
+    0   0   0   0   0   0    7.42144E+00  (n,g)                                                     2.12305E-03
+    1   0   0   0   0   0    3.34552E+03  (n,n')                                                    9.57051E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.46277E+02  (n,gf)           
+    0   0   0   0   0   0    1.42712E+02  (n,gf)           
 
- Absorption cross section                 :   153.88416
+ Absorption cross section                 : 1.50134E+02
 
- Sum over exclusive channel cross sections:  3493.60547
- (n,gn) + (n,gp) +...(n,ga) cross sections:    20.26959
- Total                                    :  3513.87500
- Non-elastic cross section                :  3509.64111
+ Sum over exclusive channel cross sections: 3.49565E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 1.97756E+01
+ Total                                    : 3.51543E+03
+ Non-elastic cross section                : 3.50966E+03
 
  ########## RESULTS FOR E=   5.00000 ##########
 
@@ -1989,35 +1990,35 @@ file: pfns0004.000.fis
  Total           = 7.54059E+03
    Shape elastic   = 4.14509E+03
    Reaction        = 3.39550E+03
-     Compound elastic= 6.61458E-02
-     Non-elastic     = 3.39543E+03
-       Direct          = 4.80422E+02
-       Pre-equilibrium = 1.62873E+02
-       Giant resonance = 2.10735E+01
-       Compound non-el = 2.73107E+03
-     Total elastic   = 4.14516E+03
+     Compound elastic= 6.48942E-02
+     Non-elastic     = 3.39544E+03
+       Direct          = 4.80420E+02
+       Pre-equilibrium = 1.59791E+02
+       Giant resonance = 7.58330E+01
+       Compound non-el = 2.67939E+03
+     Total elastic   = 4.14515E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.46955E+02
- gamma   = 1.78295E+01
- neutron = 3.23056E+03
- proton  = 5.67775E-18
+ fission = 1.44174E+02
+ gamma   = 1.74922E+01
+ neutron = 3.23369E+03
+ proton  = 5.60544E-18
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 4.87957E-08
+ alpha   = 4.80947E-08
 
  3. Total particle production cross sections
 
- gamma   = 5.53960E+03    Multiplicity= 1.63148E+00
- neutron = 3.24503E+03    Multiplicity= 9.55704E-01
- proton  = 5.67775E-18    Multiplicity= 1.67217E-21
+ gamma   = 5.49674E+03    Multiplicity= 1.61886E+00
+ neutron = 3.24788E+03    Multiplicity= 9.56542E-01
+ proton  = 5.60544E-18    Multiplicity= 1.65087E-21
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 4.87958E-08    Multiplicity= 1.43710E-11
- fission = 1.47398E+02
+ alpha   = 4.80948E-08    Multiplicity= 1.41645E-11
+ fission = 1.44609E+02
 
  4. Residual production cross sections
 
@@ -2026,27 +2027,27 @@ file: pfns0004.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 2.93880E+00    0    2.93880E+00  1.00000
-   90 232 (232Th) 3.24935E+03    0    3.24935E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    1.07074E-08  0.00000
+   90 233 (233Th) 2.88320E+00    0    2.88320E+00  1.00000
+   90 232 (232Th) 3.25336E+03    0    3.25336E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    1.05689E-08  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 2.93880E+00
-  232 3.24935E+03
+  233 2.88320E+00
+  232 3.25336E+03
 
- Total residual production cross section:  3252.2897949
- Total fission cross section            :   147.3979645
- Fission + res. production cross section:  3399.6877441
- Non-elastic cross section              :  3395.4338379
+ Total residual production cross section: 3.25624E+03
+ Total fission cross section            : 1.44609E+02
+ Fission + res. production cross section: 3.40085E+03
+ Non-elastic cross section              : 3.39544E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.47387E+02
-   90 232 (232Th) 1.09745E-02
+   90 233 (233Th) 1.44599E+02
+   90 232 (232Th) 1.07686E-02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -2071,7 +2072,7 @@ file: rp090232.fis
      3.0000E-02     1.0782E-01     8.8977E-01     3.2092E-01
      4.0000E-02     1.2424E-01     8.9436E-01     3.6074E-01
      5.0000E-02     1.3807E-01     8.9549E-01     3.9336E-01
-     6.0000E-02     1.5047E-01     8.9743E-01     4.2087E-01
+     6.0000E-02     1.5047E-01     8.9744E-01     4.2087E-01
      7.0000E-02     1.6190E-01     9.0051E-01     4.4450E-01
      8.0000E-02     1.7231E-01     9.0307E-01     4.6506E-01
      9.0000E-02     1.8183E-01     9.0506E-01     4.8310E-01
@@ -2085,7 +2086,7 @@ file: rp090232.fis
      1.7000E-01     2.3972E-01     9.2061E-01     5.7116E-01
      1.8000E-01     2.4547E-01     9.2286E-01     5.7754E-01
      1.9000E-01     2.5082E-01     9.2460E-01     5.8321E-01
-     2.0000E-01     2.5596E-01     9.2644E-01     5.8824E-01
+     2.0000E-01     2.5596E-01     9.2645E-01     5.8824E-01
      2.2000E-01     2.6547E-01     9.2974E-01     5.9657E-01
      2.4000E-01     2.7427E-01     9.3327E-01     6.0290E-01
      2.6000E-01     2.8236E-01     9.3680E-01     6.0799E-01
@@ -2111,7 +2112,7 @@ file: rp090232.fis
      7.0000E-01     3.5235E-01     9.8573E-01     5.2638E-01
      7.2500E-01     3.5269E-01     9.8762E-01     5.1802E-01
      7.5000E-01     3.5282E-01     9.8948E-01     5.0874E-01
-     7.7500E-01     3.5273E-01     9.9130E-01     5.0025E-01
+     7.7500E-01     3.5273E-01     9.9131E-01     5.0025E-01
      8.0000E-01     3.5242E-01     9.9300E-01     4.9173E-01
      8.2500E-01     3.5195E-01     9.9477E-01     4.8320E-01
      8.5000E-01     3.5127E-01     9.9640E-01     4.7467E-01
@@ -2224,7 +2225,7 @@ file: rp090232.fis
      5.1000E+00     3.6417E-02     9.8364E-01     8.8110E-03
      5.2000E+00     3.4063E-02     9.8128E-01     7.9715E-03
      5.3000E+00     3.1853E-02     9.7888E-01     7.2293E-03
-     5.4000E+00     2.9779E-02     9.7645E-01     6.5559E-03
+     5.4000E+00     2.9779E-02     9.7644E-01     6.5559E-03
      5.5000E+00     2.7835E-02     9.7397E-01     5.9304E-03
      5.6000E+00     2.6012E-02     9.7145E-01     5.3775E-03
      5.7000E+00     2.4303E-02     9.6889E-01     4.8641E-03
@@ -2244,14 +2245,14 @@ file: rp090232.fis
      7.1000E+00     9.2123E-03     9.2937E-01     1.2160E-03
      7.2000E+00     8.5854E-03     9.2630E-01     1.0994E-03
      7.3000E+00     8.0000E-03     9.2320E-01     9.9638E-04
-     7.4000E+00     7.4535E-03     9.2007E-01     9.0302E-04
+     7.4000E+00     7.4536E-03     9.2007E-01     9.0302E-04
      7.5000E+00     6.9435E-03     9.1692E-01     8.1639E-04
      7.6000E+00     6.4674E-03     9.1373E-01     7.3987E-04
      7.7000E+00     6.0232E-03     9.1052E-01     6.6887E-04
      7.8000E+00     5.6089E-03     9.0727E-01     6.0616E-04
      7.9000E+00     5.2223E-03     9.0401E-01     5.4932E-04
-     8.0000E+00     4.8618E-03     9.0071E-01     4.9657E-04
-     8.1000E+00     4.5257E-03     8.9740E-01     4.5000E-04
+     8.0000E+00     4.8618E-03     9.0071E-01     4.9658E-04
+     8.1000E+00     4.5257E-03     8.9739E-01     4.5000E-04
      8.2000E+00     4.2123E-03     8.9405E-01     4.0678E-04
      8.3000E+00     3.9201E-03     8.9068E-01     3.6861E-04
      8.4000E+00     3.6478E-03     8.8728E-01     3.3402E-04
@@ -2269,46 +2270,46 @@ file: rp090232.fis
      9.6000E+00     1.5247E-03     8.4480E-01     1.0105E-04
      9.7000E+00     1.4169E-03     8.4113E-01     9.1328E-05
      9.8000E+00     1.3166E-03     8.3744E-01     8.2746E-05
-     9.9000E+00     1.2232E-03     8.3374E-01     7.4785E-05
+     9.9000E+00     1.2232E-03     8.3373E-01     7.4785E-05
      1.0000E+01     1.1364E-03     8.3001E-01     6.7757E-05
      1.0500E+01     7.8544E-04     8.1117E-01     4.1157E-05
-     1.1000E+01     5.4170E-04     7.9199E-01     2.4996E-05
+     1.1000E+01     5.4170E-04     7.9198E-01     2.4996E-05
      1.1500E+01     3.7286E-04     7.7252E-01     1.5179E-05
      1.2000E+01     2.5616E-04     7.5282E-01     9.2159E-06
      1.2500E+01     1.7567E-04     7.3295E-01     5.5949E-06
-     1.3000E+01     1.2027E-04     7.1296E-01     3.3963E-06
+     1.3000E+01     1.2027E-04     7.1295E-01     3.3963E-06
      1.3500E+01     8.2201E-05     6.9289E-01     2.0615E-06
      1.4000E+01     5.6097E-05     6.7281E-01     1.2512E-06
      1.4500E+01     3.8226E-05     6.5275E-01     7.5937E-07
-     1.5000E+01     2.6010E-05     6.3276E-01     4.6083E-07
+     1.5000E+01     2.6010E-05     6.3276E-01     4.6084E-07
      1.5500E+01     1.7674E-05     6.1288E-01     2.7965E-07
      1.6000E+01     1.1994E-05     5.9315E-01     1.6969E-07
      1.6500E+01     8.1288E-06     5.7360E-01     1.0296E-07
      1.7000E+01     5.5025E-06     5.5427E-01     6.2474E-08
-     1.7500E+01     3.7203E-06     5.3519E-01     3.7904E-08
+     1.7500E+01     3.7203E-06     5.3519E-01     3.7905E-08
      1.8000E+01     2.5124E-06     5.1637E-01     2.2997E-08
      1.8500E+01     1.6948E-06     4.9786E-01     1.3952E-08
      1.9000E+01     1.1420E-06     4.7967E-01     8.4643E-09
-     1.9500E+01     7.6876E-07     4.6183E-01     5.1349E-09
-     2.0000E+01     5.1696E-07     4.4434E-01     3.1151E-09
-     2.0500E+01     3.4730E-07     4.2723E-01     1.8897E-09
-     2.1000E+01     2.3309E-07     4.1050E-01     1.1463E-09
+     1.9500E+01     7.6877E-07     4.6183E-01     5.1350E-09
+     2.0000E+01     5.1697E-07     4.4434E-01     3.1151E-09
+     2.0500E+01     3.4730E-07     4.2722E-01     1.8897E-09
+     2.1000E+01     2.3310E-07     4.1050E-01     1.1463E-09
      2.1500E+01     1.5630E-07     3.9418E-01     6.9537E-10
      2.2000E+01     1.0471E-07     3.7826E-01     4.2181E-10
      2.2500E+01     7.0087E-08     3.6277E-01     2.5587E-10
      2.3000E+01     4.6872E-08     3.4769E-01     1.5520E-10
-     2.3500E+01     3.1320E-08     3.3304E-01     9.4141E-11
+     2.3500E+01     3.1320E-08     3.3304E-01     9.4142E-11
      2.4000E+01     2.0912E-08     3.1883E-01     5.7103E-11
      2.4500E+01     1.3951E-08     3.0504E-01     3.4636E-11
-     2.5000E+01     9.3000E-09     2.9169E-01     2.0956E-11
-     2.5500E+01     6.1949E-09     2.7876E-01     1.2711E-11
+     2.5000E+01     9.3000E-09     2.9169E-01     2.0957E-11
+     2.5500E+01     6.1950E-09     2.7876E-01     1.2711E-11
      2.6000E+01     4.1235E-09     2.6626E-01     7.7097E-12
      2.6500E+01     2.7428E-09     2.5419E-01     4.6762E-12
      2.7000E+01     1.8230E-09     2.4253E-01     2.8362E-12
      2.7500E+01     1.2109E-09     2.3129E-01     1.7202E-12
-     2.8000E+01     8.0377E-10     2.2047E-01     1.0433E-12
-     2.8500E+01     5.3317E-10     2.1004E-01     6.3280E-13
-     2.9000E+01     3.5344E-10     2.0000E-01     3.8380E-13
+     2.8000E+01     8.0377E-10     2.2047E-01     1.0434E-12
+     2.8500E+01     5.3317E-10     2.1004E-01     6.3281E-13
+     2.9000E+01     3.5345E-10     2.0000E-01     3.8380E-13
      2.9500E+01     2.3415E-10     1.9036E-01     2.3278E-13
      3.0000E+01     1.5503E-10     1.8109E-01     1.4118E-13
      3.0500E+01     1.0258E-10     1.7220E-01     8.5625E-14
@@ -2317,39 +2318,39 @@ file: rp090232.fis
      3.2000E+01     2.9613E-11     1.4764E-01     1.9102E-14
      3.2500E+01     1.9549E-11     1.4014E-01     1.1585E-14
      3.3000E+01     1.2899E-11     1.3296E-01     7.0260E-15
-     3.3500E+01     8.5059E-12     1.2609E-01     4.2611E-15
-     3.4000E+01     5.6062E-12     1.1953E-01     2.5843E-15
+     3.3500E+01     8.5060E-12     1.2609E-01     4.2611E-15
+     3.4000E+01     5.6063E-12     1.1953E-01     2.5843E-15
      3.4500E+01     3.6931E-12     1.1327E-01     1.5673E-15
-     3.5000E+01     2.4316E-12     1.0729E-01     9.5051E-16
-     3.5500E+01     1.6002E-12     1.0158E-01     5.7645E-16
+     3.5000E+01     2.4316E-12     1.0729E-01     9.5052E-16
+     3.5500E+01     1.6002E-12     1.0158E-01     5.7646E-16
      3.6000E+01     1.0526E-12     9.6141E-02     3.4960E-16
-     3.6500E+01     6.9201E-13     9.0959E-02     2.1202E-16
+     3.6500E+01     6.9202E-13     9.0959E-02     2.1202E-16
      3.7000E+01     4.5475E-13     8.6022E-02     1.2858E-16
-     3.7500E+01     2.9870E-13     8.1324E-02     7.7979E-17
+     3.7500E+01     2.9870E-13     8.1324E-02     7.7980E-17
      3.8000E+01     1.9610E-13     7.6853E-02     4.7291E-17
      3.8500E+01     1.2869E-13     7.2602E-02     2.8680E-17
-     3.9000E+01     8.4414E-14     6.8561E-02     1.7393E-17
-     3.9500E+01     5.5347E-14     6.4723E-02     1.0548E-17
+     3.9000E+01     8.4415E-14     6.8561E-02     1.7393E-17
+     3.9500E+01     5.5347E-14     6.4722E-02     1.0548E-17
      4.0000E+01     3.6274E-14     6.1078E-02     6.3969E-18
      4.0500E+01     2.3763E-14     5.7619E-02     3.8794E-18
      4.1000E+01     1.5561E-14     5.4337E-02     2.3526E-18
-     4.1500E+01     1.0186E-14     5.1225E-02     1.4267E-18
-     4.2000E+01     6.6646E-15     4.8276E-02     8.6524E-19
+     4.1500E+01     1.0186E-14     5.1225E-02     1.4268E-18
+     4.2000E+01     6.6646E-15     4.8275E-02     8.6524E-19
      4.2500E+01     4.3589E-15     4.5481E-02     5.2472E-19
-     4.3000E+01     2.8498E-15     4.2835E-02     3.1821E-19
-     4.3500E+01     1.8625E-15     4.0329E-02     1.9297E-19
+     4.3000E+01     2.8499E-15     4.2835E-02     3.1821E-19
+     4.3500E+01     1.8625E-15     4.0329E-02     1.9298E-19
      4.4000E+01     1.2168E-15     3.7959E-02     1.1703E-19
-     4.4500E+01     7.9461E-16     3.5717E-02     7.0969E-20
+     4.4500E+01     7.9461E-16     3.5717E-02     7.0970E-20
      4.5000E+01     5.1873E-16     3.3597E-02     4.3038E-20
      4.5500E+01     3.3851E-16     3.1593E-02     2.6100E-20
-     4.6000E+01     2.2082E-16     2.9700E-02     1.5828E-20
-     4.6500E+01     1.4400E-16     2.7913E-02     9.5983E-21
+     4.6000E+01     2.2083E-16     2.9700E-02     1.5828E-20
+     4.6500E+01     1.4400E-16     2.7913E-02     9.5984E-21
      4.7000E+01     9.3875E-17     2.6225E-02     5.8207E-21
      4.7500E+01     6.1175E-17     2.4633E-02     3.5298E-21
-     4.8000E+01     3.9852E-17     2.3130E-02     2.1406E-21
+     4.8000E+01     3.9853E-17     2.3130E-02     2.1406E-21
      4.8500E+01     2.5953E-17     2.1714E-02     1.2981E-21
      4.9000E+01     1.6896E-17     2.0378E-02     7.8720E-22
-     4.9500E+01     1.0996E-17     1.9120E-02     4.7619E-22
+     4.9500E+01     1.0996E-17     1.9120E-02     4.7620E-22
 file: pfns0005.000.fis
 
  6. Exclusive cross sections
@@ -2358,22 +2359,22 @@ file: pfns0005.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    2.93880E+00  (n,g)                                                     8.68128E-04
-    1   0   0   0   0   0    3.23488E+03  (n,n')                                                    9.55590E-01
+    0   0   0   0   0   0    2.88320E+00  (n,g)                                                     8.51344E-04
+    1   0   0   0   0   0    3.23915E+03  (n,n')                                                    9.56449E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.47387E+02  (n,gf)           
-    1   0   0   0   0   0    1.09745E-02  (n,n'f)          
+    0   0   0   0   0   0    1.44598E+02  (n,gf)           
+    1   0   0   0   0   0    1.07686E-02  (n,n'f)          
 
- Absorption cross section                 :   150.33676
+ Absorption cross section                 : 1.47492E+02
 
- Sum over exclusive channel cross sections:  3385.21289
- (n,gn) + (n,gp) +...(n,ga) cross sections:    14.89783
- Total                                    :  3400.11084
- Non-elastic cross section                :  3395.43384
+ Sum over exclusive channel cross sections: 3.38664E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 1.46160E+01
+ Total                                    : 3.40126E+03
+ Non-elastic cross section                : 3.39544E+03
 
  ########## RESULTS FOR E=   6.00000 ##########
 
@@ -2394,35 +2395,35 @@ file: pfns0005.000.fis
  Total           = 7.02214E+03
    Shape elastic   = 3.70622E+03
    Reaction        = 3.31593E+03
-     Compound elastic= 8.69397E-03
+     Compound elastic= 8.55382E-03
      Non-elastic     = 3.31592E+03
-       Direct          = 4.37516E+02
-       Pre-equilibrium = 1.97045E+02
-       Giant resonance = 4.38022E+01
-       Compound non-el = 2.63756E+03
+       Direct          = 4.37513E+02
+       Pre-equilibrium = 1.93869E+02
+       Giant resonance = 8.94998E+01
+       Compound non-el = 2.59504E+03
      Total elastic   = 3.70623E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.44801E+02
- gamma   = 1.18913E+01
- neutron = 3.15922E+03
- proton  = 4.44376E-12
+ fission = 1.42467E+02
+ gamma   = 1.16996E+01
+ neutron = 3.16175E+03
+ proton  = 4.37785E-12
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 2.13745E-07
+ alpha   = 2.11654E-07
 
  3. Total particle production cross sections
 
- gamma   = 6.38783E+03    Multiplicity= 1.92641E+00
- neutron = 3.16932E+03    Multiplicity= 9.55790E-01
- proton  = 4.44376E-12    Multiplicity= 1.34013E-15
+ gamma   = 6.33740E+03    Multiplicity= 1.91120E+00
+ neutron = 3.17169E+03    Multiplicity= 9.56502E-01
+ proton  = 4.37785E-12    Multiplicity= 1.32025E-15
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 2.13748E-07    Multiplicity= 6.44613E-11
- fission = 1.69491E+02
+ alpha   = 2.11657E-07    Multiplicity= 6.38306E-11
+ fission = 1.66759E+02
 
  4. Residual production cross sections
 
@@ -2431,27 +2432,27 @@ file: pfns0005.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.44241E+00    0    1.44241E+00  1.00000
-   90 232 (232Th) 3.15216E+03    0    3.15216E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    2.46772E-08  0.00000
+   90 233 (233Th) 1.41916E+00    0    1.41916E+00  1.00000
+   90 232 (232Th) 3.15581E+03    0    3.15581E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    2.43964E-08  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.44241E+00
-  232 3.15216E+03
+  233 1.41916E+00
+  232 3.15581E+03
 
- Total residual production cross section:  3153.6022949
- Total fission cross section            :   169.4910126
- Fission + res. production cross section:  3323.0932617
- Non-elastic cross section              :  3315.9211426
+ Total residual production cross section: 3.15723E+03
+ Total fission cross section            : 1.66759E+02
+ Fission + res. production cross section: 3.32399E+03
+ Non-elastic cross section              : 3.31592E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.45161E+02
-   90 232 (232Th) 2.43297E+01
+   90 233 (233Th) 1.42821E+02
+   90 232 (232Th) 2.39375E+01
 file: rp090233.fis
 file: rp090232.fis
 
@@ -2763,22 +2764,22 @@ file: pfns0006.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.44241E+00  (n,g)                                                     4.35382E-04
-    1   0   0   0   0   0    3.14205E+03  (n,n')                                                    9.48405E-01
+    0   0   0   0   0   0    1.41916E+00  (n,g)                                                     4.28228E-04
+    1   0   0   0   0   0    3.14586E+03  (n,n')                                                    9.49253E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.45161E+02  (n,gf)           
-    1   0   0   0   0   0    2.43297E+01  (n,n'f)          
+    0   0   0   0   0   0    1.42821E+02  (n,gf)           
+    1   0   0   0   0   0    2.39375E+01  (n,n'f)          
 
- Absorption cross section                 :   170.93343
+ Absorption cross section                 : 1.68178E+02
 
- Sum over exclusive channel cross sections:  3312.98242
- (n,gn) + (n,gp) +...(n,ga) cross sections:    10.46319
- Total                                    :  3323.44556
- Non-elastic cross section                :  3315.92114
+ Sum over exclusive channel cross sections: 3.31403E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 1.02945E+01
+ Total                                    : 3.32433E+03
+ Non-elastic cross section                : 3.31592E+03
 
  ########## RESULTS FOR E=   7.00000 ##########
 
@@ -2799,35 +2800,35 @@ file: pfns0006.000.fis
  Total           = 6.54422E+03
    Shape elastic   = 3.25290E+03
    Reaction        = 3.29133E+03
-     Compound elastic= 6.29070E-04
+     Compound elastic= 6.19680E-04
      Non-elastic     = 3.29133E+03
-       Direct          = 4.14984E+02
-       Pre-equilibrium = 2.39704E+02
-       Giant resonance = 6.66585E+01
-       Compound non-el = 2.56998E+03
+       Direct          = 4.14981E+02
+       Pre-equilibrium = 2.36126E+02
+       Giant resonance = 1.08607E+02
+       Compound non-el = 2.53162E+03
      Total elastic   = 3.25290E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.27876E+02
- gamma   = 8.38907E+00
- neutron = 3.15505E+03
- proton  = 8.36351E-09
- deuteron= 2.47576E-27
- triton  = 2.36959E-32
+ fission = 1.25967E+02
+ gamma   = 8.26383E+00
+ neutron = 3.15708E+03
+ proton  = 8.28129E-09
+ deuteron= 2.43880E-27
+ triton  = 2.36983E-32
  helium-3= 0.00000E+00
- alpha   = 1.30974E-06
+ alpha   = 1.30397E-06
 
  3. Total particle production cross sections
 
- gamma   = 5.78556E+03    Multiplicity= 1.75782E+00
- neutron = 3.46001E+03    Multiplicity= 1.05125E+00
- proton  = 8.36351E-09    Multiplicity= 2.54107E-12
- deuteron= 2.47576E-27    Multiplicity= 7.52208E-31
- triton  = 2.36959E-32    Multiplicity= 7.19949E-36
+ gamma   = 5.73818E+03    Multiplicity= 1.74342E+00
+ neutron = 3.46111E+03    Multiplicity= 1.05159E+00
+ proton  = 8.28129E-09    Multiplicity= 2.51609E-12
+ deuteron= 2.43880E-27    Multiplicity= 7.40977E-31
+ triton  = 2.36983E-32    Multiplicity= 7.20022E-36
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 1.30976E-06    Multiplicity= 3.97943E-10
- fission = 3.80381E+02
+ alpha   = 1.30398E-06    Multiplicity= 3.96187E-10
+ fission = 3.73428E+02
 
  4. Residual production cross sections
 
@@ -2836,29 +2837,29 @@ file: pfns0006.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.08597E+00    0    1.08597E+00  1.00000
-   90 232 (232Th) 2.62104E+03    0    2.62104E+03  1.00000
-   90 231 (231Th) 2.97920E+02    0    2.97920E+02  1.00000
-   88 229 (229Ra) 1.00000E-07    0    4.43031E-08  0.00000
+   90 233 (233Th) 1.06976E+00    0    1.06976E+00  1.00000
+   90 232 (232Th) 2.62960E+03    0    2.62960E+03  1.00000
+   90 231 (231Th) 2.97094E+02    0    2.97094E+02  1.00000
+   88 229 (229Ra) 1.00000E-07    0    4.38176E-08  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.08597E+00
-  232 2.62104E+03
-  231 2.97920E+02
+  233 1.06976E+00
+  232 2.62960E+03
+  231 2.97094E+02
 
- Total residual production cross section:  2920.0446777
- Total fission cross section            :   380.3807678
- Fission + res. production cross section:  3300.4255371
- Non-elastic cross section              :  3291.3293457
+ Total residual production cross section: 2.92776E+03
+ Total fission cross section            : 3.73428E+02
+ Fission + res. production cross section: 3.30119E+03
+ Non-elastic cross section              : 3.29133E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.28156E+02
-   90 232 (232Th) 2.52225E+02
+   90 233 (233Th) 1.26243E+02
+   90 232 (232Th) 2.47185E+02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -3170,23 +3171,23 @@ file: pfns0007.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.08597E+00  (n,g)                                                     3.29743E-04
-    1   0   0   0   0   0    2.61399E+03  (n,n')                                                    7.93711E-01
-    2   0   0   0   0   0    2.97920E+02  (n,2n)                                                    9.04605E-02
+    0   0   0   0   0   0    1.06976E+00  (n,g)                                                     3.24735E-04
+    1   0   0   0   0   0    2.62265E+03  (n,n')                                                    7.96132E-01
+    2   0   0   0   0   0    2.97094E+02  (n,2n)                                                    9.01859E-02
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.28156E+02  (n,gf)           
-    1   0   0   0   0   0    2.52223E+02  (n,n'f)          
+    0   0   0   0   0   0    1.26243E+02  (n,gf)           
+    1   0   0   0   0   0    2.47183E+02  (n,n'f)          
 
- Absorption cross section                 :   381.46475
+ Absorption cross section                 : 3.74496E+02
 
- Sum over exclusive channel cross sections:  3293.37305
- (n,gn) + (n,gp) +...(n,ga) cross sections:     7.32475
- Total                                    :  3300.69775
- Non-elastic cross section                :  3291.32935
+ Sum over exclusive channel cross sections: 3.29424E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 7.21540E+00
+ Total                                    : 3.30146E+03
+ Non-elastic cross section                : 3.29133E+03
 
  ########## RESULTS FOR E=   8.00000 ##########
 
@@ -3207,35 +3208,35 @@ file: pfns0007.000.fis
  Total           = 6.17808E+03
    Shape elastic   = 2.89285E+03
    Reaction        = 3.28522E+03
-     Compound elastic= 1.09402E-04
+     Compound elastic= 1.07791E-04
      Non-elastic     = 3.28522E+03
-       Direct          = 3.94254E+02
-       Pre-equilibrium = 2.90144E+02
-       Giant resonance = 6.99414E+01
-       Compound non-el = 2.53088E+03
+       Direct          = 3.94249E+02
+       Pre-equilibrium = 2.85867E+02
+       Giant resonance = 1.11524E+02
+       Compound non-el = 2.49358E+03
      Total elastic   = 2.89285E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.04129E+02
- gamma   = 6.19900E+00
- neutron = 3.17488E+03
- proton  = 2.03527E-06
- deuteron= 3.01653E-18
- triton  = 2.95935E-21
+ fission = 1.02594E+02
+ gamma   = 6.10764E+00
+ neutron = 3.17651E+03
+ proton  = 2.01828E-06
+ deuteron= 2.97206E-18
+ triton  = 2.96858E-21
  helium-3= 0.00000E+00
- alpha   = 1.07665E-05
+ alpha   = 1.07589E-05
 
  3. Total particle production cross sections
 
- gamma   = 3.32201E+03    Multiplicity= 1.01120E+00
- neutron = 4.61843E+03    Multiplicity= 1.40582E+00
- proton  = 2.03527E-06    Multiplicity= 6.19524E-10
- deuteron= 3.01653E-18    Multiplicity= 9.18211E-22
- triton  = 2.95935E-21    Multiplicity= 9.00809E-25
+ gamma   = 3.31618E+03    Multiplicity= 1.00942E+00
+ neutron = 4.60286E+03    Multiplicity= 1.40108E+00
+ proton  = 2.01828E-06    Multiplicity= 6.14353E-10
+ deuteron= 2.97206E-18    Multiplicity= 9.04676E-22
+ triton  = 2.96858E-21    Multiplicity= 9.03616E-25
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 1.07666E-05    Multiplicity= 3.27727E-09
- fission = 3.76293E+02
+ alpha   = 1.07589E-05    Multiplicity= 3.27494E-09
+ fission = 3.68815E+02
 
  4. Residual production cross sections
 
@@ -3244,29 +3245,29 @@ file: pfns0007.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.14839E+00    0    1.14839E+00  1.00000
-   90 232 (232Th) 1.47879E+03    0    1.47879E+03  1.00000
-   90 231 (231Th) 1.43867E+03    0    1.43867E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    6.69576E-08  0.00000
+   90 233 (233Th) 1.13147E+00    0    1.13147E+00  1.00000
+   90 232 (232Th) 1.50409E+03    0    1.50409E+03  1.00000
+   90 231 (231Th) 1.42155E+03    0    1.42155E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    6.61326E-08  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.14839E+00
-  232 1.47879E+03
-  231 1.43867E+03
+  233 1.13147E+00
+  232 1.50409E+03
+  231 1.42155E+03
 
- Total residual production cross section:  2918.6115723
- Total fission cross section            :   376.2926941
- Fission + res. production cross section:  3294.9042969
- Non-elastic cross section              :  3285.2199707
+ Total residual production cross section: 2.92677E+03
+ Total fission cross section            : 3.68815E+02
+ Fission + res. production cross section: 3.29559E+03
+ Non-elastic cross section              : 3.28522E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.04337E+02
-   90 232 (232Th) 2.71956E+02
+   90 233 (233Th) 1.02800E+02
+   90 232 (232Th) 2.66016E+02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -3578,23 +3579,23 @@ file: pfns0008.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.14839E+00  (n,g)                                                     3.49053E-04
-    1   0   0   0   0   0    1.47392E+03  (n,n')                                                    4.47998E-01
-    2   0   0   0   0   0    1.43867E+03  (n,2n)                                                    4.37282E-01
+    0   0   0   0   0   0    1.13147E+00  (n,g)                                                     3.43830E-04
+    1   0   0   0   0   0    1.49929E+03  (n,n')                                                    4.55605E-01
+    2   0   0   0   0   0    1.42154E+03  (n,2n)                                                    4.31979E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.04337E+02  (n,gf)           
-    1   0   0   0   0   0    2.71943E+02  (n,n'f)          
+    0   0   0   0   0   0    1.02800E+02  (n,gf)           
+    1   0   0   0   0   0    2.66003E+02  (n,n'f)          
 
- Absorption cross section                 :   377.42896
+ Absorption cross section                 : 3.69934E+02
 
- Sum over exclusive channel cross sections:  3290.01855
- (n,gn) + (n,gp) +...(n,ga) cross sections:     5.08189
- Total                                    :  3295.10034
- Non-elastic cross section                :  3285.21997
+ Sum over exclusive channel cross sections: 3.29077E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 5.00699E+00
+ Total                                    : 3.29578E+03
+ Non-elastic cross section                : 3.28522E+03
 
  ########## RESULTS FOR E=   9.00000 ##########
 
@@ -3615,35 +3616,35 @@ file: pfns0008.000.fis
  Total           = 5.92392E+03
    Shape elastic   = 2.65494E+03
    Reaction        = 3.26897E+03
-     Compound elastic= 2.20275E-05
+     Compound elastic= 2.17108E-05
      Non-elastic     = 3.26897E+03
-       Direct          = 3.68468E+02
-       Pre-equilibrium = 3.43183E+02
-       Giant resonance = 6.35321E+01
-       Compound non-el = 2.49379E+03
+       Direct          = 3.68463E+02
+       Pre-equilibrium = 3.38227E+02
+       Giant resonance = 1.04511E+02
+       Compound non-el = 2.45777E+03
      Total elastic   = 2.65494E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 8.11430E+01
- gamma   = 5.06902E+00
- neutron = 3.18275E+03
- proton  = 6.83274E-05
- deuteron= 5.00164E-13
- triton  = 4.07937E-15
- helium-3= 1.25276E-42
- alpha   = 8.37723E-05
+ fission = 7.99711E+01
+ gamma   = 4.99581E+00
+ neutron = 3.18399E+03
+ proton  = 6.75908E-05
+ deuteron= 4.92935E-13
+ triton  = 4.09175E-15
+ helium-3= 1.23454E-42
+ alpha   = 8.38490E-05
 
  3. Total particle production cross sections
 
- gamma   = 3.04076E+03    Multiplicity= 9.30189E-01
- neutron = 5.29298E+03    Multiplicity= 1.61916E+00
- proton  = 6.83274E-05    Multiplicity= 2.09018E-08
- deuteron= 5.00164E-13    Multiplicity= 1.53003E-16
- triton  = 4.07937E-15    Multiplicity= 1.24791E-18
- helium-3= 1.25276E-42    Multiplicity= 0.00000E+00
- alpha   = 8.37723E-05    Multiplicity= 2.56265E-08
- fission = 3.02934E+02
+ gamma   = 3.04682E+03    Multiplicity= 9.32042E-01
+ neutron = 5.26689E+03    Multiplicity= 1.61118E+00
+ proton  = 6.75908E-05    Multiplicity= 2.06765E-08
+ deuteron= 4.92935E-13    Multiplicity= 1.50792E-16
+ triton  = 4.09175E-15    Multiplicity= 1.25169E-18
+ helium-3= 1.23454E-42    Multiplicity= 0.00000E+00
+ alpha   = 8.38491E-05    Multiplicity= 2.56500E-08
+ fission = 2.97091E+02
 
  4. Residual production cross sections
 
@@ -3652,29 +3653,29 @@ file: pfns0008.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.40216E+00    0    1.40216E+00  1.00000
-   90 232 (232Th) 8.70844E+02    0    8.70844E+02  1.00000
-   90 231 (231Th) 2.10667E+03    0    2.10667E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    9.18466E-08  0.00000
+   90 233 (233Th) 1.38191E+00    0    1.38191E+00  1.00000
+   90 232 (232Th) 9.04649E+02    0    9.04649E+02  1.00000
+   90 231 (231Th) 2.07938E+03    0    2.07938E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    9.07239E-08  0.00000
    88 228 (228Ra) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.40216E+00
-  232 8.70844E+02
-  231 2.10667E+03
+  233 1.38191E+00
+  232 9.04649E+02
+  231 2.07938E+03
 
- Total residual production cross section:  2978.9147949
- Total fission cross section            :   302.9340210
- Fission + res. production cross section:  3281.8488770
- Non-elastic cross section              :  3268.9699707
+ Total residual production cross section: 2.98541E+03
+ Total fission cross section            : 2.97091E+02
+ Fission + res. production cross section: 3.28250E+03
+ Non-elastic cross section              : 3.26897E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 8.13029E+01
-   90 232 (232Th) 2.21631E+02
+   90 233 (233Th) 8.01287E+01
+   90 232 (232Th) 2.16962E+02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -3986,23 +3987,23 @@ file: pfns0009.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.40216E+00  (n,g)                                                     4.27713E-04
-    1   0   0   0   0   0    8.67338E+02  (n,n')                                                    2.64572E-01
-    2   0   0   0   0   0    2.10663E+03  (n,2n)                                                    6.42604E-01
+    0   0   0   0   0   0    1.38191E+00  (n,g)                                                     4.21446E-04
+    1   0   0   0   0   0    9.01190E+02  (n,n')                                                    2.74840E-01
+    2   0   0   0   0   0    2.07934E+03  (n,2n)                                                    6.34145E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    8.13029E+01  (n,gf)           
-    1   0   0   0   0   0    2.21596E+02  (n,n'f)          
+    0   0   0   0   0   0    8.01287E+01  (n,gf)           
+    1   0   0   0   0   0    2.16927E+02  (n,n'f)          
 
- Absorption cross section                 :   304.30115
+ Absorption cross section                 : 2.98438E+02
 
- Sum over exclusive channel cross sections:  3278.26465
- (n,gn) + (n,gp) +...(n,ga) cross sections:     3.72462
- Total                                    :  3281.98926
- Non-elastic cross section                :  3268.96997
+ Sum over exclusive channel cross sections: 3.27897E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 3.67083E+00
+ Total                                    : 3.28264E+03
+ Non-elastic cross section                : 3.26897E+03
 
  ########## RESULTS FOR E=  10.00000 ##########
 
@@ -4023,35 +4024,35 @@ file: pfns0009.000.fis
  Total           = 5.76968E+03
    Shape elastic   = 2.52868E+03
    Reaction        = 3.24100E+03
-     Compound elastic= 5.21681E-06
+     Compound elastic= 5.14705E-06
      Non-elastic     = 3.24100E+03
-       Direct          = 3.40596E+02
-       Pre-equilibrium = 3.96130E+02
-       Giant resonance = 5.57356E+01
-       Compound non-el = 2.44854E+03
+       Direct          = 3.40591E+02
+       Pre-equilibrium = 3.90729E+02
+       Giant resonance = 9.45233E+01
+       Compound non-el = 2.41516E+03
      Total elastic   = 2.52868E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 6.21206E+01
- gamma   = 4.54550E+00
- neutron = 3.17432E+03
- proton  = 8.92275E-04
- deuteron= 7.35196E-10
- triton  = 2.83939E-11
- helium-3= 3.96210E-33
- alpha   = 5.08499E-04
+ fission = 6.12737E+01
+ gamma   = 4.48353E+00
+ neutron = 3.17523E+03
+ proton  = 8.82679E-04
+ deuteron= 7.25143E-10
+ triton  = 2.84001E-11
+ helium-3= 1.55581E-32
+ alpha   = 4.85260E-04
 
  3. Total particle production cross sections
 
- gamma   = 3.94720E+03    Multiplicity= 1.21789E+00
- neutron = 5.49970E+03    Multiplicity= 1.69692E+00
- proton  = 8.92275E-04    Multiplicity= 2.75309E-07
- deuteron= 7.35196E-10    Multiplicity= 2.26842E-13
- triton  = 2.83939E-11    Multiplicity= 8.76084E-15
- helium-3= 3.96210E-33    Multiplicity= 1.22249E-36
- alpha   = 5.08526E-04    Multiplicity= 1.56904E-07
- fission = 2.69125E+02
+ gamma   = 3.94332E+03    Multiplicity= 1.21670E+00
+ neutron = 5.47210E+03    Multiplicity= 1.68840E+00
+ proton  = 8.82679E-04    Multiplicity= 2.72348E-07
+ deuteron= 7.25143E-10    Multiplicity= 2.23741E-13
+ triton  = 2.84001E-11    Multiplicity= 8.76275E-15
+ helium-3= 1.55581E-32    Multiplicity= 4.80040E-36
+ alpha   = 4.85286E-04    Multiplicity= 1.49733E-07
+ fission = 2.64373E+02
 
  4. Residual production cross sections
 
@@ -4060,29 +4061,29 @@ file: pfns0009.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.61076E+00    0    1.61076E+00  1.00000
-   90 232 (232Th) 6.60627E+02    0    6.60627E+02  1.00000
-   90 231 (231Th) 2.32250E+03    0    2.32250E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    1.17164E-07  0.00000
-   88 228 (228Ra) 1.00000E-07    0    3.41711E-09  0.00000
+   90 233 (233Th) 1.58881E+00    0    1.58881E+00  1.00000
+   90 232 (232Th) 6.94523E+02    0    6.94523E+02  1.00000
+   90 231 (231Th) 2.29403E+03    0    2.29403E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    1.15799E-07  0.00000
+   88 228 (228Ra) 1.00000E-07    0    3.35165E-09  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.61076E+00
-  232 6.60627E+02
-  231 2.32250E+03
+  233 1.58881E+00
+  232 6.94523E+02
+  231 2.29403E+03
 
- Total residual production cross section:  2984.7414551
- Total fission cross section            :   269.1252441
- Fission + res. production cross section:  3253.8666992
- Non-elastic cross section              :  3241.0000000
+ Total residual production cross section: 2.99014E+03
+ Total fission cross section            : 2.64373E+02
+ Fission + res. production cross section: 3.25451E+03
+ Non-elastic cross section              : 3.24100E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 6.22527E+01
-   90 232 (232Th) 2.06872E+02
+   90 233 (233Th) 6.14041E+01
+   90 232 (232Th) 2.02969E+02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -4394,23 +4395,23 @@ file: pfns0010.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.61076E+00  (n,g)                                                     4.95473E-04
-    1   0   0   0   0   0    6.57911E+02  (n,n')                                                    2.02374E-01
-    2   0   0   0   0   0    2.32238E+03  (n,2n)                                                    7.14365E-01
+    0   0   0   0   0   0    1.58881E+00  (n,g)                                                     4.88617E-04
+    1   0   0   0   0   0    6.91842E+02  (n,n')                                                    2.12767E-01
+    2   0   0   0   0   0    2.29390E+03  (n,2n)                                                    7.05459E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    6.22528E+01  (n,gf)           
-    1   0   0   0   0   0    2.06813E+02  (n,n'f)          
+    0   0   0   0   0   0    6.14040E+01  (n,gf)           
+    1   0   0   0   0   0    2.02911E+02  (n,n'f)          
 
- Absorption cross section                 :   270.67615
+ Absorption cross section                 : 2.65903E+02
 
- Sum over exclusive channel cross sections:  3250.96436
- (n,gn) + (n,gp) +...(n,ga) cross sections:     3.01076
- Total                                    :  3253.97510
- Non-elastic cross section                :  3241.00000
+ Sum over exclusive channel cross sections: 3.25165E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 2.96971E+00
+ Total                                    : 3.25462E+03
+ Non-elastic cross section                : 3.24100E+03
 
  ########## RESULTS FOR E=  11.00000 ##########
 
@@ -4431,35 +4432,35 @@ file: pfns0010.000.fis
  Total           = 5.71185E+03
    Shape elastic   = 2.50326E+03
    Reaction        = 3.20859E+03
-     Compound elastic= 1.48488E-06
+     Compound elastic= 1.46738E-06
      Non-elastic     = 3.20859E+03
-       Direct          = 3.14739E+02
-       Pre-equilibrium = 4.47956E+02
-       Giant resonance = 5.00157E+01
-       Compound non-el = 2.39588E+03
+       Direct          = 3.14736E+02
+       Pre-equilibrium = 4.42296E+02
+       Giant resonance = 8.59533E+01
+       Compound non-el = 2.36560E+03
      Total elastic   = 2.50326E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 4.76269E+01
- gamma   = 4.31108E+00
- neutron = 3.15663E+03
- proton  = 6.38526E-03
- deuteron= 1.40962E-07
- triton  = 1.18387E-08
- helium-3= 2.64072E-27
- alpha   = 1.97074E-03
+ fission = 4.70251E+01
+ gamma   = 4.25661E+00
+ neutron = 3.15728E+03
+ proton  = 6.31981E-03
+ deuteron= 1.46500E-07
+ triton  = 1.18482E-08
+ helium-3= 2.60739E-27
+ alpha   = 1.97371E-03
 
  3. Total particle production cross sections
 
- gamma   = 4.96908E+03    Multiplicity= 1.54868E+00
- neutron = 5.55142E+03    Multiplicity= 1.73018E+00
- proton  = 6.38526E-03    Multiplicity= 1.99005E-06
- deuteron= 1.40962E-07    Multiplicity= 4.39328E-11
- triton  = 1.18387E-08    Multiplicity= 3.68970E-12
- helium-3= 2.64072E-27    Multiplicity= 8.23015E-31
- alpha   = 1.97088E-03    Multiplicity= 6.14252E-07
- fission = 2.58984E+02
+ gamma   = 4.95401E+03    Multiplicity= 1.54398E+00
+ neutron = 5.52525E+03    Multiplicity= 1.72202E+00
+ proton  = 6.31981E-03    Multiplicity= 1.96965E-06
+ deuteron= 1.46500E-07    Multiplicity= 4.56587E-11
+ triton  = 1.18482E-08    Multiplicity= 3.69265E-12
+ helium-3= 2.60739E-27    Multiplicity= 8.12628E-31
+ alpha   = 1.97384E-03    Multiplicity= 6.15175E-07
+ fission = 2.54883E+02
 
  4. Residual production cross sections
 
@@ -4468,31 +4469,31 @@ file: pfns0010.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.68071E+00    0    1.68071E+00  1.00000
-   90 232 (232Th) 5.72156E+02    0    5.72156E+02  1.00000
-   89 232 (232Ac) 6.38784E-03    0    6.38784E-03  1.00000
-   90 231 (231Th) 2.39217E+03    0    2.39217E+03  1.00000
-   88 229 (229Ra) 1.00000E-07    0    1.35529E-07  0.00000
-   88 228 (228Ra) 1.00000E-07    0    9.54007E-09  0.00000
+   90 233 (233Th) 1.65948E+00    0    1.65948E+00  1.00000
+   90 232 (232Th) 6.03770E+02    0    6.03770E+02  1.00000
+   89 232 (232Ac) 6.32236E-03    0    6.32236E-03  1.00000
+   90 231 (231Th) 2.36538E+03    0    2.36538E+03  1.00000
+   88 229 (229Ra) 1.00000E-07    0    1.34051E-07  0.00000
+   88 228 (228Ra) 1.00000E-07    0    9.37090E-09  0.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 1.68071E+00
-  232 5.72162E+02
-  231 2.39217E+03
+  233 1.65948E+00
+  232 6.03776E+02
+  231 2.36538E+03
 
- Total residual production cross section:  2966.0153809
- Total fission cross section            :   258.9838257
- Fission + res. production cross section:  3224.9992676
- Non-elastic cross section              :  3208.5900879
+ Total residual production cross section: 2.97081E+03
+ Total fission cross section            : 2.54883E+02
+ Fission + res. production cross section: 3.22569E+03
+ Non-elastic cross section              : 3.20859E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 4.77508E+01
-   90 232 (232Th) 2.11233E+02
+   90 233 (233Th) 4.71474E+01
+   90 232 (232Th) 2.07736E+02
 file: rp090233.fis
 file: rp090232.fis
 
@@ -4804,24 +4805,24 @@ file: pfns0011.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.68071E+00  (n,g)                                                     5.21579E-04
-    1   0   0   0   0   0    5.69822E+02  (n,n')                                                    1.76834E-01
-    0   1   0   0   0   0    6.38784E-03  (n,p)                                                     1.98236E-06
-    2   0   0   0   0   0    2.39193E+03  (n,2n)                                                    7.42295E-01
+    0   0   0   0   0   0    1.65948E+00  (n,g)                                                     5.14876E-04
+    1   0   0   0   0   0    6.01462E+02  (n,n')                                                    1.86611E-01
+    0   1   0   0   0   0    6.32236E-03  (n,p)                                                     1.96159E-06
+    2   0   0   0   0   0    2.36514E+03  (n,2n)                                                    7.33815E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    4.77508E+01  (n,gf)           
-    1   0   0   0   0   0    2.11155E+02  (n,n'f)          
+    0   0   0   0   0   0    4.71474E+01  (n,gf)           
+    1   0   0   0   0   0    2.07659E+02  (n,n'f)          
 
- Absorption cross section                 :   260.59274
+ Absorption cross section                 : 2.56472E+02
 
- Sum over exclusive channel cross sections:  3222.34717
- (n,gn) + (n,gp) +...(n,ga) cross sections:     2.74915
- Total                                    :  3225.09644
- Non-elastic cross section                :  3208.59009
+ Sum over exclusive channel cross sections: 3.22307E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 2.71442E+00
+ Total                                    : 3.22579E+03
+ Non-elastic cross section                : 3.20859E+03
 
  ########## RESULTS FOR E=  12.00000 ##########
 
@@ -4842,35 +4843,35 @@ file: pfns0011.000.fis
  Total           = 5.70808E+03
    Shape elastic   = 2.53153E+03
    Reaction        = 3.17655E+03
-     Compound elastic= 5.27790E-07
+     Compound elastic= 5.22787E-07
      Non-elastic     = 3.17655E+03
-       Direct          = 2.89240E+02
-       Pre-equilibrium = 4.98514E+02
-       Giant resonance = 4.75464E+01
-       Compound non-el = 2.34125E+03
+       Direct          = 2.89238E+02
+       Pre-equilibrium = 4.92684E+02
+       Giant resonance = 8.07594E+01
+       Compound non-el = 2.31387E+03
      Total elastic   = 2.53153E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 3.71136E+01
- gamma   = 4.26128E+00
- neutron = 3.13513E+03
- proton  = 3.04009E-02
- deuteron= 8.07558E-06
- triton  = 1.10347E-06
- helium-3= 4.95973E-23
- alpha   = 5.71845E-03
+ fission = 3.66795E+01
+ gamma   = 4.21144E+00
+ neutron = 3.13561E+03
+ proton  = 3.01021E-02
+ deuteron= 7.99575E-06
+ triton  = 1.10464E-06
+ helium-3= 4.90178E-23
+ alpha   = 5.72521E-03
 
  3. Total particle production cross sections
 
- gamma   = 5.93960E+03    Multiplicity= 1.86983E+00
- neutron = 5.56296E+03    Multiplicity= 1.75126E+00
- proton  = 3.04009E-02    Multiplicity= 9.57042E-06
- deuteron= 8.07558E-06    Multiplicity= 2.54225E-09
- triton  = 1.10347E-06    Multiplicity= 3.47381E-10
- helium-3= 4.95973E-23    Multiplicity= 1.56136E-26
- alpha   = 5.71885E-03    Multiplicity= 1.80033E-06
- fission = 2.47137E+02
+ gamma   = 5.91527E+03    Multiplicity= 1.86217E+00
+ neutron = 5.53856E+03    Multiplicity= 1.74358E+00
+ proton  = 3.01021E-02    Multiplicity= 9.47635E-06
+ deuteron= 7.99575E-06    Multiplicity= 2.51712E-09
+ triton  = 1.10464E-06    Multiplicity= 3.47750E-10
+ helium-3= 4.90178E-23    Multiplicity= 1.54312E-26
+ alpha   = 5.72561E-03    Multiplicity= 1.80246E-06
+ fission = 2.43487E+02
 
  4. Residual production cross sections
 
@@ -4879,13 +4880,13 @@ file: pfns0011.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.60124E+00    0    1.60124E+00  1.00000
-   90 232 (232Th) 5.19000E+02    0    5.19000E+02  1.00000
-   89 232 (232Ac) 3.05464E-02    0    3.05464E-02  1.00000
-   90 231 (231Th) 2.42261E+03    0    2.42261E+03  1.00000
-   90 230 (230Th) 1.26920E+00    0    1.26920E+00  1.00000
-   88 229 (229Ra) 5.65566E-03    0    5.65566E-03  1.00000
-   88 228 (228Ra) 1.00000E-07    0    1.60098E-08  0.00000
+   90 233 (233Th) 1.58253E+00    0    1.58253E+00  1.00000
+   90 232 (232Th) 5.48141E+02    0    5.48141E+02  1.00000
+   89 232 (232Ac) 3.02463E-02    0    3.02463E-02  1.00000
+   90 231 (231Th) 2.39774E+03    0    2.39774E+03  1.00000
+   90 230 (230Th) 1.28106E+00    0    1.28106E+00  1.00000
+   88 229 (229Ra) 5.66330E-03    0    5.66330E-03  1.00000
+   88 228 (228Ra) 1.00000E-07    0    1.57469E-08  0.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
    86 225 (225Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
@@ -4893,22 +4894,22 @@ file: pfns0011.000.fis
 
    A  cross section
 
-  233 1.60124E+00
-  232 5.19031E+02
-  231 2.42261E+03
-  230 1.26920E+00
-  229 5.65566E-03
+  233 1.58253E+00
+  232 5.48172E+02
+  231 2.39774E+03
+  230 1.28106E+00
+  229 5.66330E-03
 
- Total residual production cross section:  2944.5141602
- Total fission cross section            :   247.1366119
- Fission + res. production cross section:  3191.6508789
- Non-elastic cross section              :  3176.5500488
+ Total residual production cross section: 2.94878E+03
+ Total fission cross section            : 2.43487E+02
+ Fission + res. production cross section: 3.19226E+03
+ Non-elastic cross section              : 3.17655E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 3.72441E+01
-   90 232 (232Th) 2.09888E+02
-   90 231 (231Th) 4.32213E-03
+   90 233 (233Th) 3.68085E+01
+   90 232 (232Th) 2.06674E+02
+   90 231 (231Th) 4.42515E-03
 file: rp090233.fis
 file: rp090232.fis
 file: rp090231.fis
@@ -5221,27 +5222,27 @@ file: pfns0012.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.60124E+00  (n,g)                                                     5.02120E-04
-    1   0   0   0   0   0    5.16768E+02  (n,n')                                                    1.62049E-01
-    0   1   0   0   0   0    3.05464E-02  (n,p)                                                     9.57880E-06
-    0   0   0   0   0   1    5.65566E-03  (n,a)                                                     1.77351E-06
-    2   0   0   0   0   0    2.42224E+03  (n,2n)                                                    7.59572E-01
-    3   0   0   0   0   0    1.26920E+00  (n,3n)                                                    3.97997E-04
+    0   0   0   0   0   0    1.58253E+00  (n,g)                                                     4.96152E-04
+    1   0   0   0   0   0    5.45933E+02  (n,n')                                                    1.71160E-01
+    0   1   0   0   0   0    3.02463E-02  (n,p)                                                     9.48277E-06
+    0   0   0   0   0   1    5.66330E-03  (n,a)                                                     1.77555E-06
+    2   0   0   0   0   0    2.39738E+03  (n,2n)                                                    7.51622E-01
+    3   0   0   0   0   0    1.28106E+00  (n,3n)                                                    4.01636E-04
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    3.72441E+01  (n,gf)           
-    1   0   0   0   0   0    2.09793E+02  (n,n'f)          
-    2   0   0   0   0   0    4.32213E-03  (n,2nf)          
+    0   0   0   0   0   0    3.68085E+01  (n,gf)           
+    1   0   0   0   0   0    2.06580E+02  (n,n'f)          
+    2   0   0   0   0   0    4.42515E-03  (n,2nf)          
 
- Absorption cross section                 :   248.67859
+ Absorption cross section                 : 2.45012E+02
 
- Sum over exclusive channel cross sections:  3188.95972
- (n,gn) + (n,gp) +...(n,ga) cross sections:     2.79666
- Total                                    :  3191.75635
- Non-elastic cross section                :  3176.55005
+ Sum over exclusive channel cross sections: 3.18960E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 2.76396E+00
+ Total                                    : 3.19237E+03
+ Non-elastic cross section                : 3.17655E+03
 
  ########## RESULTS FOR E=  13.00000 ##########
 
@@ -5262,35 +5263,35 @@ file: pfns0012.000.fis
  Total           = 5.75186E+03
    Shape elastic   = 2.60452E+03
    Reaction        = 3.14734E+03
-     Compound elastic= 2.47525E-07
+     Compound elastic= 2.45916E-07
      Non-elastic     = 3.14734E+03
-       Direct          = 2.66568E+02
-       Pre-equilibrium = 5.47641E+02
-       Giant resonance = 4.64433E+01
-       Compound non-el = 2.28669E+03
+       Direct          = 2.66566E+02
+       Pre-equilibrium = 5.41666E+02
+       Giant resonance = 7.73675E+01
+       Compound non-el = 2.26174E+03
      Total elastic   = 2.60452E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 2.96960E+01
- gamma   = 4.32891E+00
- neutron = 3.11317E+03
- proton  = 1.08183E-01
- deuteron= 1.84537E-04
- triton  = 3.66651E-05
- helium-3= 8.98494E-20
- alpha   = 2.14670E-02
+ fission = 2.93720E+01
+ gamma   = 4.28168E+00
+ neutron = 3.11354E+03
+ proton  = 1.07136E-01
+ deuteron= 1.83044E-04
+ triton  = 3.67114E-05
+ helium-3= 8.88697E-20
+ alpha   = 2.14986E-02
 
  3. Total particle production cross sections
 
- gamma   = 6.51084E+03    Multiplicity= 2.06868E+00
- neutron = 5.66861E+03    Multiplicity= 1.80108E+00
- proton  = 1.08183E-01    Multiplicity= 3.43727E-05
- deuteron= 1.84537E-04    Multiplicity= 5.86326E-08
- triton  = 3.66651E-05    Multiplicity= 1.16496E-08
- helium-3= 8.98494E-20    Multiplicity= 2.85477E-23
- alpha   = 2.14680E-02    Multiplicity= 6.82100E-06
- fission = 2.38023E+02
+ gamma   = 6.48098E+03    Multiplicity= 2.05919E+00
+ neutron = 5.64547E+03    Multiplicity= 1.79373E+00
+ proton  = 1.07136E-01    Multiplicity= 3.40401E-05
+ deuteron= 1.83044E-04    Multiplicity= 5.81582E-08
+ triton  = 3.67114E-05    Multiplicity= 1.16643E-08
+ helium-3= 8.88697E-20    Multiplicity= 2.82364E-23
+ alpha   = 2.14996E-02    Multiplicity= 6.83104E-06
+ fission = 2.34827E+02
 
  4. Residual production cross sections
 
@@ -5299,13 +5300,13 @@ file: pfns0012.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.45500E+00    0    1.45500E+00  1.00000
-   90 232 (232Th) 4.78257E+02    0    4.78257E+02  1.00000
-   89 232 (232Ac) 1.09183E-01    0    1.09183E-01  1.00000
-   90 231 (231Th) 2.34511E+03    0    2.34511E+03  1.00000
-   90 230 (230Th) 1.01181E+02    0    1.01181E+02  1.00000
-   88 229 (229Ra) 2.09795E-02    0    2.09795E-02  1.00000
-   88 228 (228Ra) 1.00000E-07    0    2.51111E-05  0.00000
+   90 233 (233Th) 1.43914E+00    0    1.43914E+00  1.00000
+   90 232 (232Th) 5.04926E+02    0    5.04926E+02  1.00000
+   89 232 (232Ac) 1.08128E-01    0    1.08128E-01  1.00000
+   90 231 (231Th) 2.32253E+03    0    2.32253E+03  1.00000
+   90 230 (230Th) 1.00734E+02    0    1.00734E+02  1.00000
+   88 229 (229Ra) 2.10149E-02    0    2.10149E-02  1.00000
+   88 228 (228Ra) 1.00000E-07    0    2.51274E-05  0.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
    86 225 (225Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
@@ -5313,22 +5314,22 @@ file: pfns0012.000.fis
 
    A  cross section
 
-  233 1.45500E+00
-  232 4.78367E+02
-  231 2.34511E+03
-  230 1.01181E+02
-  229 2.09795E-02
+  233 1.43914E+00
+  232 5.05035E+02
+  231 2.32253E+03
+  230 1.00734E+02
+  229 2.10149E-02
 
- Total residual production cross section:  2926.1315918
- Total fission cross section            :   238.0227509
- Fission + res. production cross section:  3164.1542969
- Non-elastic cross section              :  3147.3400879
+ Total residual production cross section: 2.92976E+03
+ Total fission cross section            : 2.34827E+02
+ Fission + res. production cross section: 3.16459E+03
+ Non-elastic cross section              : 3.14734E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.98563E+01
-   90 232 (232Th) 2.03287E+02
-   90 231 (231Th) 4.87968E+00
+   90 233 (233Th) 2.95306E+01
+   90 232 (232Th) 2.00422E+02
+   90 231 (231Th) 4.87471E+00
 file: rp090233.fis
 file: rp090232.fis
 file: rp090231.fis
@@ -5641,27 +5642,27 @@ file: pfns0013.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.45500E+00  (n,g)                                                     4.60264E-04
-    1   0   0   0   0   0    4.75955E+02  (n,n')                                                    1.50560E-01
-    0   1   0   0   0   0    1.09183E-01  (n,p)                                                     3.45383E-05
-    0   0   0   0   0   1    2.09795E-02  (n,a)                                                     6.63649E-06
-    2   0   0   0   0   0    2.34460E+03  (n,2n)                                                    7.41674E-01
-    3   0   0   0   0   0    1.01181E+02  (n,3n)                                                    3.20070E-02
+    0   0   0   0   0   0    1.43914E+00  (n,g)                                                     4.55180E-04
+    1   0   0   0   0   0    5.02647E+02  (n,n')                                                    1.58980E-01
+    0   1   0   0   0   0    1.08128E-01  (n,p)                                                     3.41994E-05
+    0   0   0   0   0   1    2.10149E-02  (n,a)                                                     6.64674E-06
+    2   0   0   0   0   0    2.32203E+03  (n,2n)                                                    7.34426E-01
+    3   0   0   0   0   0    1.00734E+02  (n,3n)                                                    3.18609E-02
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.98563E+01  (n,gf)           
-    1   0   0   0   0   0    2.03172E+02  (n,n'f)          
-    2   0   0   0   0   0    4.87968E+00  (n,2nf)          
+    0   0   0   0   0   0    2.95306E+01  (n,gf)           
+    1   0   0   0   0   0    2.00308E+02  (n,n'f)          
+    2   0   0   0   0   0    4.87471E+00  (n,2nf)          
 
- Absorption cross section                 :   239.49275
+ Absorption cross section                 : 2.36282E+02
 
- Sum over exclusive channel cross sections:  3161.22925
- (n,gn) + (n,gp) +...(n,ga) cross sections:     3.06121
- Total                                    :  3164.29053
- Non-elastic cross section                :  3147.34009
+ Sum over exclusive channel cross sections: 3.16169E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 3.02782E+00
+ Total                                    : 3.16472E+03
+ Non-elastic cross section                : 3.14734E+03
 
  ########## RESULTS FOR E=  14.00000 ##########
 
@@ -5682,35 +5683,35 @@ file: pfns0013.000.fis
  Total           = 5.82296E+03
    Shape elastic   = 2.70259E+03
    Reaction        = 3.12037E+03
-     Compound elastic= 1.55615E-07
+     Compound elastic= 1.55044E-07
      Non-elastic     = 3.12037E+03
-       Direct          = 2.46391E+02
-       Pre-equilibrium = 5.95265E+02
-       Giant resonance = 4.51892E+01
-       Compound non-el = 2.23353E+03
+       Direct          = 2.46389E+02
+       Pre-equilibrium = 5.89154E+02
+       Giant resonance = 7.42309E+01
+       Compound non-el = 2.21060E+03
      Total elastic   = 2.70259E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 2.46918E+01
- gamma   = 4.48929E+00
- neutron = 3.09081E+03
- proton  = 3.08221E-01
- deuteron= 2.19274E-03
- triton  = 6.04102E-04
- helium-3= 3.10002E-17
- alpha   = 5.69140E-02
+ fission = 2.44383E+01
+ gamma   = 4.44321E+00
+ neutron = 3.09111E+03
+ proton  = 3.05539E-01
+ deuteron= 2.17880E-03
+ triton  = 6.05148E-04
+ helium-3= 3.06823E-17
+ alpha   = 5.69939E-02
 
  3. Total particle production cross sections
 
- gamma   = 5.93940E+03    Multiplicity= 1.90343E+00
- neutron = 6.03711E+03    Multiplicity= 1.93474E+00
- proton  = 3.08221E-01    Multiplicity= 9.87770E-05
- deuteron= 2.19274E-03    Multiplicity= 7.02717E-07
- triton  = 6.04102E-04    Multiplicity= 1.93599E-07
- helium-3= 3.10002E-17    Multiplicity= 9.93478E-21
- alpha   = 5.69164E-02    Multiplicity= 1.82403E-05
- fission = 2.64008E+02
+ gamma   = 5.91376E+03    Multiplicity= 1.89521E+00
+ neutron = 6.01270E+03    Multiplicity= 1.92692E+00
+ proton  = 3.05539E-01    Multiplicity= 9.79175E-05
+ deuteron= 2.17880E-03    Multiplicity= 6.98252E-07
+ triton  = 6.05148E-04    Multiplicity= 1.93935E-07
+ helium-3= 3.06823E-17    Multiplicity= 9.83291E-21
+ alpha   = 5.69962E-02    Multiplicity= 1.82658E-05
+ fission = 2.61023E+02
 
  4. Residual production cross sections
 
@@ -5719,14 +5720,14 @@ file: pfns0013.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 1.20541E+00    0    1.20541E+00  1.00000
-   90 232 (232Th) 4.41062E+02    0    4.41062E+02  1.00000
-   89 232 (232Ac) 3.10779E-01    0    3.10779E-01  1.00000
-   90 231 (231Th) 1.96795E+03    0    1.96795E+03  1.00000
-   89 231 (231Ac) 3.16600E-03    0    3.16600E-03  1.00000
-   90 230 (230Th) 4.60707E+02    0    4.60707E+02  1.00000
-   88 229 (229Ra) 5.38441E-02    0    5.38441E-02  1.00000
-   88 228 (228Ra) 3.74517E-03    0    3.74517E-03  1.00000
+   90 233 (233Th) 1.19304E+00    0    1.19304E+00  1.00000
+   90 232 (232Th) 4.65734E+02    0    4.65734E+02  1.00000
+   89 232 (232Ac) 3.08073E-01    0    3.08073E-01  1.00000
+   90 231 (231Th) 1.94980E+03    0    1.94980E+03  1.00000
+   89 231 (231Ac) 3.14629E-03    0    3.14629E-03  1.00000
+   90 230 (230Th) 4.57593E+02    0    4.57593E+02  1.00000
+   88 229 (229Ra) 5.39351E-02    0    5.39351E-02  1.00000
+   88 228 (228Ra) 3.73761E-03    0    3.73761E-03  1.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
    86 225 (225Rn) 1.00000E-07    0    0.00000E+00  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
@@ -5735,25 +5736,25 @@ file: pfns0013.000.fis
 
    A  cross section
 
-  233 1.20541E+00
-  232 4.41373E+02
-  231 1.96796E+03
-  230 4.60707E+02
-  229 5.38441E-02
-  228 3.74517E-03
+  233 1.19304E+00
+  232 4.66043E+02
+  231 1.94980E+03
+  230 4.57593E+02
+  229 5.39351E-02
+  228 3.73761E-03
 
- Total residual production cross section:  2871.2995605
- Total fission cross section            :   264.0075989
- Fission + res. production cross section:  3135.3071289
- Non-elastic cross section              :  3120.3701172
+ Total residual production cross section: 2.87469E+03
+ Total fission cross section            : 2.61023E+02
+ Fission + res. production cross section: 3.13571E+03
+ Non-elastic cross section              : 3.12037E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.48875E+01
-   90 232 (232Th) 1.85852E+02
-   89 232 (232Ac) 1.34410E-11
-   90 231 (231Th) 5.32684E+01
-   89 231 (231Ac) 3.44428E-19
+   90 233 (233Th) 2.46320E+01
+   90 232 (232Th) 1.83415E+02
+   89 232 (232Ac) 1.33582E-11
+   90 231 (231Th) 5.29754E+01
+   89 231 (231Ac) 3.45788E-19
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -6068,30 +6069,30 @@ file: pfns0014.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    1.20541E+00  (n,g)                                                     3.84868E-04
-    1   0   0   0   0   0    4.38585E+02  (n,n')                                                    1.40033E-01
-    0   1   0   0   0   0    3.10779E-01  (n,p)                                                     9.92271E-05
-    0   0   1   0   0   0    2.19489E-03  (n,d)                                                     7.00796E-07
-    0   0   0   0   0   1    5.38441E-02  (n,a)                                                     1.71916E-05
-    2   0   0   0   0   0    1.96726E+03  (n,2n)                                                    6.28117E-01
-    1   1   0   0   0   0    9.71103E-04  (n,np)                                                    3.10058E-07
-    1   0   0   0   0   1    3.74516E-03  (n,na)                                                    1.19577E-06
-    3   0   0   0   0   0    4.60706E+02  (n,3n)                                                    1.47096E-01
+    0   0   0   0   0   0    1.19304E+00  (n,g)                                                     3.80868E-04
+    1   0   0   0   0   0    4.63281E+02  (n,n')                                                    1.47898E-01
+    0   1   0   0   0   0    3.08073E-01  (n,p)                                                     9.83494E-05
+    0   0   1   0   0   0    2.18095E-03  (n,d)                                                     6.96249E-07
+    0   0   0   0   0   1    5.39351E-02  (n,a)                                                     1.72183E-05
+    2   0   0   0   0   0    1.94911E+03  (n,2n)                                                    6.22235E-01
+    1   1   0   0   0   0    9.65335E-04  (n,np)                                                    3.08174E-07
+    1   0   0   0   0   1    3.73761E-03  (n,na)                                                    1.19320E-06
+    3   0   0   0   0   0    4.57593E+02  (n,3n)                                                    1.46082E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.48875E+01  (n,gf)           
-    1   0   0   0   0   0    1.85715E+02  (n,n'f)          
-    2   0   0   0   0   0    5.32683E+01  (n,2nf)          
+    0   0   0   0   0   0    2.46320E+01  (n,gf)           
+    1   0   0   0   0   0    1.83281E+02  (n,n'f)          
+    2   0   0   0   0   0    5.29754E+01  (n,2nf)          
 
- Absorption cross section                 :   265.44348
+ Absorption cross section                 : 2.62446E+02
 
- Sum over exclusive channel cross sections:  3132.00122
- (n,gn) + (n,gp) +...(n,ga) cross sections:     3.47670
- Total                                    :  3135.47803
- Non-elastic cross section                :  3120.37012
+ Sum over exclusive channel cross sections: 3.13243E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 3.44101E+00
+ Total                                    : 3.13588E+03
+ Non-elastic cross section                : 3.12037E+03
 
  ########## RESULTS FOR E=  15.00000 ##########
 
@@ -6112,35 +6113,35 @@ file: pfns0014.000.fis
  Total           = 5.90515E+03
    Shape elastic   = 2.80967E+03
    Reaction        = 3.09548E+03
-     Compound elastic= 1.22458E-07
+     Compound elastic= 1.22240E-07
      Non-elastic     = 3.09548E+03
-       Direct          = 2.28536E+02
-       Pre-equilibrium = 6.41366E+02
-       Giant resonance = 4.37550E+01
-       Compound non-el = 2.18182E+03
+       Direct          = 2.28534E+02
+       Pre-equilibrium = 6.35138E+02
+       Giant resonance = 7.11776E+01
+       Compound non-el = 2.16063E+03
      Total elastic   = 2.80967E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 2.15434E+01
- gamma   = 4.70887E+00
- neutron = 3.06832E+03
- proton  = 7.33449E-01
- deuteron= 1.53238E-02
- triton  = 5.32738E-03
- helium-3= 3.15335E-15
- alpha   = 1.37153E-01
+ fission = 2.13341E+01
+ gamma   = 4.66313E+00
+ neutron = 3.06858E+03
+ proton  = 7.27086E-01
+ deuteron= 1.52450E-02
+ triton  = 5.34024E-03
+ helium-3= 3.12664E-15
+ alpha   = 1.37322E-01
 
  3. Total particle production cross sections
 
- gamma   = 4.78669E+03    Multiplicity= 1.54635E+00
- neutron = 6.48898E+03    Multiplicity= 2.09628E+00
- proton  = 7.33450E-01    Multiplicity= 2.36942E-04
- deuteron= 1.53238E-02    Multiplicity= 4.95038E-06
- triton  = 5.32738E-03    Multiplicity= 1.72102E-06
- helium-3= 3.15335E-15    Multiplicity= 1.01870E-18
- alpha   = 1.37158E-01    Multiplicity= 4.43092E-05
- fission = 3.48476E+02
+ gamma   = 4.77220E+03    Multiplicity= 1.54167E+00
+ neutron = 6.46184E+03    Multiplicity= 2.08751E+00
+ proton  = 7.27086E-01    Multiplicity= 2.34886E-04
+ deuteron= 1.52450E-02    Multiplicity= 4.92493E-06
+ triton  = 5.34024E-03    Multiplicity= 1.72518E-06
+ helium-3= 3.12664E-15    Multiplicity= 1.01007E-18
+ alpha   = 1.37327E-01    Multiplicity= 4.43638E-05
+ fission = 3.45080E+02
 
  4. Residual production cross sections
 
@@ -6149,15 +6150,15 @@ file: pfns0014.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 9.81228E-01    0    9.81228E-01  1.00000
-   90 232 (232Th) 4.07650E+02    0    4.07650E+02  1.00000
-   89 232 (232Ac) 7.33801E-01    0    7.33801E-01  1.00000
-   90 231 (231Th) 1.44907E+03    0    1.44907E+03  1.00000
-   89 231 (231Ac) 2.43138E-02    0    2.43138E-02  1.00000
-   90 230 (230Th) 9.04510E+02    0    9.04510E+02  1.00000
-   89 230 (230Ac) 5.32957E-03    0    5.32957E-03  1.00000
-   88 229 (229Ra) 1.24793E-01    0    1.24793E-01  1.00000
-   88 228 (228Ra) 1.50918E-02    0    1.50918E-02  1.00000
+   90 233 (233Th) 9.71709E-01    0    9.71709E-01  1.00000
+   90 232 (232Th) 4.30926E+02    0    4.30926E+02  1.00000
+   89 232 (232Ac) 7.27421E-01    0    7.27421E-01  1.00000
+   90 231 (231Th) 1.43635E+03    0    1.43635E+03  1.00000
+   89 231 (231Ac) 2.41747E-02    0    2.41747E-02  1.00000
+   90 230 (230Th) 8.97752E+02    0    8.97752E+02  1.00000
+   89 230 (230Ac) 5.34244E-03    0    5.34244E-03  1.00000
+   88 229 (229Ra) 1.24999E-01    0    1.24999E-01  1.00000
+   88 228 (228Ra) 1.50600E-02    0    1.50600E-02  1.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
    86 225 (225Rn) 1.00000E-07    0    0.00000E+00  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
@@ -6166,26 +6167,26 @@ file: pfns0014.000.fis
 
    A  cross section
 
-  233 9.81228E-01
-  232 4.08384E+02
-  231 1.44910E+03
-  230 9.04515E+02
-  229 1.24793E-01
-  228 1.50918E-02
+  233 9.71709E-01
+  232 4.31654E+02
+  231 1.43638E+03
+  230 8.97758E+02
+  229 1.24999E-01
+  228 1.50600E-02
 
- Total residual production cross section:  2763.1181641
- Total fission cross section            :   348.4758301
- Fission + res. production cross section:  3111.5939941
- Non-elastic cross section              :  3095.4799805
+ Total residual production cross section: 2.76690E+03
+ Total fission cross section            : 3.45080E+02
+ Fission + res. production cross section: 3.11198E+03
+ Non-elastic cross section              : 3.09548E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.17981E+01
-   90 232 (232Th) 1.69084E+02
-   89 232 (232Ac) 4.07562E-07
-   90 231 (231Th) 1.57594E+02
-   89 231 (231Ac) 7.18231E-15
-   88 229 (229Ra) 7.20115E-08
+   90 233 (233Th) 2.15864E+01
+   90 232 (232Th) 1.67019E+02
+   89 232 (232Ac) 4.05523E-07
+   90 231 (231Th) 1.56475E+02
+   89 231 (231Ac) 7.25321E-15
+   88 229 (229Ra) 7.19880E-08
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -6501,32 +6502,32 @@ file: pfns0015.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    9.81228E-01  (n,g)                                                     3.15725E-04
-    1   0   0   0   0   0    4.04997E+02  (n,n')                                                    1.30314E-01
-    0   1   0   0   0   0    7.33801E-01  (n,p)                                                     2.36112E-04
-    0   0   1   0   0   0    1.53401E-02  (n,d)                                                     4.93590E-06
-    0   0   0   1   0   0    5.32957E-03  (n,t)                                                     1.71487E-06
-    0   0   0   0   0   1    1.24793E-01  (n,a)                                                     4.01542E-05
-    2   0   0   0   0   0    1.44816E+03  (n,2n)                                                    4.65966E-01
-    1   1   0   0   0   0    8.97375E-03  (n,np)                                                    2.88744E-06
-    1   0   0   0   0   1    1.50918E-02  (n,na)                                                    4.85601E-06
-    3   0   0   0   0   0    9.04507E+02  (n,3n)                                                    2.91039E-01
+    0   0   0   0   0   0    9.71709E-01  (n,g)                                                     3.12620E-04
+    1   0   0   0   0   0    4.28297E+02  (n,n')                                                    1.37792E-01
+    0   1   0   0   0   0    7.27421E-01  (n,p)                                                     2.34027E-04
+    0   0   1   0   0   0    1.52612E-02  (n,d)                                                     4.90987E-06
+    0   0   0   1   0   0    5.34244E-03  (n,t)                                                     1.71878E-06
+    0   0   0   0   0   1    1.24999E-01  (n,a)                                                     4.02150E-05
+    2   0   0   0   0   0    1.43544E+03  (n,2n)                                                    4.61813E-01
+    1   1   0   0   0   0    8.91349E-03  (n,np)                                                    2.86766E-06
+    1   0   0   0   0   1    1.50600E-02  (n,na)                                                    4.84514E-06
+    3   0   0   0   0   0    8.97749E+02  (n,3n)                                                    2.88825E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.17981E+01  (n,gf)           
-    1   0   0   0   0   0    1.68920E+02  (n,n'f)          
-    0   1   0   0   0   0    4.07562E-07  (n,pf)           
-    2   0   0   0   0   0    1.57594E+02  (n,2nf)          
+    0   0   0   0   0   0    2.15864E+01  (n,gf)           
+    1   0   0   0   0   0    1.66858E+02  (n,n'f)          
+    0   1   0   0   0   0    4.05523E-07  (n,pf)           
+    2   0   0   0   0   0    1.56474E+02  (n,2nf)          
 
- Absorption cross section                 :   350.17227
+ Absorption cross section                 : 3.46763E+02
 
- Sum over exclusive channel cross sections:  3107.85620
- (n,gn) + (n,gp) +...(n,ga) cross sections:     3.96530
- Total                                    :  3111.82153
- Non-elastic cross section                :  3095.47998
+ Sum over exclusive channel cross sections: 3.10828E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 3.92680E+00
+ Total                                    : 3.11220E+03
+ Non-elastic cross section                : 3.09548E+03
 
  ########## RESULTS FOR E=  16.00000 ##########
 
@@ -6547,35 +6548,35 @@ file: pfns0015.000.fis
  Total           = 5.98641E+03
    Shape elastic   = 2.91358E+03
    Reaction        = 3.07283E+03
-     Compound elastic= 1.09532E-07
+     Compound elastic= 1.09444E-07
      Non-elastic     = 3.07283E+03
-       Direct          = 2.12906E+02
-       Pre-equilibrium = 6.85857E+02
-       Giant resonance = 4.21427E+01
-       Compound non-el = 2.13192E+03
+       Direct          = 2.12904E+02
+       Pre-equilibrium = 6.79536E+02
+       Giant resonance = 6.81348E+01
+       Compound non-el = 2.11226E+03
      Total elastic   = 2.91358E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.98539E+01
- gamma   = 4.92332E+00
- neutron = 3.04614E+03
- proton  = 1.49830E+00
- deuteron= 7.14503E-02
- triton  = 2.98031E-02
- helium-3= 1.10934E-13
- alpha   = 2.94602E-01
+ fission = 1.96708E+01
+ gamma   = 4.87791E+00
+ neutron = 3.04638E+03
+ proton  = 1.48622E+00
+ deuteron= 7.11475E-02
+ triton  = 2.98402E-02
+ helium-3= 1.10045E-13
+ alpha   = 2.94875E-01
 
  3. Total particle production cross sections
 
- gamma   = 3.98865E+03    Multiplicity= 1.29804E+00
- neutron = 6.85436E+03    Multiplicity= 2.23063E+00
- proton  = 1.49830E+00    Multiplicity= 4.87597E-04
- deuteron= 7.14503E-02    Multiplicity= 2.32523E-05
- triton  = 2.98031E-02    Multiplicity= 9.69892E-06
- helium-3= 1.10934E-13    Multiplicity= 3.61016E-17
- alpha   = 2.94616E-01    Multiplicity= 9.58777E-05
- fission = 4.22156E+02
+ gamma   = 3.98343E+03    Multiplicity= 1.29634E+00
+ neutron = 6.82499E+03    Multiplicity= 2.22108E+00
+ proton  = 1.48622E+00    Multiplicity= 4.83665E-04
+ deuteron= 7.11475E-02    Multiplicity= 2.31538E-05
+ triton  = 2.98402E-02    Multiplicity= 9.71099E-06
+ helium-3= 1.10045E-13    Multiplicity= 3.58122E-17
+ alpha   = 2.94888E-01    Multiplicity= 9.59664E-05
+ fission = 4.18271E+02
 
  4. Residual production cross sections
 
@@ -6584,15 +6585,15 @@ file: pfns0015.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 7.39215E-01    0    7.39215E-01  1.00000
-   90 232 (232Th) 3.76600E+02    0    3.76600E+02  1.00000
-   89 232 (232Ac) 1.46829E+00    0    1.46829E+00  1.00000
-   90 231 (231Th) 1.01946E+03    0    1.01946E+03  1.00000
-   89 231 (231Ac) 1.20795E-01    0    1.20795E-01  1.00000
-   90 230 (230Th) 1.26444E+03    0    1.26444E+03  1.00000
-   89 230 (230Ac) 2.98146E-02    0    2.98146E-02  1.00000
-   88 229 (229Ra) 2.48643E-01    0    2.48643E-01  1.00000
-   88 228 (228Ra) 5.20736E-02    0    5.20736E-02  1.00000
+   90 233 (233Th) 7.32406E-01    0    7.32406E-01  1.00000
+   90 232 (232Th) 3.98640E+02    0    3.98640E+02  1.00000
+   89 232 (232Ac) 1.45639E+00    0    1.45639E+00  1.00000
+   90 231 (231Th) 1.01144E+03    0    1.01144E+03  1.00000
+   89 231 (231Ac) 1.20153E-01    0    1.20153E-01  1.00000
+   90 230 (230Th) 1.25466E+03    0    1.25466E+03  1.00000
+   89 230 (230Ac) 2.98517E-02    0    2.98517E-02  1.00000
+   88 229 (229Ra) 2.48979E-01    0    2.48979E-01  1.00000
+   88 228 (228Ra) 5.20192E-02    0    5.20192E-02  1.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
    86 225 (225Rn) 1.00000E-07    0    0.00000E+00  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
@@ -6601,26 +6602,26 @@ file: pfns0015.000.fis
 
    A  cross section
 
-  233 7.39215E-01
-  232 3.78069E+02
-  231 1.01958E+03
-  230 1.26447E+03
-  229 2.48643E-01
-  228 5.20736E-02
+  233 7.32405E-01
+  232 4.00096E+02
+  231 1.01156E+03
+  230 1.25469E+03
+  229 2.48979E-01
+  228 5.20192E-02
 
- Total residual production cross section:  2663.1625977
- Total fission cross section            :   422.1564026
- Fission + res. production cross section:  3085.3190918
- Non-elastic cross section              :  3072.8300781
+ Total residual production cross section: 2.66738E+03
+ Total fission cross section            : 4.18271E+02
+ Fission + res. production cross section: 3.08565E+03
+ Non-elastic cross section              : 3.07283E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.01463E+01
-   90 232 (232Th) 1.47011E+02
-   89 232 (232Ac) 2.91525E-05
-   90 231 (231Th) 2.54999E+02
-   89 231 (231Ac) 1.59592E-11
-   88 229 (229Ra) 1.03547E-06
+   90 233 (233Th) 1.99605E+01
+   90 232 (232Th) 1.45289E+02
+   89 232 (232Ac) 2.89751E-05
+   90 231 (231Th) 2.53021E+02
+   89 231 (231Ac) 1.60116E-11
+   88 229 (229Ra) 1.03464E-06
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -6936,33 +6937,33 @@ file: pfns0016.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    7.39214E-01  (n,g)                                                     2.39913E-04
-    1   0   0   0   0   0    3.73864E+02  (n,n')                                                    1.21338E-01
-    0   1   0   0   0   0    1.46829E+00  (n,p)                                                     4.76536E-04
-    0   0   1   0   0   0    7.15211E-02  (n,d)                                                     2.32123E-05
-    0   0   0   1   0   0    2.98146E-02  (n,t)                                                     9.67639E-06
-    0   0   0   0   0   1    2.48643E-01  (n,a)                                                     8.06977E-05
-    2   0   0   0   0   0    1.01827E+03  (n,2n)                                                    3.30480E-01
-    1   1   0   0   0   0    4.92735E-02  (n,np)                                                    1.59918E-05
-    1   0   0   0   0   1    5.20735E-02  (n,na)                                                    1.69006E-05
-    3   0   0   0   0   0    1.26443E+03  (n,3n)                                                    4.10373E-01
+    0   0   0   0   0   0    7.32405E-01  (n,g)                                                     2.37675E-04
+    1   0   0   0   0   0    3.95926E+02  (n,n')                                                    1.28483E-01
+    0   1   0   0   0   0    1.45639E+00  (n,p)                                                     4.72618E-04
+    0   0   1   0   0   0    7.12181E-02  (n,d)                                                     2.31112E-05
+    0   0   0   1   0   0    2.98517E-02  (n,t)                                                     9.68729E-06
+    0   0   0   0   0   1    2.48979E-01  (n,a)                                                     8.07969E-05
+    2   0   0   0   0   0    1.01026E+03  (n,2n)                                                    3.27841E-01
+    1   1   0   0   0   0    4.89351E-02  (n,np)                                                    1.58801E-05
+    1   0   0   0   0   1    5.20191E-02  (n,na)                                                    1.68809E-05
+    3   0   0   0   0   0    1.25464E+03  (n,3n)                                                    4.07149E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.01463E+01  (n,gf)           
-    1   0   0   0   0   0    1.46811E+02  (n,n'f)          
-    0   1   0   0   0   0    2.91525E-05  (n,pf)           
-    0   0   0   0   0   1    1.03547E-06  (n,af)           
-    2   0   0   0   0   0    2.54998E+02  (n,2nf)          
+    0   0   0   0   0   0    1.99605E+01  (n,gf)           
+    1   0   0   0   0   0    1.45092E+02  (n,n'f)          
+    0   1   0   0   0   0    2.89751E-05  (n,pf)           
+    0   0   0   0   0   1    1.03464E-06  (n,af)           
+    2   0   0   0   0   0    2.53020E+02  (n,2nf)          
 
- Absorption cross section                 :   424.51224
+ Absorption cross section                 : 4.20611E+02
 
- Sum over exclusive channel cross sections:  3081.17236
- (n,gn) + (n,gp) +...(n,ga) cross sections:     4.41144
- Total                                    :  3085.58374
- Non-elastic cross section                :  3072.83008
+ Sum over exclusive channel cross sections: 3.08154E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 4.37076E+00
+ Total                                    : 3.08591E+03
+ Non-elastic cross section                : 3.07283E+03
 
  ########## RESULTS FOR E=  17.00000 ##########
 
@@ -6983,35 +6984,35 @@ file: pfns0016.000.fis
  Total           = 6.05805E+03
    Shape elastic   = 3.00558E+03
    Reaction        = 3.05247E+03
-     Compound elastic= 1.04151E-07
+     Compound elastic= 1.04114E-07
      Non-elastic     = 3.05247E+03
-       Direct          = 1.99501E+02
-       Pre-equilibrium = 7.38849E+02
-       Giant resonance = 4.07267E+01
-       Compound non-el = 2.07339E+03
+       Direct          = 1.99498E+02
+       Pre-equilibrium = 7.32366E+02
+       Giant resonance = 6.54365E+01
+       Compound non-el = 2.05517E+03
      Total elastic   = 3.00558E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.91907E+01
- gamma   = 5.17864E+00
- neutron = 3.02437E+03
- proton  = 2.78860E+00
- deuteron= 2.46071E-01
- triton  = 1.07383E-01
- helium-3= 3.06927E-12
- alpha   = 5.76804E-01
+ fission = 1.90220E+01
+ gamma   = 5.13313E+00
+ neutron = 3.02460E+03
+ proton  = 2.76611E+00
+ deuteron= 2.45163E-01
+ triton  = 1.07515E-01
+ helium-3= 3.05355E-12
+ alpha   = 5.77246E-01
 
  3. Total particle production cross sections
 
- gamma   = 3.79338E+03    Multiplicity= 1.24272E+00
- neutron = 7.09425E+03    Multiplicity= 2.32410E+00
- proton  = 2.78861E+00    Multiplicity= 9.13558E-04
- deuteron= 2.46071E-01    Multiplicity= 8.06136E-05
- triton  = 1.07383E-01    Multiplicity= 3.51791E-05
- helium-3= 3.06927E-12    Multiplicity= 1.00551E-15
- alpha   = 5.76837E-01    Multiplicity= 1.88974E-04
- fission = 4.54652E+02
+ gamma   = 3.79083E+03    Multiplicity= 1.24189E+00
+ neutron = 7.06447E+03    Multiplicity= 2.31435E+00
+ proton  = 2.76611E+00    Multiplicity= 9.06189E-04
+ deuteron= 2.45163E-01    Multiplicity= 8.03161E-05
+ triton  = 1.07515E-01    Multiplicity= 3.52224E-05
+ helium-3= 3.05355E-12    Multiplicity= 1.00035E-15
+ alpha   = 5.77279E-01    Multiplicity= 1.89119E-04
+ fission = 4.50677E+02
 
  4. Residual production cross sections
 
@@ -7020,44 +7021,44 @@ file: pfns0016.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 5.96698E-01    0    5.96698E-01  1.00000
-   90 232 (232Th) 3.54424E+02    0    3.54424E+02  1.00000
-   89 232 (232Ac) 2.63364E+00    0    2.63364E+00  1.00000
-   90 231 (231Th) 7.43003E+02    0    7.43003E+02  1.00000
-   89 231 (231Ac) 4.37743E-01    0    4.37743E-01  1.00000
-   90 230 (230Th) 1.50847E+03    0    1.50847E+03  1.00000
-   89 230 (230Ac) 1.07406E-01    0    1.07406E-01  1.00000
-   88 229 (229Ra) 4.28611E-01    0    4.28611E-01  1.00000
-   88 228 (228Ra) 1.60501E-01    0    1.60501E-01  1.00000
+   90 233 (233Th) 5.91462E-01    0    5.91462E-01  1.00000
+   90 232 (232Th) 3.74946E+02    0    3.74946E+02  1.00000
+   89 232 (232Ac) 2.61219E+00    0    2.61219E+00  1.00000
+   90 231 (231Th) 7.37934E+02    0    7.37934E+02  1.00000
+   89 231 (231Ac) 4.35520E-01    0    4.35520E-01  1.00000
+   90 230 (230Th) 1.49721E+03    0    1.49721E+03  1.00000
+   89 230 (230Ac) 1.07538E-01    0    1.07538E-01  1.00000
+   88 229 (229Ra) 4.29225E-01    0    4.29225E-01  1.00000
+   88 228 (228Ra) 1.60337E-01    0    1.60337E-01  1.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
-   86 225 (225Rn) 1.00000E-07    0    3.06684E-16  0.00000
+   86 225 (225Rn) 1.00000E-07    0    3.05945E-16  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 5.96698E-01
-  232 3.57058E+02
-  231 7.43441E+02
-  230 1.50858E+03
-  229 4.28611E-01
-  228 1.60501E-01
+  233 5.91462E-01
+  232 3.77558E+02
+  231 7.38369E+02
+  230 1.49732E+03
+  229 4.29225E-01
+  228 1.60337E-01
 
- Total residual production cross section:  2610.2602539
- Total fission cross section            :   454.6516113
- Fission + res. production cross section:  3064.9118652
- Non-elastic cross section              :  3052.4699707
+ Total residual production cross section: 2.61442E+03
+ Total fission cross section            : 4.50677E+02
+ Fission + res. production cross section: 3.06510E+03
+ Non-elastic cross section              : 3.05247E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.95430E+01
-   90 232 (232Th) 1.31273E+02
-   89 232 (232Ac) 2.11309E-04
-   90 231 (231Th) 3.03836E+02
-   89 231 (231Ac) 1.40387E-09
-   90 230 (230Th) 3.87155E-05
-   88 229 (229Ra) 6.02689E-06
+   90 233 (233Th) 1.93712E+01
+   90 232 (232Th) 1.29843E+02
+   89 232 (232Ac) 2.09994E-04
+   90 231 (231Th) 3.01463E+02
+   89 231 (231Ac) 1.40790E-09
+   90 230 (230Th) 4.07545E-05
+   88 229 (229Ra) 6.02257E-06
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -7374,34 +7375,34 @@ file: pfns0017.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    5.96698E-01  (n,g)                                                     1.94975E-04
-    1   0   0   0   0   0    3.51738E+02  (n,n')                                                    1.14932E-01
-    0   1   0   0   0   0    2.63364E+00  (n,p)                                                     8.60558E-04
-    0   0   1   0   0   0    2.46276E-01  (n,d)                                                     8.04720E-05
-    0   0   0   1   0   0    1.07406E-01  (n,t)                                                     3.50955E-05
-    0   0   0   0   0   1    4.28611E-01  (n,a)                                                     1.40051E-04
-    2   0   0   0   0   0    7.41467E+02  (n,2n)                                                    2.42279E-01
-    1   1   0   0   0   0    1.91467E-01  (n,np)                                                    6.25629E-05
-    1   0   0   0   0   1    1.60500E-01  (n,na)                                                    5.24445E-05
-    3   0   0   0   0   0    1.50843E+03  (n,3n)                                                    4.92887E-01
+    0   0   0   0   0   0    5.91462E-01  (n,g)                                                     1.93249E-04
+    1   0   0   0   0   0    3.72282E+02  (n,n')                                                    1.21636E-01
+    0   1   0   0   0   0    2.61219E+00  (n,p)                                                     8.53484E-04
+    0   0   1   0   0   0    2.45367E-01  (n,d)                                                     8.01692E-05
+    0   0   0   1   0   0    1.07538E-01  (n,t)                                                     3.51360E-05
+    0   0   0   0   0   1    4.29225E-01  (n,a)                                                     1.40241E-04
+    2   0   0   0   0   0    7.36409E+02  (n,2n)                                                    2.40608E-01
+    1   1   0   0   0   0    1.90152E-01  (n,np)                                                    6.21288E-05
+    1   0   0   0   0   1    1.60337E-01  (n,na)                                                    5.23872E-05
+    3   0   0   0   0   0    1.49717E+03  (n,3n)                                                    4.89172E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.95430E+01  (n,gf)           
-    1   0   0   0   0   0    1.31021E+02  (n,n'f)          
-    0   1   0   0   0   0    2.11309E-04  (n,pf)           
-    0   0   0   0   0   1    6.02689E-06  (n,af)           
-    2   0   0   0   0   0    3.03829E+02  (n,2nf)          
-    3   0   0   0   0   0    3.87155E-05  (n,3nf)          
+    0   0   0   0   0   0    1.93712E+01  (n,gf)           
+    1   0   0   0   0   0    1.29595E+02  (n,n'f)          
+    0   1   0   0   0   0    2.09994E-04  (n,pf)           
+    0   0   0   0   0   1    6.02257E-06  (n,af)           
+    2   0   0   0   0   0    3.01456E+02  (n,2nf)          
+    3   0   0   0   0   0    4.07544E-05  (n,3nf)          
 
- Absorption cross section                 :   458.40604
+ Absorption cross section                 : 4.54409E+02
 
- Sum over exclusive channel cross sections:  3060.38916
- (n,gn) + (n,gp) +...(n,ga) cross sections:     4.84765
- Total                                    :  3065.23682
- Non-elastic cross section                :  3052.46997
+ Sum over exclusive channel cross sections: 3.06062E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 4.80507E+00
+ Total                                    : 3.06542E+03
+ Non-elastic cross section                : 3.05247E+03
 
  ########## RESULTS FOR E=  18.00000 ##########
 
@@ -7422,35 +7423,35 @@ file: pfns0017.000.fis
  Total           = 6.11452E+03
    Shape elastic   = 3.08013E+03
    Reaction        = 3.03438E+03
-     Compound elastic= 1.01837E-07
+     Compound elastic= 1.01821E-07
      Non-elastic     = 3.03438E+03
-       Direct          = 1.88108E+02
-       Pre-equilibrium = 7.80663E+02
-       Giant resonance = 3.95867E+01
-       Compound non-el = 2.02602E+03
+       Direct          = 1.88105E+02
+       Pre-equilibrium = 7.74132E+02
+       Giant resonance = 6.31310E+01
+       Compound non-el = 2.00901E+03
      Total elastic   = 3.08013E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.93992E+01
- gamma   = 5.37394E+00
- neutron = 3.00298E+03
- proton  = 4.53494E+00
- deuteron= 6.17125E-01
- triton  = 2.75157E-01
- helium-3= 7.32018E-11
- alpha   = 1.19136E+00
+ fission = 1.92363E+01
+ gamma   = 5.32884E+00
+ neutron = 3.00322E+03
+ proton  = 4.50076E+00
+ deuteron= 6.15215E-01
+ triton  = 2.75431E-01
+ helium-3= 7.30341E-11
+ alpha   = 1.19237E+00
 
  3. Total particle production cross sections
 
- gamma   = 4.00327E+03    Multiplicity= 1.31931E+00
- neutron = 7.26437E+03    Multiplicity= 2.39402E+00
- proton  = 4.53496E+00    Multiplicity= 1.49453E-03
- deuteron= 6.17125E-01    Multiplicity= 2.03378E-04
- triton  = 2.75157E-01    Multiplicity= 9.06798E-05
- helium-3= 7.32018E-11    Multiplicity= 2.41242E-14
- alpha   = 1.19145E+00    Multiplicity= 3.92649E-04
- fission = 4.48891E+02
+ gamma   = 3.99992E+03    Multiplicity= 1.31820E+00
+ neutron = 7.23483E+03    Multiplicity= 2.38429E+00
+ proton  = 4.50077E+00    Multiplicity= 1.48326E-03
+ deuteron= 6.15215E-01    Multiplicity= 2.02748E-04
+ triton  = 2.75431E-01    Multiplicity= 9.07700E-05
+ helium-3= 7.30341E-11    Multiplicity= 2.40689E-14
+ alpha   = 1.19246E+00    Multiplicity= 3.92983E-04
+ fission = 4.45198E+02
 
  4. Residual production cross sections
 
@@ -7459,44 +7460,44 @@ file: pfns0017.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 4.89019E-01    0    4.89019E-01  1.00000
-   90 232 (232Th) 3.32069E+02    0    3.32069E+02  1.00000
-   89 232 (232Ac) 4.03019E+00    0    4.03019E+00  1.00000
-   90 231 (231Th) 5.70669E+02    0    5.70669E+02  1.00000
-   89 231 (231Ac) 1.17784E+00    0    1.17784E+00  1.00000
-   90 230 (230Th) 1.68352E+03    0    1.68352E+03  1.00000
-   89 230 (230Ac) 2.77585E-01    0    2.77585E-01  1.00000
-   88 229 (229Ra) 7.86644E-01    0    7.86644E-01  1.00000
-   88 228 (228Ra) 4.25202E-01    0    4.25202E-01  1.00000
+   90 233 (233Th) 4.84922E-01    0    4.84922E-01  1.00000
+   90 232 (232Th) 3.51174E+02    0    3.51174E+02  1.00000
+   89 232 (232Ac) 3.99932E+00    0    3.99932E+00  1.00000
+   90 231 (231Th) 5.67450E+02    0    5.67450E+02  1.00000
+   89 231 (231Ac) 1.17222E+00    0    1.17222E+00  1.00000
+   90 230 (230Th) 1.67145E+03    0    1.67145E+03  1.00000
+   89 230 (230Ac) 2.77864E-01    0    2.77864E-01  1.00000
+   88 229 (229Ra) 7.87980E-01    0    7.87980E-01  1.00000
+   88 228 (228Ra) 4.24921E-01    0    4.24921E-01  1.00000
    87 228 (228Fr) 1.00000E-07    0    0.00000E+00  0.00000
-   86 225 (225Rn) 1.00000E-07    0    7.65670E-16  0.00000
+   86 225 (225Rn) 1.00000E-07    0    7.64247E-16  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 4.89019E-01
-  232 3.36099E+02
-  231 5.71846E+02
-  230 1.68380E+03
-  229 7.86644E-01
-  228 4.25202E-01
+  233 4.84922E-01
+  232 3.55173E+02
+  231 5.68622E+02
+  230 1.67173E+03
+  229 7.87980E-01
+  228 4.24921E-01
 
- Total residual production cross section:  2593.4455566
- Total fission cross section            :   448.8913879
- Fission + res. production cross section:  3042.3369141
- Non-elastic cross section              :  3034.3798828
+ Total residual production cross section: 2.59722E+03
+ Total fission cross section            : 4.45198E+02
+ Fission + res. production cross section: 3.04242E+03
+ Non-elastic cross section              : 3.03438E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 1.97562E+01
-   90 232 (232Th) 1.13605E+02
-   89 232 (232Ac) 7.60719E-04
-   90 231 (231Th) 3.15115E+02
-   89 231 (231Ac) 1.44316E-09
-   90 230 (230Th) 4.15191E-01
-   88 229 (229Ra) 2.19901E-05
+   90 233 (233Th) 1.95903E+01
+   90 232 (232Th) 1.12438E+02
+   89 232 (232Ac) 7.55929E-04
+   90 231 (231Th) 3.12751E+02
+   89 231 (231Ac) 1.44825E-09
+   90 230 (230Th) 4.18002E-01
+   88 229 (229Ra) 2.19936E-05
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -7519,7 +7520,7 @@ file: rp088229.fis
      5.0000E-03     3.7748E-02     9.2963E-01     1.0137E-01
      6.0000E-03     4.1349E-02     9.2964E-01     1.0137E-01
      7.0000E-03     4.4780E-02     9.3226E-01     1.0137E-01
-     8.0000E-03     4.7769E-02     9.3155E-01     1.2220E-01
+     8.0000E-03     4.7769E-02     9.3154E-01     1.2220E-01
      9.0000E-03     5.0872E-02     9.3554E-01     1.2220E-01
      1.0000E-02     5.3577E-02     9.3580E-01     1.3918E-01
      2.0000E-02     7.5455E-02     9.3772E-01     1.8968E-01
@@ -7536,7 +7537,7 @@ file: rp088229.fis
      1.3000E-01     1.8210E-01     9.5175E-01     3.9693E-01
      1.4000E-01     1.8797E-01     9.5276E-01     4.0580E-01
      1.5000E-01     1.9356E-01     9.5387E-01     4.1390E-01
-     1.6000E-01     1.9892E-01     9.5522E-01     4.2131E-01
+     1.6000E-01     1.9892E-01     9.5521E-01     4.2131E-01
      1.7000E-01     2.0390E-01     9.5598E-01     4.2810E-01
      1.8000E-01     2.0882E-01     9.5751E-01     4.3431E-01
      1.9000E-01     2.1339E-01     9.5846E-01     4.4001E-01
@@ -7589,7 +7590,7 @@ file: rp088229.fis
      1.2750E+00     2.9038E-01     1.0078E+00     3.3445E-01
      1.3000E+00     2.8865E-01     1.0081E+00     3.2929E-01
      1.3250E+00     2.8686E-01     1.0084E+00     3.2417E-01
-     1.3500E+00     2.8504E-01     1.0087E+00     3.1909E-01
+     1.3500E+00     2.8503E-01     1.0087E+00     3.1909E-01
      1.3750E+00     2.8314E-01     1.0089E+00     3.1406E-01
      1.4000E+00     2.8124E-01     1.0091E+00     3.0908E-01
      1.4250E+00     2.7930E-01     1.0094E+00     3.0414E-01
@@ -7692,12 +7693,12 @@ file: rp088229.fis
      6.4000E+00     2.3855E-02     9.8861E-01     6.9670E-03
      6.5000E+00     2.2531E-02     9.8793E-01     6.4305E-03
      6.6000E+00     2.1278E-02     9.8724E-01     5.9467E-03
-     6.7000E+00     2.0092E-02     9.8653E-01     5.4884E-03
+     6.7000E+00     2.0092E-02     9.8654E-01     5.4884E-03
      6.8000E+00     1.8970E-02     9.8583E-01     5.0752E-03
      6.9000E+00     1.7908E-02     9.8511E-01     4.6929E-03
      7.0000E+00     1.6904E-02     9.8438E-01     4.3308E-03
      7.1000E+00     1.5955E-02     9.8364E-01     4.0044E-03
-     7.2000E+00     1.5057E-02     9.8288E-01     3.6952E-03
+     7.2000E+00     1.5057E-02     9.8289E-01     3.6952E-03
      7.3000E+00     1.4208E-02     9.8212E-01     3.4165E-03
      7.4000E+00     1.3405E-02     9.8135E-01     3.1588E-03
      7.5000E+00     1.2646E-02     9.8056E-01     2.9147E-03
@@ -7708,8 +7709,8 @@ file: rp088229.fis
      8.0000E+00     9.4370E-03     9.7645E-01     1.9605E-03
      8.1000E+00     8.8979E-03     9.7559E-01     1.8123E-03
      8.2000E+00     8.3887E-03     9.7472E-01     1.6720E-03
-     8.3000E+00     7.9080E-03     9.7383E-01     1.5456E-03
-     8.4000E+00     7.4542E-03     9.7294E-01     1.4287E-03
+     8.3000E+00     7.9080E-03     9.7384E-01     1.5456E-03
+     8.4000E+00     7.4543E-03     9.7294E-01     1.4287E-03
      8.5000E+00     7.0259E-03     9.7203E-01     1.3180E-03
      8.6000E+00     6.6216E-03     9.7111E-01     1.2183E-03
      8.7000E+00     6.2401E-03     9.7017E-01     1.1239E-03
@@ -7720,7 +7721,7 @@ file: rp088229.fis
      9.2000E+00     4.6323E-03     9.6528E-01     7.5518E-04
      9.3000E+00     4.3634E-03     9.6427E-01     6.9797E-04
      9.4000E+00     4.1097E-03     9.6323E-01     6.4509E-04
-     9.5000E+00     3.8705E-03     9.6219E-01     5.9504E-04
+     9.5000E+00     3.8706E-03     9.6219E-01     5.9504E-04
      9.6000E+00     3.6450E-03     9.6113E-01     5.4995E-04
      9.7000E+00     3.4324E-03     9.6005E-01     5.0726E-04
      9.8000E+00     3.2320E-03     9.5897E-01     4.6881E-04
@@ -7729,7 +7730,7 @@ file: rp088229.fis
      1.0500E+01     2.1171E-03     9.5097E-01     2.6832E-04
      1.1000E+01     1.5621E-03     9.4484E-01     1.8012E-04
      1.1500E+01     1.1509E-03     9.3836E-01     1.2088E-04
-     1.2000E+01     8.4677E-04     9.3154E-01     8.1117E-05
+     1.2000E+01     8.4677E-04     9.3155E-01     8.1117E-05
      1.2500E+01     6.2221E-04     9.2438E-01     5.4424E-05
      1.3000E+01     4.5665E-04     9.1690E-01     3.6510E-05
      1.3500E+01     3.3475E-04     9.0909E-01     2.4490E-05
@@ -7739,7 +7740,7 @@ file: rp088229.fis
      1.5500E+01     9.5646E-05     8.7484E-01     4.9528E-06
      1.6000E+01     6.9758E-05     8.6557E-01     3.3207E-06
      1.6500E+01     5.0831E-05     8.5606E-01     2.2263E-06
-     1.7000E+01     3.7007E-05     8.4631E-01     1.4925E-06
+     1.7000E+01     3.7008E-05     8.4631E-01     1.4925E-06
      1.7500E+01     2.6921E-05     8.3633E-01     1.0005E-06
      1.8000E+01     1.9567E-05     8.2613E-01     6.7068E-07
      1.8500E+01     1.4211E-05     8.1574E-01     4.4955E-07
@@ -7748,17 +7749,17 @@ file: rp088229.fis
      2.0000E+01     5.4202E-06     7.8350E-01     1.3536E-07
      2.0500E+01     3.9252E-06     7.7246E-01     9.0718E-08
      2.1000E+01     2.8406E-06     7.6127E-01     6.0798E-08
-     2.1500E+01     2.0544E-06     7.4997E-01     4.0744E-08
+     2.1500E+01     2.0544E-06     7.4998E-01     4.0745E-08
      2.2000E+01     1.4848E-06     7.3858E-01     2.7305E-08
      2.2500E+01     1.0725E-06     7.2709E-01     1.8298E-08
      2.3000E+01     7.7422E-07     7.1553E-01     1.2262E-08
-     2.3500E+01     5.5856E-07     7.0390E-01     8.2166E-09
+     2.3500E+01     5.5856E-07     7.0390E-01     8.2167E-09
      2.4000E+01     4.0274E-07     6.9222E-01     5.5059E-09
      2.4500E+01     2.9023E-07     6.8049E-01     3.6894E-09
      2.5000E+01     2.0903E-07     6.6875E-01     2.4673E-09
      2.5500E+01     1.5047E-07     6.5698E-01     1.6532E-09
-     2.6000E+01     1.0826E-07     6.4520E-01     1.1077E-09
-     2.6500E+01     7.7850E-08     6.3343E-01     7.4222E-10
+     2.6000E+01     1.0826E-07     6.4521E-01     1.1077E-09
+     2.6500E+01     7.7850E-08     6.3344E-01     7.4222E-10
      2.7000E+01     5.5955E-08     6.2168E-01     4.9731E-10
      2.7500E+01     4.0197E-08     6.0995E-01     3.3321E-10
      2.8000E+01     2.8864E-08     5.9825E-01     2.2325E-10
@@ -7767,14 +7768,14 @@ file: rp088229.fis
      2.9500E+01     1.0656E-08     5.6345E-01     6.7147E-11
      3.0000E+01     7.6379E-09     5.5197E-01     4.4987E-11
      3.0500E+01     5.4720E-09     5.4057E-01     3.0141E-11
-     3.1000E+01     3.9186E-09     5.2924E-01     2.0193E-11
+     3.1000E+01     3.9186E-09     5.2925E-01     2.0194E-11
      3.1500E+01     2.8051E-09     5.1802E-01     1.3529E-11
      3.2000E+01     2.0071E-09     5.0688E-01     9.0640E-12
-     3.2500E+01     1.4356E-09     4.9584E-01     6.0725E-12
-     3.3000E+01     1.0264E-09     4.8491E-01     4.0683E-12
+     3.2500E+01     1.4356E-09     4.9585E-01     6.0725E-12
+     3.3000E+01     1.0264E-09     4.8492E-01     4.0683E-12
      3.3500E+01     7.3357E-10     4.7410E-01     2.7256E-12
      3.4000E+01     5.2408E-10     4.6339E-01     1.8260E-12
-     3.4500E+01     3.7427E-10     4.5281E-01     1.2233E-12
+     3.4500E+01     3.7427E-10     4.5282E-01     1.2233E-12
      3.5000E+01     2.6719E-10     4.4236E-01     8.1954E-13
      3.5500E+01     1.9067E-10     4.3204E-01     5.4904E-13
      3.6000E+01     1.3602E-10     4.2184E-01     3.6782E-13
@@ -7787,9 +7788,9 @@ file: rp088229.fis
      3.9500E+01     1.2669E-11     3.5447E-01     2.2273E-14
      4.0000E+01     9.0139E-12     3.4544E-01     1.4921E-14
      4.0500E+01     6.4114E-12     3.3656E-01     9.9957E-15
-     4.1000E+01     4.5589E-12     3.2783E-01     6.6961E-15
+     4.1000E+01     4.5589E-12     3.2783E-01     6.6962E-15
      4.1500E+01     3.2407E-12     3.1926E-01     4.4857E-15
-     4.2000E+01     2.3030E-12     3.1084E-01     3.0050E-15
+     4.2000E+01     2.3030E-12     3.1085E-01     3.0050E-15
      4.2500E+01     1.6361E-12     3.0259E-01     2.0130E-15
      4.3000E+01     1.1620E-12     2.9448E-01     1.3485E-15
      4.3500E+01     8.2507E-13     2.8653E-01     9.0336E-16
@@ -7801,9 +7802,9 @@ file: rp088229.fis
      4.6500E+01     1.0512E-13     2.4209E-01     8.1631E-17
      4.7000E+01     7.4499E-14     2.3522E-01     5.4683E-17
      4.7500E+01     5.2785E-14     2.2850E-01     3.6631E-17
-     4.8000E+01     3.7390E-14     2.2193E-01     2.4538E-17
-     4.8500E+01     2.6479E-14     2.1550E-01     1.6437E-17
-     4.9000E+01     1.8747E-14     2.0922E-01     1.1011E-17
+     4.8000E+01     3.7391E-14     2.2193E-01     2.4538E-17
+     4.8500E+01     2.6479E-14     2.1551E-01     1.6437E-17
+     4.9000E+01     1.8747E-14     2.0923E-01     1.1011E-17
      4.9500E+01     1.3270E-14     2.0309E-01     7.3612E-18
 file: pfns0018.000.fis
 
@@ -7813,34 +7814,34 @@ file: pfns0018.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    4.89019E-01  (n,g)                                                     1.60991E-04
-    1   0   0   0   0   0    3.29622E+02  (n,n')                                                    1.08516E-01
-    0   1   0   0   0   0    4.03019E+00  (n,p)                                                     1.32679E-03
-    0   0   1   0   0   0    6.18441E-01  (n,d)                                                     2.03599E-04
-    0   0   0   1   0   0    2.77585E-01  (n,t)                                                     9.13848E-05
-    0   0   0   0   0   1    7.86644E-01  (n,a)                                                     2.58974E-04
-    2   0   0   0   0   0    5.68738E+02  (n,2n)                                                    1.87236E-01
-    1   1   0   0   0   0    5.59402E-01  (n,np)                                                    1.84163E-04
-    1   0   0   0   0   1    4.25202E-01  (n,na)                                                    1.39982E-04
-    3   0   0   0   0   0    1.68343E+03  (n,3n)                                                    5.54206E-01
+    0   0   0   0   0   0    4.84922E-01  (n,g)                                                     1.59636E-04
+    1   0   0   0   0   0    3.48748E+02  (n,n')                                                    1.14808E-01
+    0   1   0   0   0   0    3.99932E+00  (n,p)                                                     1.31658E-03
+    0   0   1   0   0   0    6.16530E-01  (n,d)                                                     2.02962E-04
+    0   0   0   1   0   0    2.77864E-01  (n,t)                                                     9.14728E-05
+    0   0   0   0   0   1    7.87980E-01  (n,a)                                                     2.59403E-04
+    2   0   0   0   0   0    5.65533E+02  (n,2n)                                                    1.86174E-01
+    1   1   0   0   0   0    5.55686E-01  (n,np)                                                    1.82932E-04
+    1   0   0   0   0   1    4.24920E-01  (n,na)                                                    1.39884E-04
+    3   0   0   0   0   0    1.67136E+03  (n,3n)                                                    5.50211E-01
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    1.97562E+01  (n,gf)           
-    1   0   0   0   0   0    1.13301E+02  (n,n'f)          
-    0   1   0   0   0   0    7.60719E-04  (n,pf)           
-    0   0   0   0   0   1    2.19901E-05  (n,af)           
-    2   0   0   0   0   0    3.15098E+02  (n,2nf)          
-    3   0   0   0   0   0    4.15191E-01  (n,3nf)          
+    0   0   0   0   0   0    1.95903E+01  (n,gf)           
+    1   0   0   0   0   0    1.12138E+02  (n,n'f)          
+    0   1   0   0   0   0    7.55928E-04  (n,pf)           
+    0   0   0   0   0   1    2.19936E-05  (n,af)           
+    2   0   0   0   0   0    3.12734E+02  (n,2nf)          
+    3   0   0   0   0   0    4.18002E-01  (n,3nf)          
 
- Absorption cross section                 :   454.77234
+ Absorption cross section                 : 4.51048E+02
 
- Sum over exclusive channel cross sections:  3037.54370
- (n,gn) + (n,gp) +...(n,ga) cross sections:     5.12897
- Total                                    :  3042.67261
- Non-elastic cross section                :  3034.37988
+ Sum over exclusive channel cross sections: 3.03766E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 5.08594E+00
+ Total                                    : 3.04275E+03
+ Non-elastic cross section                : 3.03438E+03
 
  ########## RESULTS FOR E=  19.00000 ##########
 
@@ -7861,35 +7862,35 @@ file: pfns0018.000.fis
  Total           = 6.15250E+03
    Shape elastic   = 3.13407E+03
    Reaction        = 3.01842E+03
-     Compound elastic= 1.00808E-07
+     Compound elastic= 1.00802E-07
      Non-elastic     = 3.01842E+03
-       Direct          = 1.78594E+02
-       Pre-equilibrium = 8.21215E+02
-       Giant resonance = 3.84852E+01
-       Compound non-el = 1.98013E+03
+       Direct          = 1.78590E+02
+       Pre-equilibrium = 8.14654E+02
+       Giant resonance = 6.09686E+01
+       Compound non-el = 1.96421E+03
      Total elastic   = 3.13407E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 1.99648E+01
- gamma   = 5.50647E+00
- neutron = 2.98228E+03
- proton  = 6.80354E+00
- deuteron= 1.22762E+00
- triton  = 5.54062E-01
- helium-3= 1.18872E-09
- alpha   = 2.07839E+00
+ fission = 1.98043E+01
+ gamma   = 5.46224E+00
+ neutron = 2.98253E+03
+ proton  = 6.75396E+00
+ deuteron= 1.22438E+00
+ triton  = 5.54536E-01
+ helium-3= 1.18788E-09
+ alpha   = 2.07941E+00
 
  3. Total particle production cross sections
 
- gamma   = 4.39048E+03    Multiplicity= 1.45456E+00
- neutron = 7.38614E+03    Multiplicity= 2.44702E+00
- proton  = 6.80358E+00    Multiplicity= 2.25402E-03
- deuteron= 1.22762E+00    Multiplicity= 4.06711E-04
- triton  = 5.54062E-01    Multiplicity= 1.83560E-04
- helium-3= 1.18872E-09    Multiplicity= 3.93821E-13
- alpha   = 2.07862E+00    Multiplicity= 6.88646E-04
- fission = 4.47476E+02
+ gamma   = 4.38452E+03    Multiplicity= 1.45259E+00
+ neutron = 7.35692E+03    Multiplicity= 2.43734E+00
+ proton  = 6.75400E+00    Multiplicity= 2.23759E-03
+ deuteron= 1.22438E+00    Multiplicity= 4.05634E-04
+ triton  = 5.54536E-01    Multiplicity= 1.83717E-04
+ helium-3= 1.18788E-09    Multiplicity= 3.93543E-13
+ alpha   = 2.07964E+00    Multiplicity= 6.88983E-04
+ fission = 4.44093E+02
 
  4. Residual production cross sections
 
@@ -7898,46 +7899,46 @@ file: pfns0018.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 4.13685E-01    0    4.13685E-01  1.00000
-   90 232 (232Th) 3.12591E+02    0    3.12591E+02  1.00000
-   89 232 (232Ac) 5.54803E+00    0    5.54803E+00  1.00000
-   90 231 (231Th) 4.60273E+02    0    4.60273E+02  1.00000
-   89 231 (231Ac) 2.55183E+00    0    2.55183E+00  1.00000
-   90 230 (230Th) 1.79597E+03    0    1.79597E+03  1.00000
-   89 230 (230Ac) 5.61594E-01    0    5.61594E-01  1.00000
-   90 229 (229Th) 1.09000E-02    0    1.09000E-02  1.00000
-   88 229 (229Ra) 1.08417E+00    0    1.08417E+00  1.00000
-   88 228 (228Ra) 1.01974E+00    0    1.01974E+00  1.00000
-   87 228 (228Fr) 1.00000E-07    0    7.13857E-17  0.00000
-   86 225 (225Rn) 1.00000E-07    0    8.62255E-15  0.00000
+   90 233 (233Th) 4.10369E-01    0    4.10369E-01  1.00000
+   90 232 (232Th) 3.30809E+02    0    3.30809E+02  1.00000
+   89 232 (232Ac) 5.50683E+00    0    5.50683E+00  1.00000
+   90 231 (231Th) 4.58024E+02    0    4.58024E+02  1.00000
+   89 231 (231Ac) 2.53974E+00    0    2.53974E+00  1.00000
+   90 230 (230Th) 1.78350E+03    0    1.78350E+03  1.00000
+   89 230 (230Ac) 5.62078E-01    0    5.62078E-01  1.00000
+   90 229 (229Th) 1.08533E-02    0    1.08533E-02  1.00000
+   88 229 (229Ra) 1.08506E+00    0    1.08506E+00  1.00000
+   88 228 (228Ra) 1.01989E+00    0    1.01989E+00  1.00000
+   87 228 (228Fr) 1.00000E-07    0    7.09684E-17  0.00000
+   86 225 (225Rn) 1.00000E-07    0    8.61069E-15  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
    b. Per mass
 
    A  cross section
 
-  233 4.13685E-01
-  232 3.18139E+02
-  231 4.62825E+02
-  230 1.79653E+03
-  229 1.09507E+00
-  228 1.01974E+00
+  233 4.10369E-01
+  232 3.36316E+02
+  231 4.60564E+02
+  230 1.78406E+03
+  229 1.09591E+00
+  228 1.01989E+00
 
- Total residual production cross section:  2580.0217285
- Total fission cross section            :   447.4764709
- Fission + res. production cross section:  3027.4982910
- Non-elastic cross section              :  3018.4199219
+ Total residual production cross section: 2.58347E+03
+ Total fission cross section            : 4.44093E+02
+ Fission + res. production cross section: 3.02756E+03
+ Non-elastic cross section              : 3.01842E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.03454E+01
-   90 232 (232Th) 1.01813E+02
-   89 232 (232Ac) 2.25863E-03
-   90 231 (231Th) 3.07696E+02
-   89 231 (231Ac) 3.33145E-08
-   90 230 (230Th) 1.76201E+01
-   88 229 (229Ra) 8.47152E-05
-   88 228 (228Ra) 2.58174E-10
+   90 233 (233Th) 2.01819E+01
+   90 232 (232Th) 1.00817E+02
+   89 232 (232Ac) 2.24464E-03
+   90 231 (231Th) 3.05488E+02
+   89 231 (231Ac) 3.34251E-08
+   90 230 (230Th) 1.76036E+01
+   88 229 (229Ra) 8.47874E-05
+   88 228 (228Ra) 2.53096E-10
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -8255,35 +8256,35 @@ file: pfns0019.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    4.13684E-01  (n,g)                                                     1.36869E-04
-    1   0   0   0   0   0    3.10488E+02  (n,n')                                                    1.02726E-01
-    0   1   0   0   0   0    5.54803E+00  (n,p)                                                     1.83558E-03
-    0   0   1   0   0   0    1.23153E+00  (n,d)                                                     4.07455E-04
-    0   0   0   1   0   0    5.61594E-01  (n,t)                                                     1.85805E-04
-    0   0   0   0   0   1    1.08417E+00  (n,a)                                                     3.58700E-04
-    2   0   0   0   0   0    4.57951E+02  (n,2n)                                                    1.51514E-01
-    1   1   0   0   0   0    1.32030E+00  (n,np)                                                    4.36825E-04
-    1   0   0   0   0   1    1.01974E+00  (n,na)                                                    3.37383E-04
-    3   0   0   0   0   0    1.79577E+03  (n,3n)                                                    5.94136E-01
-    4   0   0   0   0   0    1.08240E-02  (n,4n)                                                    3.58116E-06
+    0   0   0   0   0   0    4.10369E-01  (n,g)                                                     1.35767E-04
+    1   0   0   0   0   0    3.28723E+02  (n,n')                                                    1.08755E-01
+    0   1   0   0   0   0    5.50683E+00  (n,p)                                                     1.82189E-03
+    0   0   1   0   0   0    1.22829E+00  (n,d)                                                     4.06368E-04
+    0   0   0   1   0   0    5.62078E-01  (n,t)                                                     1.85958E-04
+    0   0   0   0   0   1    1.08506E+00  (n,a)                                                     3.58982E-04
+    2   0   0   0   0   0    4.55718E+02  (n,2n)                                                    1.50770E-01
+    1   1   0   0   0   0    1.31145E+00  (n,np)                                                    4.33882E-04
+    1   0   0   0   0   1    1.01989E+00  (n,na)                                                    3.37420E-04
+    3   0   0   0   0   0    1.78331E+03  (n,3n)                                                    5.89992E-01
+    4   0   0   0   0   0    1.07775E-02  (n,4n)                                                    3.56564E-06
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.03454E+01  (n,gf)           
-    1   0   0   0   0   0    1.01470E+02  (n,n'f)          
-    0   1   0   0   0   0    2.25863E-03  (n,pf)           
-    0   0   0   0   0   1    8.47149E-05  (n,af)           
-    2   0   0   0   0   0    3.07657E+02  (n,2nf)          
-    3   0   0   0   0   0    1.76201E+01  (n,3nf)          
+    0   0   0   0   0   0    2.01819E+01  (n,gf)           
+    1   0   0   0   0   0    1.00479E+02  (n,n'f)          
+    0   1   0   0   0   0    2.24464E-03  (n,pf)           
+    0   0   0   0   0   1    8.47872E-05  (n,af)           
+    2   0   0   0   0   0    3.05449E+02  (n,2nf)          
+    3   0   0   0   0   0    1.76035E+01  (n,3nf)          
 
- Absorption cross section                 :   455.93350
+ Absorption cross section                 : 4.52508E+02
 
- Sum over exclusive channel cross sections:  3022.49561
- (n,gn) + (n,gp) +...(n,ga) cross sections:     5.36377
- Total                                    :  3027.85938
- Non-elastic cross section                :  3018.41992
+ Sum over exclusive channel cross sections: 3.02260E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 5.32070E+00
+ Total                                    : 3.02792E+03
+ Non-elastic cross section                : 3.01842E+03
 
  ########## RESULTS FOR E=  20.00000 ##########
 
@@ -8304,35 +8305,35 @@ file: pfns0019.000.fis
  Total           = 6.17051E+03
    Shape elastic   = 3.16622E+03
    Reaction        = 3.00430E+03
-     Compound elastic= 1.00354E-07
+     Compound elastic= 1.00351E-07
      Non-elastic     = 3.00430E+03
-       Direct          = 1.70487E+02
-       Pre-equilibrium = 8.60766E+02
-       Giant resonance = 3.75649E+01
-       Compound non-el = 1.93548E+03
+       Direct          = 1.70483E+02
+       Pre-equilibrium = 8.54188E+02
+       Giant resonance = 5.90807E+01
+       Compound non-el = 1.92055E+03
      Total elastic   = 3.16622E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- fission = 2.07460E+01
- gamma   = 5.60653E+00
- neutron = 2.96212E+03
- proton  = 9.58435E+00
- deuteron= 2.04931E+00
- triton  = 9.46504E-01
- helium-3= 1.36735E-08
- alpha   = 3.22945E+00
+ fission = 2.05860E+01
+ gamma   = 5.56333E+00
+ neutron = 2.96240E+03
+ proton  = 9.51681E+00
+ deuteron= 2.04455E+00
+ triton  = 9.47196E-01
+ helium-3= 1.36752E-08
+ alpha   = 3.23045E+00
 
  3. Total particle production cross sections
 
- gamma   = 4.64667E+03    Multiplicity= 1.54667E+00
- neutron = 7.45805E+03    Multiplicity= 2.48246E+00
- proton  = 9.64923E+00    Multiplicity= 3.21181E-03
- deuteron= 2.04931E+00    Multiplicity= 6.82126E-04
- triton  = 9.46504E-01    Multiplicity= 3.15050E-04
- helium-3= 1.36735E-08    Multiplicity= 4.55131E-12
- alpha   = 3.23006E+00    Multiplicity= 1.07514E-03
- fission = 5.08634E+02
+ gamma   = 4.63830E+03    Multiplicity= 1.54389E+00
+ neutron = 7.42936E+03    Multiplicity= 2.47291E+00
+ proton  = 9.58120E+00    Multiplicity= 3.18916E-03
+ deuteron= 2.04455E+00    Multiplicity= 6.80541E-04
+ triton  = 9.47196E-01    Multiplicity= 3.15280E-04
+ helium-3= 1.36752E-08    Multiplicity= 4.55187E-12
+ alpha   = 3.23105E+00    Multiplicity= 1.07547E-03
+ fission = 5.05281E+02
 
  4. Residual production cross sections
 
@@ -8341,20 +8342,20 @@ file: pfns0019.000.fis
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   90 233 (233Th) 3.58946E-01    0    3.58946E-01  1.00000
-   90 232 (232Th) 2.94417E+02    0    2.94417E+02  1.00000
-   89 232 (232Ac) 6.95374E+00    0    6.95374E+00  1.00000
-   90 231 (231Th) 4.11255E+02    0    4.11255E+02  1.00000
-   89 231 (231Ac) 4.83078E+00    0    4.83078E+00  1.00000
-   90 230 (230Th) 1.77582E+03    0    1.77582E+03  1.00000
-   89 230 (230Ac) 9.44906E-01    0    9.44906E-01  1.00000
-   90 229 (229Th) 2.21285E+00    0    2.21285E+00  1.00000
-   89 229 (229Ac) 2.10814E-02    0    2.10814E-02  1.00000
-   88 229 (229Ra) 1.04996E+00    0    1.04996E+00  1.00000
-   88 228 (228Ra) 2.19630E+00    0    2.19630E+00  1.00000
-   87 228 (228Fr) 1.00000E-07    0    1.73967E-15  0.00000
-   88 227 (227Ra) 7.05798E-03    0    7.05798E-03  1.00000
-   86 225 (225Rn) 1.00000E-07    0    2.98260E-14  0.00000
+   90 233 (233Th) 3.56188E-01    0    3.56188E-01  1.00000
+   90 232 (232Th) 3.11877E+02    0    3.11877E+02  1.00000
+   89 232 (232Ac) 6.90384E+00    0    6.90384E+00  1.00000
+   90 231 (231Th) 4.09361E+02    0    4.09361E+02  1.00000
+   89 231 (231Ac) 4.80736E+00    0    4.80736E+00  1.00000
+   90 230 (230Th) 1.76371E+03    0    1.76371E+03  1.00000
+   89 230 (230Ac) 9.45582E-01    0    9.45582E-01  1.00000
+   90 229 (229Th) 2.19340E+00    0    2.19340E+00  1.00000
+   89 229 (229Ac) 2.11208E-02    0    2.11208E-02  1.00000
+   88 229 (229Ra) 1.05076E+00    0    1.05076E+00  1.00000
+   88 228 (228Ra) 2.19652E+00    0    2.19652E+00  1.00000
+   87 228 (228Fr) 1.00000E-07    0    1.73092E-15  0.00000
+   88 227 (227Ra) 7.05149E-03    0    7.05149E-03  1.00000
+   86 225 (225Rn) 1.00000E-07    0    2.98106E-14  0.00000
    86 224 (224Rn) 1.00000E-07    0    0.00000E+00  0.00000
    86 223 (223Rn) 1.00000E-07    0    0.00000E+00  0.00000
 
@@ -8362,30 +8363,30 @@ file: pfns0019.000.fis
 
    A  cross section
 
-  233 3.58946E-01
-  232 3.01371E+02
-  231 4.16085E+02
-  230 1.77676E+03
-  229 3.28389E+00
-  228 2.19630E+00
-  227 7.05798E-03
+  233 3.56188E-01
+  232 3.18781E+02
+  231 4.14168E+02
+  230 1.76466E+03
+  229 3.26528E+00
+  228 2.19652E+00
+  227 7.05149E-03
 
- Total residual production cross section:  2500.0625000
- Total fission cross section            :   508.6340942
- Fission + res. production cross section:  3008.6965332
- Non-elastic cross section              :  3004.3000488
+ Total residual production cross section: 2.50343E+03
+ Total fission cross section            : 5.05281E+02
+ Fission + res. production cross section: 3.00871E+03
+ Non-elastic cross section              : 3.00430E+03
 
  4b. Fission cross section per fissioning nuclide
 
-   90 233 (233Th) 2.10973E+01
-   90 232 (232Th) 8.65183E+01
-   89 232 (232Ac) 3.90436E-03
-   90 231 (231Th) 2.87461E+02
-   89 231 (231Ac) 2.35377E-06
-   90 230 (230Th) 1.13553E+02
-   89 230 (230Ac) 8.99632E-08
-   88 229 (229Ra) 2.78263E-04
-   88 228 (228Ra) 1.45267E-06
+   90 233 (233Th) 2.09346E+01
+   90 232 (232Th) 8.56871E+01
+   89 232 (232Ac) 3.88096E-03
+   90 231 (231Th) 2.85487E+02
+   89 231 (231Ac) 2.36120E-06
+   90 230 (230Th) 1.13168E+02
+   89 230 (230Ac) 9.07687E-08
+   88 229 (229Ra) 2.78975E-04
+   88 228 (228Ra) 1.42495E-06
 file: rp090233.fis
 file: rp090232.fis
 file: rp089232.fis
@@ -8704,42 +8705,42 @@ file: pfns0020.000.fis
 
      Emitted particles     cross section reaction         level    isomeric    isomeric    lifetime relative yield
     n   p   d   t   h   a                                        cross section   ratio
-    0   0   0   0   0   0    3.58946E-01  (n,g)                                                     1.19509E-04
-    1   0   0   0   0   0    2.92711E+02  (n,n')                                                    9.74558E-02
-    0   1   0   0   0   0    6.95374E+00  (n,p)                                                     2.31520E-03
-    0   0   1   0   0   0    2.05694E+00  (n,d)                                                     6.84844E-04
-    0   0   0   1   0   0    9.44248E-01  (n,t)                                                     3.14380E-04
-    0   0   0   0   0   1    1.04996E+00  (n,a)                                                     3.49576E-04
-    2   0   0   0   0   0    4.08586E+02  (n,2n)                                                    1.36036E-01
-    1   1   0   0   0   0    2.77383E+00  (n,np)                                                    9.23527E-04
-    1   0   1   0   0   0    5.87498E-04  (n,nd)                                                    1.95603E-07
-    1   0   0   1   0   0    2.10814E-02  (n,nt)                                                    7.01888E-06
-    1   0   0   0   0   1    2.19630E+00  (n,na)                                                    7.31240E-04
-    3   0   0   0   0   0    1.77547E+03  (n,3n)                                                    5.91130E-01
-    2   1   0   0   0   0    7.06698E-05  (n,2np)                                                   2.35290E-08
-    2   0   0   0   0   1    7.05796E-03  (n,2na)                                                   2.34990E-06
-    4   0   0   0   0   0    2.18644E+00  (n,4n)                                                    7.27960E-04
+    0   0   0   0   0   0    3.56188E-01  (n,g)                                                     1.18588E-04
+    1   0   0   0   0   0    3.10185E+02  (n,n')                                                    1.03272E-01
+    0   1   0   0   0   0    6.90384E+00  (n,p)                                                     2.29854E-03
+    0   0   1   0   0   0    2.05219E+00  (n,d)                                                     6.83250E-04
+    0   0   0   1   0   0    9.44923E-01  (n,t)                                                     3.14599E-04
+    0   0   0   0   0   1    1.05076E+00  (n,a)                                                     3.49836E-04
+    2   0   0   0   0   0    4.06710E+02  (n,2n)                                                    1.35409E-01
+    1   1   0   0   0   0    2.75516E+00  (n,np)                                                    9.17294E-04
+    1   0   1   0   0   0    5.89012E-04  (n,nd)                                                    1.96103E-07
+    1   0   0   1   0   0    2.11208E-02  (n,nt)                                                    7.03188E-06
+    1   0   0   0   0   1    2.19651E+00  (n,na)                                                    7.31299E-04
+    3   0   0   0   0   0    1.76337E+03  (n,3n)                                                    5.87091E-01
+    2   1   0   0   0   0    7.05547E-05  (n,2np)                                                   2.34902E-08
+    2   0   0   0   0   1    7.05147E-03  (n,2na)                                                   2.34769E-06
+    4   0   0   0   0   0    2.16722E+00  (n,4n)                                                    7.21546E-04
 
  6a2. Exclusive fission cross sections 
 
      Emitted particles     cross section reaction
     n   p   d   t   h   a
-    0   0   0   0   0   0    2.10973E+01  (n,gf)           
-    1   0   0   0   0   0    8.61602E+01  (n,n'f)          
-    0   1   0   0   0   0    3.90436E-03  (n,pf)           
-    0   0   1   0   0   0    2.08935E-06  (n,df)           
-    0   0   0   0   0   1    2.78262E-04  (n,af)           
-    2   0   0   0   0   0    2.87388E+02  (n,2nf)          
-    1   1   0   0   0   0    2.64427E-07  (n,npf)          
-    1   0   0   0   0   1    1.45267E-06  (n,naf)          
-    3   0   0   0   0   0    1.13553E+02  (n,3nf)          
+    0   0   0   0   0   0    2.09346E+01  (n,gf)           
+    1   0   0   0   0   0    8.53339E+01  (n,n'f)          
+    0   1   0   0   0   0    3.88095E-03  (n,pf)           
+    0   0   1   0   0   0    2.09698E-06  (n,df)           
+    0   0   0   0   0   1    2.78974E-04  (n,af)           
+    2   0   0   0   0   0    2.85415E+02  (n,2nf)          
+    1   1   0   0   0   0    2.64218E-07  (n,npf)          
+    1   0   0   0   0   1    1.42495E-06  (n,naf)          
+    3   0   0   0   0   0    1.13168E+02  (n,3nf)          
 
- Absorption cross section                 :   519.56720
+ Absorption cross section                 : 5.16163E+02
 
- Sum over exclusive channel cross sections:  3003.52051
- (n,gn) + (n,gp) +...(n,ga) cross sections:     5.48920
- Total                                    :  3009.00977
- Non-elastic cross section                :  3004.30005
+ Sum over exclusive channel cross sections: 3.00358E+03
+ (n,gn) + (n,gp) +...(n,ga) cross sections: 5.44691E+00
+ Total                                    : 3.00902E+03
+ Non-elastic cross section                : 3.00430E+03
 
  ########## EXCITATION FUNCTIONS ###########
 
@@ -8836,6 +8837,6 @@ file: xs210000.fis
 file: xs200001.fis
 file: xs400000.fis
 
- Execution time:  0 hours  0 minutes 44.91 seconds 
+ Execution time:  0 hours  0 minutes 49.53 seconds 
 
  The TALYS team congratulates you with this successful calculation.

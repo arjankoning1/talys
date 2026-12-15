@@ -2,7 +2,7 @@
 #   title: Zr93 level density
 #   source: TALYS-2.24
 #   user: Arjan Koning
-#   date: 2026-11-29
+#   date: 2026-12-15
 #   format: YANDF-0.4
 # residual: 
 #   Z: 40
@@ -20,12 +20,12 @@
 #     pairing energy [MeV]:  1.244342E+00
 #     adjusted pairing shift [MeV]:  0.000000E+00
 #     discrete spin cutoff parameter:  6.750000E+00
-#     spin cutoff parameter(Sn):  1.847083E+01
+#     spin cutoff parameter(Sn):  1.847082E+01
 #     matching energy [MeV]:  5.713739E+00
 #     temperature [MeV]:  7.672528E-01
 #     E0 [MeV]: -2.310433E-01
-#     separation energy [MeV]:  6.734321E+00
-#     Rhotot(Sn) [MeV^-1]:  1.082808E+04
+#     separation energy [MeV]:  6.734320E+00
+#     Rhotot(Sn) [MeV^-1]:  1.082807E+04
 #     number of excited levels: 100
 #     Nlow: 5
 #     Ntop: 19
@@ -36,15 +36,15 @@
 #     experimental D0 unc. [eV]:  8.000000E+02
 #     global D0 [eV]:  2.408292E+03
 #     global D0 unc. [eV]:  2.408292E+03
-#     theoretical D0 [eV]:  3.505266E+03
-#     Chi-2 D0:  4.332313E-05
-#     C/E D0:  1.001504E+00
+#     theoretical D0 [eV]:  3.505271E+03
+#     Chi-2 D0:  4.340352E-05
+#     C/E D0:  1.001506E+00
 #     Frms D0:  1.000008E+00
 #     Erms D0:  1.000008E+00
-#     C/G D0:  1.455499E+00
+#     C/G D0:  1.455501E+00
 #     experimental D1 [eV]:  1.400000E+03
 #     experimental D1 unc. [eV]:  2.000000E+02
-#     theoretical D1 [eV]:  1.232512E+03
+#     theoretical D1 [eV]:  1.232514E+03
 #     Chi-2 per level:  3.651349E-01
 #     Frms per level:  1.110564E+00
 #     Erms per level:  9.618732E-01

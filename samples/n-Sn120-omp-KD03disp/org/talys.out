@@ -1,12 +1,12 @@
 
-    TALYS-2.26 (Version: November 18, 2026)
+    TALYS-2.26 (Version: December 8, 2026)
 
  Copyright (C) 2026  A.J. Koning, S. Hilaire and S. Goriely
 
  Dimensions - Cross sections: mb, Energies: MeV, Angles: degrees
 
  User: Arjan Koning
- Date: 2026-11-29
+ Date: 2026-12-15
 
  ########## USER INPUT ##########
 
@@ -176,6 +176,7 @@
  globalwtable        y flagglobalwtable flag for global average wtable value instead of 1.
  strengthjp          n   flagstrengthjp flag for J,P-dependent photon strength function
  gnorm               n     flaggnorm    flag to normalize PSF to average radiative width
+ egaf                 0     egafmodel    EGAF thermal capture model
  #
  # Pre-equilibrium
  #
@@ -288,7 +289,7 @@
  ########## BASIC REACTION PARAMETERS ##########
 
  Projectile           : neutron     Mass in a.m.u.      :   1.008665
- Target               : Sn120       Mass in a.m.u.      : 119.902203
+ Target               : Sn120       Mass in a.m.u.      : 119.902202
 
  Included channels:
                      gamma   
@@ -338,13 +339,13 @@
 
  Q-values for binary reactions:
 
- Q(n,g):  6.17020
+ Q(n,g):  6.17021
  Q(n,n):  0.00000
- Q(n,p): -4.58758
- Q(n,d): -8.46365
- Q(n,t):-10.74795
- Q(n,h):-11.25550
- Q(n,a):  0.96735
+ Q(n,p): -4.60621
+ Q(n,d): -8.45182
+ Q(n,t):-10.69940
+ Q(n,h):-11.26683
+ Q(n,a):  0.96722
 
  ########## RESULTS FOR E=   0.01000 ##########
 
@@ -365,16 +366,16 @@
  Total           = 7.10722E+03
    Shape elastic   = 3.95723E+03
    Reaction        = 3.14999E+03
-     Compound elastic= 3.03181E+03
-     Non-elastic     = 1.18185E+02
+     Compound elastic= 3.03180E+03
+     Non-elastic     = 1.18186E+02
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 1.18185E+02
-     Total elastic   = 6.98904E+03
+       Compound non-el = 1.18186E+02
+     Total elastic   = 6.98903E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.17979E+02
+ gamma   = 1.17980E+02
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -384,8 +385,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 2.03671E+02    Multiplicity= 1.72332E+00
- neutron = 1.87170E-04    Multiplicity= 1.58370E-06
+ gamma   = 2.03672E+02    Multiplicity= 1.72332E+00
+ neutron = 1.87157E-04    Multiplicity= 1.58358E-06
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -399,9 +400,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.17979E+02    0    1.12810E+02  0.95618
-                                 1    5.16936E+00  0.04382   1.38500E+09 sec. 
-   50 120 (120Sn) 1.00000E-07    0    1.87170E-04  0.00000
+   50 121 (121Sn) 1.17980E+02    0    1.12810E+02  0.95618
+                                 1    5.16938E+00  0.04382   1.38500E+09 sec. 
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -409,10 +409,10 @@
 
    A  cross section
 
-  121 1.17979E+02
+  121 1.17980E+02
 
- Total residual production cross section:   117.9790726
- Non-elastic cross section              :   118.1848145
+ Total residual production cross section: 1.17980E+02
+ Non-elastic cross section              : 1.18186E+02
 
  ########## RESULTS FOR E=   0.02000 ##########
 
@@ -434,15 +434,15 @@
    Shape elastic   = 3.91960E+03
    Reaction        = 2.62368E+03
      Compound elastic= 2.54981E+03
-     Non-elastic     = 7.38706E+01
+     Non-elastic     = 7.38708E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 7.38706E+01
+       Compound non-el = 7.38708E+01
      Total elastic   = 6.46941E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 7.36710E+01
+ gamma   = 7.36713E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -452,8 +452,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 1.27291E+02    Multiplicity= 1.72316E+00
- neutron = 2.22471E-04    Multiplicity= 3.01163E-06
+ gamma   = 1.27292E+02    Multiplicity= 1.72317E+00
+ neutron = 2.22477E-04    Multiplicity= 3.01171E-06
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -467,9 +467,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 7.36707E+01    0    7.01086E+01  0.95165
-                                 1    3.56213E+00  0.04835   1.38500E+09 sec. 
-   50 120 (120Sn) 1.00000E-07    0    2.22471E-04  0.00000
+   50 121 (121Sn) 7.36711E+01    0    7.01089E+01  0.95165
+                                 1    3.56215E+00  0.04835   1.38500E+09 sec. 
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -477,10 +476,10 @@
 
    A  cross section
 
-  121 7.36707E+01
+  121 7.36711E+01
 
- Total residual production cross section:    73.6707382
- Non-elastic cross section              :    73.8706055
+ Total residual production cross section: 7.36711E+01
+ Non-elastic cross section              : 7.38708E+01
 
  ########## RESULTS FOR E=   0.05000 ##########
 
@@ -510,7 +509,7 @@
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 4.05107E+01
+ gamma   = 4.05108E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -520,7 +519,7 @@
 
  3. Total particle production cross sections
 
- gamma   = 7.14014E+01    Multiplicity= 1.75437E+00
+ gamma   = 7.14017E+01    Multiplicity= 1.75438E+00
  neutron = 1.65070E-04    Multiplicity= 4.05585E-06
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
@@ -535,9 +534,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 4.05105E+01    0    3.78773E+01  0.93500
-                                 1    2.63316E+00  0.06500   1.38500E+09 sec. 
-   50 120 (120Sn) 1.00000E-07    0    1.65070E-04  0.00000
+   50 121 (121Sn) 4.05107E+01    0    3.78775E+01  0.93500
+                                 1    2.63317E+00  0.06500   1.38500E+09 sec. 
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -545,10 +543,10 @@
 
    A  cross section
 
-  121 4.05105E+01
+  121 4.05107E+01
 
- Total residual production cross section:    40.5104980
- Non-elastic cross section              :    40.6992188
+ Total residual production cross section: 4.05107E+01
+ Non-elastic cross section              : 4.06992E+01
 
  ########## RESULTS FOR E=   0.10000 ##########
 
@@ -570,15 +568,15 @@
    Shape elastic   = 3.96094E+03
    Reaction        = 2.16947E+03
      Compound elastic= 2.13933E+03
-     Non-elastic     = 3.01426E+01
+     Non-elastic     = 3.01423E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 3.01426E+01
+       Compound non-el = 3.01423E+01
      Total elastic   = 6.10027E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.99310E+01
+ gamma   = 2.99311E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -588,8 +586,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 5.45817E+01    Multiplicity= 1.81078E+00
- neutron = 1.27180E-04    Multiplicity= 4.21927E-06
+ gamma   = 5.45819E+01    Multiplicity= 1.81081E+00
+ neutron = 1.27180E-04    Multiplicity= 4.21932E-06
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -603,9 +601,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.99309E+01    0    2.71349E+01  0.90658
-                                 1    2.79600E+00  0.09342   1.38500E+09 sec. 
-   50 120 (120Sn) 1.00000E-07    0    1.27180E-04  0.00000
+   50 121 (121Sn) 2.99310E+01    0    2.71350E+01  0.90658
+                                 1    2.79601E+00  0.09342   1.38500E+09 sec. 
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -613,10 +610,10 @@
 
    A  cross section
 
-  121 2.99309E+01
+  121 2.99310E+01
 
- Total residual production cross section:    29.9308987
- Non-elastic cross section              :    30.1425781
+ Total residual production cross section: 2.99310E+01
+ Non-elastic cross section              : 3.01423E+01
 
  ########## RESULTS FOR E=   0.20000 ##########
 
@@ -638,15 +635,15 @@
    Shape elastic   = 4.27451E+03
    Reaction        = 1.99780E+03
      Compound elastic= 1.97161E+03
-     Non-elastic     = 2.61946E+01
+     Non-elastic     = 2.61947E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 2.61946E+01
+       Compound non-el = 2.61947E+01
      Total elastic   = 6.24612E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.59699E+01
+ gamma   = 2.59700E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -656,8 +653,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 4.91508E+01    Multiplicity= 1.87637E+00
- neutron = 2.21572E-03    Multiplicity= 8.45871E-05
+ gamma   = 4.91511E+01    Multiplicity= 1.87638E+00
+ neutron = 2.21574E-03    Multiplicity= 8.45875E-05
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -671,9 +668,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.59676E+01    0    2.24860E+01  0.86592
-                                 1    3.48162E+00  0.13408   1.38500E+09 sec. 
-   50 120 (120Sn) 2.21572E-03    0    2.21572E-03  1.00000
+   50 121 (121Sn) 2.59678E+01    0    2.24861E+01  0.86592
+                                 1    3.48163E+00  0.13408   1.38500E+09 sec. 
+   50 120 (120Sn) 2.21574E-03    0    2.21574E-03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -681,11 +678,11 @@
 
    A  cross section
 
-  121 2.59676E+01
-  120 2.21572E-03
+  121 2.59678E+01
+  120 2.21574E-03
 
- Total residual production cross section:    25.9698582
- Non-elastic cross section              :    26.1945801
+ Total residual production cross section: 2.59700E+01
+ Non-elastic cross section              : 2.61947E+01
 
  ########## RESULTS FOR E=   0.30000 ##########
 
@@ -707,15 +704,15 @@
    Shape elastic   = 4.60186E+03
    Reaction        = 1.85711E+03
      Compound elastic= 1.83143E+03
-     Non-elastic     = 2.56792E+01
+     Non-elastic     = 2.56794E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 2.56792E+01
+       Compound non-el = 2.56794E+01
      Total elastic   = 6.43329E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.54738E+01
+ gamma   = 2.54739E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -725,8 +722,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 4.93158E+01    Multiplicity= 1.92046E+00
- neutron = 1.01676E-02    Multiplicity= 3.95947E-04
+ gamma   = 4.93160E+01    Multiplicity= 1.92045E+00
+ neutron = 1.01677E-02    Multiplicity= 3.95946E-04
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -740,9 +737,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.54637E+01    0    2.13382E+01  0.83799
-                                 1    4.12543E+00  0.16201   1.38500E+09 sec. 
-   50 120 (120Sn) 1.01676E-02    0    1.01676E-02  1.00000
+   50 121 (121Sn) 2.54638E+01    0    2.13383E+01  0.83799
+                                 1    4.12545E+00  0.16201   1.38500E+09 sec. 
+   50 120 (120Sn) 1.01677E-02    0    1.01677E-02  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -750,11 +747,11 @@
 
    A  cross section
 
-  121 2.54637E+01
-  120 1.01676E-02
+  121 2.54638E+01
+  120 1.01677E-02
 
- Total residual production cross section:    25.4738235
- Non-elastic cross section              :    25.6791992
+ Total residual production cross section: 2.54739E+01
+ Non-elastic cross section              : 2.56794E+01
 
  ########## RESULTS FOR E=   0.40000 ##########
 
@@ -776,15 +773,15 @@
    Shape elastic   = 4.86989E+03
    Reaction        = 1.75379E+03
      Compound elastic= 1.72790E+03
-     Non-elastic     = 2.58898E+01
+     Non-elastic     = 2.58899E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 2.58898E+01
+       Compound non-el = 2.58899E+01
      Total elastic   = 6.59779E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.57095E+01
+ gamma   = 2.57096E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -794,8 +791,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 5.06745E+01    Multiplicity= 1.95732E+00
- neutron = 2.93602E-02    Multiplicity= 1.13405E-03
+ gamma   = 5.06747E+01    Multiplicity= 1.95732E+00
+ neutron = 2.93603E-02    Multiplicity= 1.13405E-03
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -809,9 +806,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.56802E+01    0    2.09977E+01  0.81766
-                                 1    4.68251E+00  0.18234   1.38500E+09 sec. 
-   50 120 (120Sn) 2.93602E-02    0    2.93602E-02  1.00000
+   50 121 (121Sn) 2.56803E+01    0    2.09978E+01  0.81766
+                                 1    4.68253E+00  0.18234   1.38500E+09 sec. 
+   50 120 (120Sn) 2.93603E-02    0    2.93603E-02  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -819,11 +816,11 @@
 
    A  cross section
 
-  121 2.56802E+01
-  120 2.93602E-02
+  121 2.56803E+01
+  120 2.93603E-02
 
- Total residual production cross section:    25.7095394
- Non-elastic cross section              :    25.8897705
+ Total residual production cross section: 2.57096E+01
+ Non-elastic cross section              : 2.58899E+01
 
  ########## RESULTS FOR E=   0.50000 ##########
 
@@ -845,15 +842,15 @@
    Shape elastic   = 5.06583E+03
    Reaction        = 1.68376E+03
      Compound elastic= 1.65723E+03
-     Non-elastic     = 2.65272E+01
+     Non-elastic     = 2.65273E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 2.65272E+01
+       Compound non-el = 2.65273E+01
      Total elastic   = 6.72306E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.63705E+01
+ gamma   = 2.63706E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -863,8 +860,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 5.28036E+01    Multiplicity= 1.99055E+00
- neutron = 6.05685E-02    Multiplicity= 2.28326E-03
+ gamma   = 5.28039E+01    Multiplicity= 1.99055E+00
+ neutron = 6.05684E-02    Multiplicity= 2.28324E-03
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -878,9 +875,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.63099E+01    0    2.10815E+01  0.80128
-                                 1    5.22840E+00  0.19872   1.38500E+09 sec. 
-   50 120 (120Sn) 6.05685E-02    0    6.05685E-02  1.00000
+   50 121 (121Sn) 2.63101E+01    0    2.10817E+01  0.80128
+                                 1    5.22842E+00  0.19872   1.38500E+09 sec. 
+   50 120 (120Sn) 6.05684E-02    0    6.05684E-02  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -888,11 +885,11 @@
 
    A  cross section
 
-  121 2.63099E+01
-  120 6.05685E-02
+  121 2.63101E+01
+  120 6.05684E-02
 
- Total residual production cross section:    26.3705120
- Non-elastic cross section              :    26.5272217
+ Total residual production cross section: 2.63706E+01
+ Non-elastic cross section              : 2.65273E+01
 
  ########## RESULTS FOR E=   0.75000 ##########
 
@@ -914,15 +911,15 @@
    Shape elastic   = 5.28013E+03
    Reaction        = 1.61107E+03
      Compound elastic= 1.58108E+03
-     Non-elastic     = 2.99851E+01
+     Non-elastic     = 2.99852E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 2.99851E+01
+       Compound non-el = 2.99852E+01
      Total elastic   = 6.86121E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.98736E+01
+ gamma   = 2.98737E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -932,8 +929,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 6.19102E+01    Multiplicity= 2.06470E+00
- neutron = 2.12312E-01    Multiplicity= 7.08057E-03
+ gamma   = 6.19105E+01    Multiplicity= 2.06470E+00
+ neutron = 2.12312E-01    Multiplicity= 7.08056E-03
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -947,8 +944,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.96613E+01    0    2.27183E+01  0.76592
-                                 1    6.94302E+00  0.23408   1.38500E+09 sec. 
+   50 121 (121Sn) 2.96614E+01    0    2.27184E+01  0.76592
+                                 1    6.94305E+00  0.23408   1.38500E+09 sec. 
    50 120 (120Sn) 2.12312E-01    0    2.12312E-01  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
@@ -957,11 +954,11 @@
 
    A  cross section
 
-  121 2.96613E+01
+  121 2.96614E+01
   120 2.12312E-01
 
- Total residual production cross section:    29.8735809
- Non-elastic cross section              :    29.9851074
+ Total residual production cross section: 2.98737E+01
+ Non-elastic cross section              : 2.99852E+01
 
  ########## RESULTS FOR E=   1.00000 ##########
 
@@ -983,15 +980,15 @@
    Shape elastic   = 5.21624E+03
    Reaction        = 1.61938E+03
      Compound elastic= 1.58327E+03
-     Non-elastic     = 3.61129E+01
+     Non-elastic     = 3.61130E+01
        Direct          = 0.00000E+00
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 3.61129E+01
+       Compound non-el = 3.61130E+01
      Total elastic   = 6.79951E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.60319E+01
+ gamma   = 3.60321E+01
  neutron = 0.00000E+00
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -1001,8 +998,8 @@
 
  3. Total particle production cross sections
 
- gamma   = 7.67309E+01    Multiplicity= 2.12475E+00
- neutron = 6.31569E-01    Multiplicity= 1.74887E-02
+ gamma   = 7.67313E+01    Multiplicity= 2.12475E+00
+ neutron = 6.31572E-01    Multiplicity= 1.74888E-02
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
@@ -1016,9 +1013,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 3.54004E+01    0    2.59877E+01  0.73411
-                                 1    9.41263E+00  0.26589   1.38500E+09 sec. 
-   50 120 (120Sn) 6.31569E-01    0    6.31569E-01  1.00000
+   50 121 (121Sn) 3.54005E+01    0    2.59879E+01  0.73411
+                                 1    9.41267E+00  0.26589   1.38500E+09 sec. 
+   50 120 (120Sn) 6.31572E-01    0    6.31572E-01  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1026,11 +1023,11 @@
 
    A  cross section
 
-  121 3.54004E+01
-  120 6.31569E-01
+  121 3.54005E+01
+  120 6.31572E-01
 
- Total residual production cross section:    36.0319252
- Non-elastic cross section              :    36.1129150
+ Total residual production cross section: 3.60321E+01
+ Non-elastic cross section              : 3.61130E+01
 
  ########## RESULTS FOR E=   1.50000 ##########
 
@@ -1060,7 +1057,7 @@
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.07278E+01
+ gamma   = 3.07280E+01
  neutron = 4.72256E+02
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -1070,7 +1067,7 @@
 
  3. Total particle production cross sections
 
- gamma   = 6.84811E+01    Multiplicity= 1.36148E-01
+ gamma   = 6.84815E+01    Multiplicity= 1.36149E-01
  neutron = 4.73719E+02    Multiplicity= 9.41809E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
@@ -1085,8 +1082,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.92645E+01    0    1.94350E+01  0.66412
-                                 1    9.82949E+00  0.33588   1.38500E+09 sec. 
+   50 121 (121Sn) 2.92646E+01    0    1.94351E+01  0.66412
+                                 1    9.82954E+00  0.33588   1.38500E+09 sec. 
    50 120 (120Sn) 4.73719E+02    0    4.73719E+02  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
@@ -1095,11 +1092,11 @@
 
    A  cross section
 
-  121 2.92645E+01
+  121 2.92646E+01
   120 4.73719E+02
 
- Total residual production cross section:   502.9838562
- Non-elastic cross section              :   502.9888916
+ Total residual production cross section: 5.02984E+02
+ Non-elastic cross section              : 5.02989E+02
 
  ########## RESULTS FOR E=   2.00000 ##########
 
@@ -1124,12 +1121,12 @@
      Non-elastic     = 7.56258E+02
        Direct          = 3.70762E+01
        Pre-equilibrium = 0.00000E+00
-       Compound non-el = 7.19182E+02
+       Compound non-el = 7.19181E+02
      Total elastic   = 4.99929E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.98846E+01
+ gamma   = 3.98848E+01
  neutron = 7.16373E+02
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -1139,7 +1136,7 @@
 
  3. Total particle production cross sections
 
- gamma   = 9.09762E+01    Multiplicity= 1.20298E-01
+ gamma   = 9.09767E+01    Multiplicity= 1.20299E-01
  neutron = 7.19966E+02    Multiplicity= 9.52011E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
@@ -1154,8 +1151,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 3.62915E+01    0    2.26844E+01  0.62506
-                                 1    1.36072E+01  0.37494   1.38500E+09 sec. 
+   50 121 (121Sn) 3.62917E+01    0    2.26845E+01  0.62506
+                                 1    1.36073E+01  0.37494   1.38500E+09 sec. 
    50 120 (120Sn) 7.19966E+02    0    7.19966E+02  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
@@ -1164,11 +1161,11 @@
 
    A  cross section
 
-  121 3.62915E+01
+  121 3.62917E+01
   120 7.19966E+02
 
- Total residual production cross section:   756.2576904
- Non-elastic cross section              :   756.2577515
+ Total residual production cross section: 7.56258E+02
+ Non-elastic cross section              : 7.56258E+02
 
  ########## RESULTS FOR E=   2.50000 ##########
 
@@ -1189,7 +1186,7 @@
  Total           = 5.17492E+03
    Shape elastic   = 3.32101E+03
    Reaction        = 1.85391E+03
-     Compound elastic= 5.76440E+02
+     Compound elastic= 5.76441E+02
      Non-elastic     = 1.27747E+03
        Direct          = 5.13871E+01
        Pre-equilibrium = 0.00000E+00
@@ -1198,7 +1195,7 @@
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.75760E+01
+ gamma   = 2.75762E+01
  neutron = 1.24989E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
@@ -1208,7 +1205,7 @@
 
  3. Total particle production cross sections
 
- gamma   = 6.20231E+01    Multiplicity= 4.85515E-02
+ gamma   = 6.20235E+01    Multiplicity= 4.85519E-02
  neutron = 1.25428E+03    Multiplicity= 9.81851E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
@@ -1223,8 +1220,8 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.31846E+01    0    1.46941E+01  0.63379
-                                 1    8.49050E+00  0.36621   1.38500E+09 sec. 
+   50 121 (121Sn) 2.31848E+01    0    1.46942E+01  0.63379
+                                 1    8.49057E+00  0.36621   1.38500E+09 sec. 
    50 120 (120Sn) 1.25428E+03    0    1.25428E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
@@ -1233,11 +1230,11 @@
 
    A  cross section
 
-  121 2.31846E+01
+  121 2.31848E+01
   120 1.25428E+03
 
- Total residual production cross section:  1277.4696045
- Non-elastic cross section              :  1277.4697266
+ Total residual production cross section: 1.27747E+03
+ Non-elastic cross section              : 1.27747E+03
 
  ########## RESULTS FOR E=   3.00000 ##########
 
@@ -1258,13 +1255,13 @@
  Total           = 4.75585E+03
    Shape elastic   = 2.78213E+03
    Reaction        = 1.97372E+03
-     Compound elastic= 3.11656E+02
-     Non-elastic     = 1.66206E+03
+     Compound elastic= 3.11655E+02
+     Non-elastic     = 1.66207E+03
        Direct          = 7.98552E+01
-       Pre-equilibrium = 4.88149E-02
+       Pre-equilibrium = 4.88146E-02
        Giant resonance = 0.00000E+00
        Compound non-el = 1.58216E+03
-     Total elastic   = 3.09379E+03
+     Total elastic   = 3.09378E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
@@ -1278,7 +1275,7 @@
 
  3. Total particle production cross sections
 
- gamma   = 5.86149E+01    Multiplicity= 3.52663E-02
+ gamma   = 5.86150E+01    Multiplicity= 3.52664E-02
  neutron = 1.64533E+03    Multiplicity= 9.89934E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
@@ -1306,8 +1303,8 @@
   121 1.67359E+01
   120 1.64533E+03
 
- Total residual production cross section:  1662.0692139
- Non-elastic cross section              :  1662.0640869
+ Total residual production cross section: 1.66207E+03
+ Non-elastic cross section              : 1.66207E+03
 
  ########## RESULTS FOR E=   3.50000 ##########
 
@@ -1328,33 +1325,33 @@
  Total           = 4.51300E+03
    Shape elastic   = 2.39551E+03
    Reaction        = 2.11748E+03
-     Compound elastic= 1.55536E+02
-     Non-elastic     = 1.96194E+03
+     Compound elastic= 1.55386E+02
+     Non-elastic     = 1.96209E+03
        Direct          = 9.60562E+01
-       Pre-equilibrium = 5.16193E+00
-       Giant resonance = 1.68783E+00
-       Compound non-el = 1.85904E+03
-     Total elastic   = 2.55105E+03
+       Pre-equilibrium = 5.15702E+00
+       Giant resonance = 3.60492E+00
+       Compound non-el = 1.85728E+03
+     Total elastic   = 2.55090E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.89541E+01
- neutron = 1.94299E+03
+ gamma   = 1.89359E+01
+ neutron = 1.94316E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 5.46545E-23
+ alpha   = 5.46543E-23
 
  3. Total particle production cross sections
 
- gamma   = 6.37703E+02    Multiplicity= 3.25036E-01
- neutron = 1.94897E+03    Multiplicity= 9.93387E-01
+ gamma   = 6.39048E+02    Multiplicity= 3.25697E-01
+ neutron = 1.94913E+03    Multiplicity= 9.93394E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 5.46545E-23    Multiplicity= 2.78573E-26
+ alpha   = 5.46543E-23    Multiplicity= 2.78551E-26
 
  4. Residual production cross sections
 
@@ -1363,9 +1360,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.29777E+01    0    7.78049E+00  0.59953
-                                 1    5.19720E+00  0.40047   1.38500E+09 sec. 
-   50 120 (120Sn) 1.94897E+03    0    1.94897E+03  1.00000
+   50 121 (121Sn) 1.29653E+01    0    7.77304E+00  0.59953
+                                 1    5.19223E+00  0.40047   1.38500E+09 sec. 
+   50 120 (120Sn) 1.94914E+03    0    1.94914E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1373,11 +1370,11 @@
 
    A  cross section
 
-  121 1.29777E+01
-  120 1.94897E+03
+  121 1.29653E+01
+  120 1.94914E+03
 
- Total residual production cross section:  1961.9509277
- Non-elastic cross section              :  1961.9439697
+ Total residual production cross section: 1.96210E+03
+ Non-elastic cross section              : 1.96209E+03
 
  ########## RESULTS FOR E=   4.00000 ##########
 
@@ -1398,18 +1395,18 @@
  Total           = 4.38202E+03
    Shape elastic   = 2.15358E+03
    Reaction        = 2.22844E+03
-     Compound elastic= 7.99175E+01
-     Non-elastic     = 2.14852E+03
+     Compound elastic= 7.96126E+01
+     Non-elastic     = 2.14883E+03
        Direct          = 1.08105E+02
-       Pre-equilibrium = 1.44375E+01
-       Giant resonance = 2.87909E+00
-       Compound non-el = 2.02310E+03
-     Total elastic   = 2.23350E+03
+       Pre-equilibrium = 1.43828E+01
+       Giant resonance = 1.09105E+01
+       Compound non-el = 2.01543E+03
+     Total elastic   = 2.23319E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.67391E+01
- neutron = 2.13179E+03
+ gamma   = 1.66754E+01
+ neutron = 2.13216E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
@@ -1418,13 +1415,13 @@
 
  3. Total particle production cross sections
 
- gamma   = 1.25248E+03    Multiplicity= 5.82952E-01
- neutron = 2.13835E+03    Multiplicity= 9.95266E-01
+ gamma   = 1.25609E+03    Multiplicity= 5.84544E-01
+ neutron = 2.13870E+03    Multiplicity= 9.95285E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 1.32078E-19    Multiplicity= 6.14738E-23
+ alpha   = 1.32078E-19    Multiplicity= 6.14651E-23
 
  4. Residual production cross sections
 
@@ -1433,9 +1430,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.01757E+01    0    5.73440E+00  0.56354
-                                 1    4.44133E+00  0.43646   1.38500E+09 sec. 
-   50 120 (120Sn) 2.13836E+03    0    2.13836E+03  1.00000
+   50 121 (121Sn) 1.01370E+01    0    5.71256E+00  0.56354
+                                 1    4.42444E+00  0.43646   1.38500E+09 sec. 
+   50 120 (120Sn) 2.13870E+03    0    2.13870E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1443,11 +1440,11 @@
 
    A  cross section
 
-  121 1.01757E+01
-  120 2.13836E+03
+  121 1.01370E+01
+  120 2.13870E+03
 
- Total residual production cross section:  2148.5329590
- Non-elastic cross section              :  2148.5224609
+ Total residual production cross section: 2.14884E+03
+ Non-elastic cross section              : 2.14883E+03
 
  ########## RESULTS FOR E=   4.50000 ##########
 
@@ -1468,33 +1465,33 @@
  Total           = 4.29967E+03
    Shape elastic   = 2.02446E+03
    Reaction        = 2.27521E+03
-     Compound elastic= 4.08339E+01
-     Non-elastic     = 2.23438E+03
-       Direct          = 1.16421E+02
-       Pre-equilibrium = 2.56531E+01
-       Giant resonance = 3.98451E+00
-       Compound non-el = 2.08832E+03
-     Total elastic   = 2.06529E+03
+     Compound elastic= 4.05369E+01
+     Non-elastic     = 2.23467E+03
+       Direct          = 1.16420E+02
+       Pre-equilibrium = 2.54671E+01
+       Giant resonance = 1.96026E+01
+       Compound non-el = 2.07318E+03
+     Total elastic   = 2.06500E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.50363E+01
- neutron = 2.21934E+03
+ gamma   = 1.49270E+01
+ neutron = 2.21975E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 4.07385E-17
+ alpha   = 4.07383E-17
 
  3. Total particle production cross sections
 
- gamma   = 1.76109E+03    Multiplicity= 7.88180E-01
- neutron = 2.22633E+03    Multiplicity= 9.96397E-01
+ gamma   = 1.76526E+03    Multiplicity= 7.89939E-01
+ neutron = 2.22668E+03    Multiplicity= 9.96424E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 4.07385E-17    Multiplicity= 1.82326E-20
+ alpha   = 4.07383E-17    Multiplicity= 1.82301E-20
 
  4. Residual production cross sections
 
@@ -1503,9 +1500,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 8.05412E+00    0    4.35783E+00  0.54107
-                                 1    3.69628E+00  0.45893   1.38500E+09 sec. 
-   50 120 (120Sn) 2.22633E+03    0    2.22633E+03  1.00000
+   50 121 (121Sn) 7.99561E+00    0    4.32616E+00  0.54107
+                                 1    3.66944E+00  0.45893   1.38500E+09 sec. 
+   50 120 (120Sn) 2.22669E+03    0    2.22669E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1513,11 +1510,11 @@
 
    A  cross section
 
-  121 8.05412E+00
-  120 2.22633E+03
+  121 7.99561E+00
+  120 2.22669E+03
 
- Total residual production cross section:  2234.3842773
- Non-elastic cross section              :  2234.3759766
+ Total residual production cross section: 2.23468E+03
+ Non-elastic cross section              : 2.23467E+03
 
  ########## RESULTS FOR E=   5.00000 ##########
 
@@ -1538,33 +1535,33 @@
  Total           = 4.24311E+03
    Shape elastic   = 1.97469E+03
    Reaction        = 2.26842E+03
-     Compound elastic= 2.04145E+01
-     Non-elastic     = 2.24801E+03
-       Direct          = 1.20672E+02
-       Pre-equilibrium = 3.77906E+01
-       Giant resonance = 4.82587E+00
-       Compound non-el = 2.08472E+03
-     Total elastic   = 1.99510E+03
+     Compound elastic= 2.02215E+01
+     Non-elastic     = 2.24820E+03
+       Direct          = 1.20671E+02
+       Pre-equilibrium = 3.74343E+01
+       Giant resonance = 2.50257E+01
+       Compound non-el = 2.06507E+03
+     Total elastic   = 1.99491E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.35350E+01
- neutron = 2.23447E+03
+ gamma   = 1.34071E+01
+ neutron = 2.23479E+03
  proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 4.46754E-15
+ alpha   = 4.46753E-15
 
  3. Total particle production cross sections
 
- gamma   = 2.16161E+03    Multiplicity= 9.61568E-01
- neutron = 2.24170E+03    Multiplicity= 9.97197E-01
+ gamma   = 2.16347E+03    Multiplicity= 9.62314E-01
+ neutron = 2.24196E+03    Multiplicity= 9.97223E-01
  proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 4.46754E-15    Multiplicity= 1.98734E-18
+ alpha   = 4.46753E-15    Multiplicity= 1.98716E-18
 
  4. Residual production cross sections
 
@@ -1573,9 +1570,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 6.30437E+00    0    3.30830E+00  0.52476
-                                 1    2.99607E+00  0.47524   1.38500E+09 sec. 
-   50 120 (120Sn) 2.24171E+03    0    2.24171E+03  1.00000
+   50 121 (121Sn) 6.24482E+00    0    3.27704E+00  0.52476
+                                 1    2.96778E+00  0.47524   1.38500E+09 sec. 
+   50 120 (120Sn) 2.24196E+03    0    2.24196E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1583,11 +1580,11 @@
 
    A  cross section
 
-  121 6.30437E+00
-  120 2.24171E+03
+  121 6.24482E+00
+  120 2.24196E+03
 
- Total residual production cross section:  2248.0148926
- Non-elastic cross section              :  2248.0053711
+ Total residual production cross section: 2.24821E+03
+ Non-elastic cross section              : 2.24820E+03
 
  ########## RESULTS FOR E=   5.50000 ##########
 
@@ -1608,33 +1605,33 @@
  Total           = 4.20946E+03
    Shape elastic   = 1.97840E+03
    Reaction        = 2.23106E+03
-     Compound elastic= 1.00591E+01
-     Non-elastic     = 2.22100E+03
-       Direct          = 1.21119E+02
-       Pre-equilibrium = 5.03213E+01
-       Giant resonance = 5.39878E+00
-       Compound non-el = 2.04416E+03
-     Total elastic   = 1.98846E+03
+     Compound elastic= 9.94555E+00
+     Non-elastic     = 2.22111E+03
+       Direct          = 1.21118E+02
+       Pre-equilibrium = 4.97550E+01
+       Giant resonance = 2.90792E+01
+       Compound non-el = 2.02116E+03
+     Total elastic   = 1.98835E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.21825E+01
- neutron = 2.20882E+03
- proton  = 5.73816E-40
+ gamma   = 1.20451E+01
+ neutron = 2.20907E+03
+ proton  = 0.00000E+00
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 2.43300E-13
+ alpha   = 2.43298E-13
 
  3. Total particle production cross sections
 
- gamma   = 2.47749E+03    Multiplicity= 1.11548E+00
- neutron = 2.21609E+03    Multiplicity= 9.97790E-01
- proton  = 5.73816E-40    Multiplicity= 2.57839E-43
+ gamma   = 2.47628E+03    Multiplicity= 1.11488E+00
+ neutron = 2.21626E+03    Multiplicity= 9.97815E-01
+ proton  = 0.00000E+00    Multiplicity= 0.00000E+00
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 2.43300E-13    Multiplicity= 1.09545E-16
+ alpha   = 2.43298E-13    Multiplicity= 1.09539E-16
 
  4. Residual production cross sections
 
@@ -1643,9 +1640,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 4.90981E+00    0    2.50334E+00  0.50987
-                                 1    2.40647E+00  0.49013   1.38500E+09 sec. 
-   50 120 (120Sn) 2.21611E+03    0    2.21611E+03  1.00000
+   50 121 (121Sn) 4.85447E+00    0    2.47511E+00  0.50986
+                                 1    2.37935E+00  0.49014   1.38500E+09 sec. 
+   50 120 (120Sn) 2.21628E+03    0    2.21628E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1653,11 +1650,11 @@
 
    A  cross section
 
-  121 4.90981E+00
-  120 2.21611E+03
+  121 4.85447E+00
+  120 2.21628E+03
 
- Total residual production cross section:  2221.0151367
- Non-elastic cross section              :  2221.0009766
+ Total residual production cross section: 2.22113E+03
+ Non-elastic cross section              : 2.22111E+03
 
  ########## RESULTS FOR E=   6.00000 ##########
 
@@ -1678,33 +1675,33 @@
  Total           = 4.19936E+03
    Shape elastic   = 2.01684E+03
    Reaction        = 2.18252E+03
-     Compound elastic= 4.91188E+00
-     Non-elastic     = 2.17761E+03
-       Direct          = 1.18917E+02
-       Pre-equilibrium = 6.37291E+01
-       Giant resonance = 5.85238E+00
-       Compound non-el = 1.98911E+03
-     Total elastic   = 2.02175E+03
+     Compound elastic= 4.85004E+00
+     Non-elastic     = 2.17767E+03
+       Direct          = 1.18916E+02
+       Pre-equilibrium = 6.29290E+01
+       Giant resonance = 3.16858E+01
+       Compound non-el = 1.96414E+03
+     Total elastic   = 2.02169E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 1.09582E+01
- neutron = 2.16666E+03
- proton  = 1.06997E-17
+ gamma   = 1.08203E+01
+ neutron = 2.16685E+03
+ proton  = 1.00811E-17
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 7.34872E-12
+ alpha   = 7.34861E-12
 
  3. Total particle production cross sections
 
- gamma   = 2.74384E+03    Multiplicity= 1.26002E+00
- neutron = 2.17380E+03    Multiplicity= 9.98250E-01
- proton  = 1.06997E-17    Multiplicity= 4.91349E-21
+ gamma   = 2.73876E+03    Multiplicity= 1.25766E+00
+ neutron = 2.17390E+03    Multiplicity= 9.98271E-01
+ proton  = 1.00811E-17    Multiplicity= 4.62931E-21
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 7.34872E-12    Multiplicity= 3.37467E-15
+ alpha   = 7.34861E-12    Multiplicity= 3.37453E-15
 
  4. Residual production cross sections
 
@@ -1713,9 +1710,9 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 3.81754E+00    0    1.88936E+00  0.49492
-                                 1    1.92818E+00  0.50508   1.38500E+09 sec. 
-   50 120 (120Sn) 2.17381E+03    0    2.17381E+03  1.00000
+   50 121 (121Sn) 3.76953E+00    0    1.86559E+00  0.49491
+                                 1    1.90394E+00  0.50509   1.38500E+09 sec. 
+   50 120 (120Sn) 2.17391E+03    0    2.17391E+03  1.00000
    48 117 (117Cd) 1.00000E-07    0    0.00000E+00  0.00000
                                  2    0.00000E+00  0.00000   1.21000E+04 sec. 
 
@@ -1723,11 +1720,11 @@
 
    A  cross section
 
-  121 3.81754E+00
-  120 2.17381E+03
+  121 3.76953E+00
+  120 2.17391E+03
 
- Total residual production cross section:  2177.6240234
- Non-elastic cross section              :  2177.6081543
+ Total residual production cross section: 2.17768E+03
+ Non-elastic cross section              : 2.17767E+03
 
  ########## RESULTS FOR E=   7.00000 ##########
 
@@ -1748,33 +1745,33 @@
  Total           = 4.25007E+03
    Shape elastic   = 2.15084E+03
    Reaction        = 2.09922E+03
-     Compound elastic= 1.14988E+00
-     Non-elastic     = 2.09807E+03
-       Direct          = 1.10353E+02
-       Pre-equilibrium = 9.42260E+01
-       Giant resonance = 2.29851E+01
-       Compound non-el = 1.87051E+03
-     Total elastic   = 2.15199E+03
+     Compound elastic= 1.13502E+00
+     Non-elastic     = 2.09808E+03
+       Direct          = 1.10351E+02
+       Pre-equilibrium = 9.30120E+01
+       Giant resonance = 4.83123E+01
+       Compound non-el = 1.84641E+03
+     Total elastic   = 2.15198E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 8.77528E+00
- neutron = 2.08929E+03
- proton  = 3.10625E-06
+ gamma   = 8.66202E+00
+ neutron = 2.08942E+03
+ proton  = 2.72471E-06
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 7.95781E-06
+ alpha   = 7.85131E-06
 
  3. Total particle production cross sections
 
- gamma   = 3.22563E+03    Multiplicity= 1.53743E+00
- neutron = 2.09569E+03    Multiplicity= 9.98867E-01
- proton  = 3.10625E-06    Multiplicity= 1.48053E-09
+ gamma   = 3.21222E+03    Multiplicity= 1.53103E+00
+ neutron = 2.09574E+03    Multiplicity= 9.98883E-01
+ proton  = 2.72472E-06    Multiplicity= 1.29867E-09
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 7.95783E-06    Multiplicity= 3.79293E-09
+ alpha   = 7.85133E-06    Multiplicity= 3.74214E-09
 
  4. Residual production cross sections
 
@@ -1783,21 +1780,21 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 2.37013E+00    0    1.10456E+00  0.46603
-                                 1    1.26557E+00  0.53397   1.38500E+09 sec. 
-   50 120 (120Sn) 2.09573E+03    0    2.09573E+03  1.00000
-   48 117 (117Cd) 1.00000E-07    0    9.78742E-07  0.00000
-                                 2    9.38829E-07  0.00000   1.21000E+04 sec. 
+   50 121 (121Sn) 2.33956E+00    0    1.09030E+00  0.46603
+                                 1    1.24925E+00  0.53397   1.38500E+09 sec. 
+   50 120 (120Sn) 2.09578E+03    0    2.09578E+03  1.00000
+   48 117 (117Cd) 1.00000E-07    0    9.65750E-07  0.00000
+                                 2    9.26326E-07  0.00000   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 2.37013E+00
-  120 2.09573E+03
+  121 2.33956E+00
+  120 2.09578E+03
 
- Total residual production cross section:  2098.1005859
- Non-elastic cross section              :  2098.0700684
+ Total residual production cross section: 2.09812E+03
+ Non-elastic cross section              : 2.09808E+03
 
  ########## RESULTS FOR E=   8.00000 ##########
 
@@ -1818,33 +1815,33 @@
  Total           = 4.37524E+03
    Shape elastic   = 2.31543E+03
    Reaction        = 2.05981E+03
-     Compound elastic= 2.75456E-01
-     Non-elastic     = 2.05953E+03
-       Direct          = 1.00316E+02
-       Pre-equilibrium = 1.29558E+02
-       Giant resonance = 2.62549E+01
-       Compound non-el = 1.80341E+03
-     Total elastic   = 2.31571E+03
+     Compound elastic= 2.71539E-01
+     Non-elastic     = 2.05954E+03
+       Direct          = 1.00312E+02
+       Pre-equilibrium = 1.27720E+02
+       Giant resonance = 5.36860E+01
+       Compound non-el = 1.77782E+03
+     Total elastic   = 2.31570E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 7.10826E+00
- neutron = 2.05241E+03
- proton  = 1.22884E-04
+ gamma   = 7.00726E+00
+ neutron = 2.05252E+03
+ proton  = 1.12915E-04
  deuteron= 0.00000E+00
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 5.81370E-05
+ alpha   = 5.72874E-05
 
  3. Total particle production cross sections
 
- gamma   = 3.71090E+03    Multiplicity= 1.80182E+00
- neutron = 2.05790E+03    Multiplicity= 9.99204E-01
- proton  = 1.22884E-04    Multiplicity= 5.96660E-08
+ gamma   = 3.68854E+03    Multiplicity= 1.79096E+00
+ neutron = 2.05793E+03    Multiplicity= 9.99218E-01
+ proton  = 1.12915E-04    Multiplicity= 5.48256E-08
  deuteron= 0.00000E+00    Multiplicity= 0.00000E+00
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 5.81376E-05    Multiplicity= 2.82285E-08
+ alpha   = 5.72880E-05    Multiplicity= 2.78160E-08
 
  4. Residual production cross sections
 
@@ -1853,21 +1850,21 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.62660E+00    0    7.34085E-01  0.45130
-                                 1    8.92510E-01  0.54870   1.38500E+09 sec. 
-   50 120 (120Sn) 2.05793E+03    0    2.05793E+03  1.00000
-   48 117 (117Cd) 1.00000E-07    0    5.51023E-06  0.00000
-                                 2    5.79113E-06  0.00000   1.21000E+04 sec. 
+   50 121 (121Sn) 1.60350E+00    0    7.23658E-01  0.45130
+                                 1    8.79840E-01  0.54870   1.38500E+09 sec. 
+   50 120 (120Sn) 2.05796E+03    0    2.05796E+03  1.00000
+   48 117 (117Cd) 1.00000E-07    0    5.43011E-06  0.00000
+                                 2    5.70671E-06  0.00000   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.62660E+00
-  120 2.05793E+03
+  121 1.60350E+00
+  120 2.05796E+03
 
- Total residual production cross section:  2059.5595703
- Non-elastic cross section              :  2059.5346680
+ Total residual production cross section: 2.05957E+03
+ Non-elastic cross section              : 2.05954E+03
 
  ########## RESULTS FOR E=   9.00000 ##########
 
@@ -1888,33 +1885,33 @@
  Total           = 4.52684E+03
    Shape elastic   = 2.47653E+03
    Reaction        = 2.05031E+03
-     Compound elastic= 7.00649E-02
+     Compound elastic= 6.90464E-02
      Non-elastic     = 2.05024E+03
-       Direct          = 9.19143E+01
-       Pre-equilibrium = 1.67788E+02
-       Giant resonance = 2.72271E+01
-       Compound non-el = 1.76331E+03
+       Direct          = 9.19078E+01
+       Pre-equilibrium = 1.65356E+02
+       Giant resonance = 5.52182E+01
+       Compound non-el = 1.73776E+03
      Total elastic   = 2.47660E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 5.98164E+00
- neutron = 2.04420E+03
- proton  = 1.56153E-03
- deuteron= 9.45624E-37
+ gamma   = 5.89478E+00
+ neutron = 2.04429E+03
+ proton  = 1.43550E-03
+ deuteron= 9.31920E-37
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 2.82289E-04
+ alpha   = 2.78102E-04
 
  3. Total particle production cross sections
 
- gamma   = 4.19992E+03    Multiplicity= 2.04850E+00
- neutron = 2.04882E+03    Multiplicity= 9.99306E-01
- proton  = 1.56154E-03    Multiplicity= 7.61638E-07
- deuteron= 9.45624E-37    Multiplicity= 4.61226E-40
+ gamma   = 4.16966E+03    Multiplicity= 2.03374E+00
+ neutron = 2.04884E+03    Multiplicity= 9.99318E-01
+ proton  = 1.43551E-03    Multiplicity= 7.00165E-07
+ deuteron= 9.31920E-37    Multiplicity= 4.54542E-40
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 2.82293E-04    Multiplicity= 1.37688E-07
+ alpha   = 2.78106E-04    Multiplicity= 1.35646E-07
 
  4. Residual production cross sections
 
@@ -1923,21 +1920,21 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.36770E+00    0    6.34972E-01  0.46426
-                                 1    7.32724E-01  0.53574   1.38500E+09 sec. 
-   50 120 (120Sn) 2.04889E+03    0    2.04889E+03  1.00000
-   48 117 (117Cd) 1.00000E-07    0    2.23683E-05  0.00000
-                                 2    2.63900E-05  0.00000   1.21000E+04 sec. 
+   50 121 (121Sn) 1.34786E+00    0    6.25760E-01  0.46426
+                                 1    7.22100E-01  0.53574   1.38500E+09 sec. 
+   50 120 (120Sn) 2.04891E+03    0    2.04891E+03  1.00000
+   48 117 (117Cd) 1.00000E-07    0    2.20362E-05  0.00000
+                                 2    2.59978E-05  0.00000   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.36770E+00
-  120 2.04889E+03
+  121 1.34786E+00
+  120 2.04891E+03
 
- Total residual production cross section:  2050.2534180
- Non-elastic cross section              :  2050.2399902
+ Total residual production cross section: 2.05025E+03
+ Non-elastic cross section              : 2.05024E+03
 
  ########## RESULTS FOR E=  10.00000 ##########
 
@@ -1958,33 +1955,33 @@
  Total           = 4.65800E+03
    Shape elastic   = 2.61093E+03
    Reaction        = 2.04707E+03
-     Compound elastic= 9.01650E-03
+     Compound elastic= 8.89193E-03
      Non-elastic     = 2.04706E+03
-       Direct          = 8.54674E+01
-       Pre-equilibrium = 2.07633E+02
-       Giant resonance = 2.79033E+01
-       Compound non-el = 1.72606E+03
+       Direct          = 8.54591E+01
+       Pre-equilibrium = 2.04777E+02
+       Giant resonance = 5.45100E+01
+       Compound non-el = 1.70231E+03
      Total elastic   = 2.61094E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 5.28756E+00
- neutron = 2.04176E+03
- proton  = 1.58358E-02
- deuteron= 1.23277E-14
+ gamma   = 5.21461E+00
+ neutron = 2.04183E+03
+ proton  = 1.50350E-02
+ deuteron= 1.59223E-14
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 1.25665E-03
+ alpha   = 1.23921E-03
 
  3. Total particle production cross sections
 
- gamma   = 3.62713E+03    Multiplicity= 1.77187E+00
- neutron = 2.42918E+03    Multiplicity= 1.18667E+00
- proton  = 1.58359E-02    Multiplicity= 7.73592E-06
- deuteron= 1.23277E-14    Multiplicity= 6.02216E-18
+ gamma   = 3.60735E+03    Multiplicity= 1.76221E+00
+ neutron = 2.42335E+03    Multiplicity= 1.18382E+00
+ proton  = 1.50351E-02    Multiplicity= 7.34471E-06
+ deuteron= 1.59223E-14    Multiplicity= 7.77814E-18
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 1.25666E-03    Multiplicity= 6.13886E-07
+ alpha   = 1.23922E-03    Multiplicity= 6.05368E-07
 
  4. Residual production cross sections
 
@@ -1993,27 +1990,27 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.38296E+00    0    6.77359E-01  0.48979
-                                 1    7.05605E-01  0.51021   1.38500E+09 sec. 
-   50 120 (120Sn) 1.66182E+03    0    1.66182E+03  1.00000
-   49 120 (120In) 1.58359E-02    0    7.64835E-03  0.48298
-                                 1    3.63090E-03  0.22928   4.62000E+01 sec. 
-                                 2    4.55665E-03  0.28774   4.73000E+01 sec. 
-   50 119 (119Sn) 3.83517E+02    0    1.73068E+02  0.45126
-                                 2    2.10450E+02  0.54874   2.53200E+07 sec. 
-   48 117 (117Cd) 1.00000E-07    0    7.64470E-05  0.00000
-                                 2    1.12267E-04  0.00000   1.21000E+04 sec. 
+   50 121 (121Sn) 1.36392E+00    0    6.68033E-01  0.48979
+                                 1    6.95891E-01  0.51021   1.38500E+09 sec. 
+   50 120 (120Sn) 1.66770E+03    0    1.66770E+03  1.00000
+   49 120 (120In) 1.50351E-02    0    7.24981E-03  0.48219
+                                 1    3.44727E-03  0.22928   4.62000E+01 sec. 
+                                 2    4.33799E-03  0.28852   4.73000E+01 sec. 
+   50 119 (119Sn) 3.77664E+02    0    1.70517E+02  0.45150
+                                 2    2.07147E+02  0.54850   2.53200E+07 sec. 
+   48 117 (117Cd) 1.00000E-07    0    7.53713E-05  0.00000
+                                 2    1.10685E-04  0.00000   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.38296E+00
-  120 1.66184E+03
-  119 3.83517E+02
+  121 1.36392E+00
+  120 1.66772E+03
+  119 3.77664E+02
 
- Total residual production cross section:  2046.7402344
- Non-elastic cross section              :  2047.0609131
+ Total residual production cross section: 2.04674E+03
+ Non-elastic cross section              : 2.04706E+03
 
  ########## RESULTS FOR E=  11.00000 ##########
 
@@ -2034,33 +2031,33 @@
  Total           = 4.74472E+03
    Shape elastic   = 2.70487E+03
    Reaction        = 2.03985E+03
-     Compound elastic= 2.62257E-03
+     Compound elastic= 2.58899E-03
      Non-elastic     = 2.03985E+03
-       Direct          = 8.02571E+01
-       Pre-equilibrium = 2.47865E+02
-       Giant resonance = 2.82808E+01
-       Compound non-el = 1.68344E+03
+       Direct          = 8.02480E+01
+       Pre-equilibrium = 2.44709E+02
+       Giant resonance = 5.28718E+01
+       Compound non-el = 1.66202E+03
      Total elastic   = 2.70487E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 4.82868E+00
- neutron = 2.03491E+03
- proton  = 1.01824E-01
- deuteron= 7.85651E-09
+ gamma   = 4.76699E+00
+ neutron = 2.03498E+03
+ proton  = 9.76998E-02
+ deuteron= 7.87495E-09
  triton  = 0.00000E+00
  helium-3= 0.00000E+00
- alpha   = 3.56769E-03
+ alpha   = 3.52507E-03
 
  3. Total particle production cross sections
 
- gamma   = 2.31409E+03    Multiplicity= 1.13444E+00
- neutron = 3.00765E+03    Multiplicity= 1.47445E+00
- proton  = 1.01824E-01    Multiplicity= 4.99177E-05
- deuteron= 7.85651E-09    Multiplicity= 3.85152E-12
+ gamma   = 2.31243E+03    Multiplicity= 1.13363E+00
+ neutron = 2.99462E+03    Multiplicity= 1.46806E+00
+ proton  = 9.77001E-02    Multiplicity= 4.78958E-05
+ deuteron= 7.87495E-09    Multiplicity= 3.86056E-12
  triton  = 0.00000E+00    Multiplicity= 0.00000E+00
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 3.56775E-03    Multiplicity= 1.74903E-06
+ alpha   = 3.52513E-03    Multiplicity= 1.72813E-06
 
  4. Residual production cross sections
 
@@ -2069,28 +2066,28 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.47117E+00    0    7.40134E-01  0.50309
-                                 1    7.31032E-01  0.49691   1.38500E+09 sec. 
-   50 120 (120Sn) 1.06818E+03    0    1.06818E+03  1.00000
-   49 120 (120In) 1.01824E-01    0    4.72070E-02  0.46361
-                                 1    2.75370E-02  0.27044   4.62000E+01 sec. 
-                                 2    2.70805E-02  0.26595   4.73000E+01 sec. 
-   50 119 (119Sn) 9.69379E+02    0    4.18435E+02  0.43165
-                                 2    5.50945E+02  0.56835   2.53200E+07 sec. 
-   48 117 (117Cd) 3.56778E-03    0    1.85923E-03  0.52112
-                                 2    1.70855E-03  0.47888   1.21000E+04 sec. 
+   50 121 (121Sn) 1.45243E+00    0    7.30705E-01  0.50309
+                                 1    7.21721E-01  0.49691   1.38500E+09 sec. 
+   50 120 (120Sn) 1.08127E+03    0    1.08127E+03  1.00000
+   49 120 (120In) 9.77001E-02    0    4.50895E-02  0.46151
+                                 1    2.65552E-02  0.27180   4.62000E+01 sec. 
+                                 2    2.60554E-02  0.26669   4.73000E+01 sec. 
+   50 119 (119Sn) 9.56322E+02    0    4.12777E+02  0.43163
+                                 2    5.43545E+02  0.56837   2.53200E+07 sec. 
+   48 117 (117Cd) 3.52516E-03    0    1.83724E-03  0.52118
+                                 2    1.68792E-03  0.47882   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.47117E+00
-  120 1.06828E+03
-  119 9.69379E+02
-  117 3.56778E-03
+  121 1.45243E+00
+  120 1.08136E+03
+  119 9.56322E+02
+  117 3.52516E-03
 
- Total residual production cross section:  2039.1322021
- Non-elastic cross section              :  2039.8474121
+ Total residual production cross section: 2.03914E+03
+ Non-elastic cross section              : 2.03985E+03
 
  ########## RESULTS FOR E=  12.00000 ##########
 
@@ -2111,33 +2108,33 @@
  Total           = 4.78208E+03
    Shape elastic   = 2.75411E+03
    Reaction        = 2.02797E+03
-     Compound elastic= 8.05954E-04
+     Compound elastic= 7.96241E-04
      Non-elastic     = 2.02797E+03
-       Direct          = 7.57783E+01
-       Pre-equilibrium = 2.87864E+02
-       Giant resonance = 2.74051E+01
-       Compound non-el = 1.63692E+03
+       Direct          = 7.57673E+01
+       Pre-equilibrium = 2.84416E+02
+       Giant resonance = 5.04389E+01
+       Compound non-el = 1.61735E+03
      Total elastic   = 2.75411E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 4.47212E+00
- neutron = 2.02310E+03
- proton  = 3.91648E-01
- deuteron= 5.68486E-06
- triton  = 4.06888E-25
+ gamma   = 4.41838E+00
+ neutron = 2.02316E+03
+ proton  = 3.76788E-01
+ deuteron= 5.62926E-06
+ triton  = 2.40028E-25
  helium-3= 0.00000E+00
- alpha   = 9.53150E-03
+ alpha   = 9.44719E-03
 
  3. Total particle production cross sections
 
- gamma   = 1.56881E+03    Multiplicity= 7.73587E-01
- neutron = 3.34842E+03    Multiplicity= 1.65112E+00
- proton  = 3.91649E-01    Multiplicity= 1.93124E-04
- deuteron= 5.68486E-06    Multiplicity= 2.80323E-09
- triton  = 4.06888E-25    Multiplicity= 2.00638E-28
+ gamma   = 1.57655E+03    Multiplicity= 7.77404E-01
+ neutron = 3.33170E+03    Multiplicity= 1.64287E+00
+ proton  = 3.76789E-01    Multiplicity= 1.85796E-04
+ deuteron= 5.62926E-06    Multiplicity= 2.77581E-09
+ triton  = 2.40028E-25    Multiplicity= 1.18359E-28
  helium-3= 0.00000E+00    Multiplicity= 0.00000E+00
- alpha   = 9.53167E-03    Multiplicity= 4.70011E-06
+ alpha   = 9.44736E-03    Multiplicity= 4.65853E-06
 
  4. Residual production cross sections
 
@@ -2146,28 +2143,28 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.52971E+00    0    7.57930E-01  0.49547
-                                 1    7.71780E-01  0.50453   1.38500E+09 sec. 
-   50 120 (120Sn) 7.02845E+02    0    7.02845E+02  1.00000
-   49 120 (120In) 3.91649E-01    0    1.74078E-01  0.44447
-                                 1    1.27420E-01  0.32534   4.62000E+01 sec. 
-                                 2    9.01512E-02  0.23018   4.73000E+01 sec. 
-   50 119 (119Sn) 1.32238E+03    0    5.96254E+02  0.45090
-                                 2    7.26121E+02  0.54910   2.53200E+07 sec. 
-   48 117 (117Cd) 9.53062E-03    0    4.84264E-03  0.50811
-                                 2    4.68798E-03  0.49189   1.21000E+04 sec. 
+   50 121 (121Sn) 1.51140E+00    0    7.48856E-01  0.49547
+                                 1    7.62544E-01  0.50453   1.38500E+09 sec. 
+   50 120 (120Sn) 7.19640E+02    0    7.19640E+02  1.00000
+   49 120 (120In) 3.76789E-01    0    1.66456E-01  0.44178
+                                 1    1.23873E-01  0.32876   4.62000E+01 sec. 
+                                 2    8.64589E-02  0.22946   4.73000E+01 sec. 
+   50 119 (119Sn) 1.30562E+03    0    5.88736E+02  0.45092
+                                 2    7.16886E+02  0.54908   2.53200E+07 sec. 
+   48 117 (117Cd) 9.44632E-03    0    4.80245E-03  0.50839
+                                 2    4.64387E-03  0.49161   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.52971E+00
-  120 7.03236E+02
-  119 1.32238E+03
-  117 9.53062E-03
+  121 1.51140E+00
+  120 7.20017E+02
+  119 1.30562E+03
+  117 9.44632E-03
 
- Total residual production cross section:  2027.1506348
- Non-elastic cross section              :  2027.9691162
+ Total residual production cross section: 2.02716E+03
+ Non-elastic cross section              : 2.02797E+03
 
  ########## RESULTS FOR E=  13.00000 ##########
 
@@ -2188,33 +2185,33 @@
  Total           = 4.77340E+03
    Shape elastic   = 2.76108E+03
    Reaction        = 2.01231E+03
-     Compound elastic= 2.60417E-04
+     Compound elastic= 2.57401E-04
      Non-elastic     = 2.01231E+03
-       Direct          = 7.18667E+01
-       Pre-equilibrium = 3.27066E+02
-       Giant resonance = 2.58729E+01
-       Compound non-el = 1.58750E+03
+       Direct          = 7.18554E+01
+       Pre-equilibrium = 3.23298E+02
+       Giant resonance = 4.78613E+01
+       Compound non-el = 1.56930E+03
      Total elastic   = 2.76108E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 4.18803E+00
- neutron = 2.00707E+03
- proton  = 1.02883E+00
- deuteron= 1.73744E-04
- triton  = 1.23209E-13
- helium-3= 7.87722E-36
- alpha   = 2.68223E-02
+ gamma   = 4.13970E+00
+ neutron = 2.00715E+03
+ proton  = 9.96727E-01
+ deuteron= 1.82778E-04
+ triton  = 1.06114E-13
+ helium-3= 7.78686E-36
+ alpha   = 2.66720E-02
 
  3. Total particle production cross sections
 
- gamma   = 1.48994E+03    Multiplicity= 7.40413E-01
- neutron = 3.51609E+03    Multiplicity= 1.74729E+00
- proton  = 1.02884E+00    Multiplicity= 5.11272E-04
- deuteron= 1.73744E-04    Multiplicity= 8.63408E-08
- triton  = 1.23209E-13    Multiplicity= 6.12275E-17
- helium-3= 7.87722E-36    Multiplicity= 3.91452E-39
- alpha   = 2.68232E-02    Multiplicity= 1.33295E-05
+ gamma   = 1.49807E+03    Multiplicity= 7.44451E-01
+ neutron = 3.49801E+03    Multiplicity= 1.73831E+00
+ proton  = 9.96731E-01    Multiplicity= 4.95317E-04
+ deuteron= 1.82778E-04    Multiplicity= 9.08297E-08
+ triton  = 1.06114E-13    Multiplicity= 5.27323E-17
+ helium-3= 7.78686E-36    Multiplicity= 3.86961E-39
+ alpha   = 2.66729E-02    Multiplicity= 1.32549E-05
 
  4. Residual production cross sections
 
@@ -2223,28 +2220,28 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.53936E+00    0    7.29902E-01  0.47416
-                                 1    8.09461E-01  0.52584   1.38500E+09 sec. 
-   50 120 (120Sn) 5.02456E+02    0    5.02456E+02  1.00000
-   49 120 (120In) 1.02880E+00    0    4.33824E-01  0.42168
-                                 1    3.82347E-01  0.37165   4.62000E+01 sec. 
-                                 2    2.12624E-01  0.20667   4.73000E+01 sec. 
-   50 119 (119Sn) 1.50637E+03    0    6.69673E+02  0.44456
-                                 2    8.36701E+02  0.55544   2.53200E+07 sec. 
-   48 117 (117Cd) 2.67883E-02    0    1.32481E-02  0.49455
-                                 2    1.35402E-02  0.50545   1.21000E+04 sec. 
+   50 121 (121Sn) 1.52168E+00    0    7.21517E-01  0.47416
+                                 1    8.00167E-01  0.52584   1.38500E+09 sec. 
+   50 120 (120Sn) 5.20649E+02    0    5.20649E+02  1.00000
+   49 120 (120In) 9.96692E-01    0    4.17671E-01  0.41906
+                                 1    3.73190E-01  0.37443   4.62000E+01 sec. 
+                                 2    2.05831E-01  0.20651   4.73000E+01 sec. 
+   50 119 (119Sn) 1.48824E+03    0    6.61608E+02  0.44456
+                                 2    8.26633E+02  0.55544   2.53200E+07 sec. 
+   48 117 (117Cd) 2.66384E-02    0    1.31836E-02  0.49491
+                                 2    1.34548E-02  0.50509   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.53936E+00
-  120 5.03484E+02
-  119 1.50637E+03
-  117 2.67883E-02
+  121 1.52168E+00
+  120 5.21645E+02
+  119 1.48824E+03
+  117 2.66384E-02
 
- Total residual production cross section:  2011.4237061
- Non-elastic cross section              :  2012.3098145
+ Total residual production cross section: 2.01143E+03
+ Non-elastic cross section              : 2.01231E+03
 
  ########## RESULTS FOR E=  14.00000 ##########
 
@@ -2265,33 +2262,33 @@
  Total           = 4.72594E+03
    Shape elastic   = 2.73179E+03
    Reaction        = 1.99415E+03
-     Compound elastic= 8.80062E-05
+     Compound elastic= 8.70201E-05
      Non-elastic     = 1.99415E+03
-       Direct          = 6.84947E+01
-       Pre-equilibrium = 3.64924E+02
-       Giant resonance = 2.57127E+01
-       Compound non-el = 1.53502E+03
+       Direct          = 6.84818E+01
+       Pre-equilibrium = 3.60848E+02
+       Giant resonance = 4.68128E+01
+       Compound non-el = 1.51801E+03
      Total elastic   = 2.73179E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.96574E+00
- neutron = 1.98796E+03
- proton  = 2.14250E+00
- deuteron= 3.45307E-03
- triton  = 6.71973E-09
- helium-3= 1.16159E-24
- alpha   = 7.45573E-02
+ gamma   = 3.92147E+00
+ neutron = 1.98807E+03
+ proton  = 2.08314E+00
+ deuteron= 3.43810E-03
+ triton  = 7.66773E-09
+ helium-3= 1.14873E-24
+ alpha   = 7.42999E-02
 
  3. Total particle production cross sections
 
- gamma   = 1.75200E+03    Multiplicity= 8.78567E-01
- neutron = 3.58967E+03    Multiplicity= 1.80010E+00
- proton  = 2.14254E+00    Multiplicity= 1.07441E-03
- deuteron= 3.45307E-03    Multiplicity= 1.73160E-06
- triton  = 6.71973E-09    Multiplicity= 3.36972E-12
- helium-3= 1.16159E-24    Multiplicity= 5.82500E-28
- alpha   = 7.45635E-02    Multiplicity= 3.73911E-05
+ gamma   = 1.75701E+03    Multiplicity= 8.81081E-01
+ neutron = 3.57119E+03    Multiplicity= 1.79083E+00
+ proton  = 2.08318E+00    Multiplicity= 1.04465E-03
+ deuteron= 3.43810E-03    Multiplicity= 1.72409E-06
+ triton  = 7.66773E-09    Multiplicity= 3.84511E-12
+ helium-3= 1.14873E-24    Multiplicity= 5.76052E-28
+ alpha   = 7.43060E-02    Multiplicity= 3.72620E-05
 
  4. Residual production cross sections
 
@@ -2300,30 +2297,30 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.49947E+00    0    6.69417E-01  0.44644
-                                 1    8.30054E-01  0.55356   1.38500E+09 sec. 
-   50 120 (120Sn) 3.90184E+02    0    3.90184E+02  1.00000
-   49 120 (120In) 2.13993E+00    0    8.52417E-01  0.39834
-                                 1    8.68714E-01  0.40595   4.62000E+01 sec. 
-                                 2    4.18803E-01  0.19571   4.73000E+01 sec. 
-   50 119 (119Sn) 1.59924E+03    0    6.86367E+02  0.42918
-                                 2    9.12868E+02  0.57082   2.53200E+07 sec. 
-   49 119 (119In) 4.30613E-03    0    2.45036E-03  0.56904
-                                 1    1.85577E-03  0.43096   1.08000E+03 sec. 
-   48 117 (117Cd) 7.43246E-02    0    3.50340E-02  0.47136
-                                 2    3.92906E-02  0.52864   1.21000E+04 sec. 
+   50 121 (121Sn) 1.48282E+00    0    6.61982E-01  0.44643
+                                 1    8.20841E-01  0.55357   1.38500E+09 sec. 
+   50 120 (120Sn) 4.08833E+02    0    4.08833E+02  1.00000
+   49 120 (120In) 2.08067E+00    0    8.24170E-01  0.39611
+                                 1    8.49917E-01  0.40848   4.62000E+01 sec. 
+                                 2    4.06579E-01  0.19541   4.73000E+01 sec. 
+   50 119 (119Sn) 1.58067E+03    0    6.78434E+02  0.42921
+                                 2    9.02241E+02  0.57079   2.53200E+07 sec. 
+   49 119 (119In) 4.28419E-03    0    2.44310E-03  0.57026
+                                 1    1.84109E-03  0.42974   1.08000E+03 sec. 
+   48 117 (117Cd) 7.40697E-02    0    3.49359E-02  0.47166
+                                 2    3.91339E-02  0.52834   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.49947E+00
-  120 3.92324E+02
-  119 1.59924E+03
-  117 7.43246E-02
+  121 1.48282E+00
+  120 4.10913E+02
+  119 1.58068E+03
+  117 7.40697E-02
 
- Total residual production cross section:  1993.1374512
- Non-elastic cross section              :  1994.1499023
+ Total residual production cross section: 1.99315E+03
+ Non-elastic cross section              : 1.99415E+03
 
  ########## RESULTS FOR E=  15.00000 ##########
 
@@ -2344,33 +2341,33 @@
  Total           = 4.64902E+03
    Shape elastic   = 2.67356E+03
    Reaction        = 1.97546E+03
-     Compound elastic= 3.10332E-05
+     Compound elastic= 3.06962E-05
      Non-elastic     = 1.97546E+03
-       Direct          = 6.56597E+01
-       Pre-equilibrium = 4.01676E+02
-       Giant resonance = 2.58110E+01
-       Compound non-el = 1.48231E+03
+       Direct          = 6.56454E+01
+       Pre-equilibrium = 3.97312E+02
+       Giant resonance = 4.61064E+01
+       Compound non-el = 1.46640E+03
      Total elastic   = 2.67356E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.80045E+00
- neutron = 1.96760E+03
- proton  = 3.84036E+00
- deuteron= 3.56491E-02
- triton  = 3.75557E-06
- helium-3= 7.18695E-19
- alpha   = 1.81276E-01
+ gamma   = 3.75929E+00
+ neutron = 1.96774E+03
+ proton  = 3.74450E+00
+ deuteron= 3.58349E-02
+ triton  = 4.31839E-06
+ helium-3= 7.10992E-19
+ alpha   = 1.80845E-01
 
  3. Total particle production cross sections
 
- gamma   = 2.14839E+03    Multiplicity= 1.08754E+00
- neutron = 3.60973E+03    Multiplicity= 1.82729E+00
- proton  = 3.84084E+00    Multiplicity= 1.94428E-03
- deuteron= 3.56491E-02    Multiplicity= 1.80460E-05
- triton  = 3.75557E-06    Multiplicity= 1.90111E-09
- helium-3= 7.18695E-19    Multiplicity= 3.63811E-22
- alpha   = 1.81305E-01    Multiplicity= 9.17788E-05
+ gamma   = 2.14878E+03    Multiplicity= 1.08774E+00
+ neutron = 3.59138E+03    Multiplicity= 1.81800E+00
+ proton  = 3.74500E+00    Multiplicity= 1.89576E-03
+ deuteron= 3.58349E-02    Multiplicity= 1.81400E-05
+ triton  = 4.31839E-06    Multiplicity= 2.18602E-09
+ helium-3= 7.10992E-19    Multiplicity= 3.59912E-22
+ alpha   = 1.80874E-01    Multiplicity= 9.15603E-05
 
  4. Residual production cross sections
 
@@ -2379,30 +2376,30 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.41320E+00    0    5.86853E-01  0.41527
-                                 1    8.26343E-01  0.58473   1.38500E+09 sec. 
-   50 120 (120Sn) 3.29222E+02    0    3.29222E+02  1.00000
-   49 120 (120In) 3.79899E+00    0    1.43017E+00  0.37646
-                                 1    1.63536E+00  0.43047   4.62000E+01 sec. 
-                                 2    7.33455E-01  0.19307   4.73000E+01 sec. 
-   50 119 (119Sn) 1.63970E+03    0    6.75021E+02  0.41167
-                                 2    9.64679E+02  0.58833   2.53200E+07 sec. 
-   49 119 (119In) 7.55802E-02    0    5.50091E-02  0.72782
-                                 1    2.05712E-02  0.27218   1.08000E+03 sec. 
-   48 117 (117Cd) 1.80184E-01    0    7.82427E-02  0.43424
-                                 2    1.01941E-01  0.56576   1.21000E+04 sec. 
+   50 121 (121Sn) 1.39798E+00    0    5.80532E-01  0.41526
+                                 1    8.17449E-01  0.58474   1.38500E+09 sec. 
+   50 120 (120Sn) 3.47808E+02    0    3.47808E+02  1.00000
+   49 120 (120In) 3.70321E+00    0    1.38737E+00  0.37464
+                                 1    1.60221E+00  0.43265   4.62000E+01 sec. 
+                                 2    7.13637E-01  0.19271   4.73000E+01 sec. 
+   50 119 (119Sn) 1.62124E+03    0    6.67437E+02  0.41168
+                                 2    9.53801E+02  0.58832   2.53200E+07 sec. 
+   49 119 (119In) 7.57893E-02    0    5.54151E-02  0.73117
+                                 1    2.03742E-02  0.26883   1.08000E+03 sec. 
+   48 117 (117Cd) 1.79763E-01    0    7.80968E-02  0.43444
+                                 2    1.01666E-01  0.56556   1.21000E+04 sec. 
 
    b. Per mass
 
    A  cross section
 
-  121 1.41320E+00
-  120 3.33021E+02
-  119 1.63978E+03
-  117 1.80184E-01
+  121 1.39798E+00
+  120 3.51511E+02
+  119 1.62131E+03
+  117 1.79763E-01
 
- Total residual production cross section:  1974.3903809
- Non-elastic cross section              :  1975.4599609
+ Total residual production cross section: 1.97440E+03
+ Non-elastic cross section              : 1.97546E+03
 
  ########## RESULTS FOR E=  16.00000 ##########
 
@@ -2423,33 +2420,33 @@
  Total           = 4.55179E+03
    Shape elastic   = 2.59377E+03
    Reaction        = 1.95802E+03
-     Compound elastic= 1.14104E-05
+     Compound elastic= 1.12902E-05
      Non-elastic     = 1.95802E+03
-       Direct          = 6.33721E+01
-       Pre-equilibrium = 4.37663E+02
-       Giant resonance = 2.56749E+01
-       Compound non-el = 1.43131E+03
+       Direct          = 6.34013E+01
+       Pre-equilibrium = 4.33031E+02
+       Giant resonance = 4.52415E+01
+       Compound non-el = 1.41635E+03
      Total elastic   = 2.59377E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.69483E+00
- neutron = 1.94759E+03
- proton  = 6.18847E+00
- deuteron= 1.67135E-01
- triton  = 1.69579E-04
- helium-3= 1.35959E-15
- alpha   = 3.74955E-01
+ gamma   = 3.65588E+00
+ neutron = 1.94773E+03
+ proton  = 6.05509E+00
+ deuteron= 2.05483E-01
+ triton  = 1.97609E-04
+ helium-3= 1.34545E-15
+ alpha   = 3.74247E-01
 
  3. Total particle production cross sections
 
- gamma   = 2.57593E+03    Multiplicity= 1.31558E+00
- neutron = 3.60905E+03    Multiplicity= 1.84322E+00
- proton  = 6.19079E+00    Multiplicity= 3.16176E-03
- deuteron= 1.67135E-01    Multiplicity= 8.53592E-05
- triton  = 1.69579E-04    Multiplicity= 8.66075E-08
- helium-3= 1.35959E-15    Multiplicity= 6.94369E-19
- alpha   = 3.75073E-01    Multiplicity= 1.91557E-04
+ gamma   = 2.57154E+03    Multiplicity= 1.31333E+00
+ neutron = 3.59099E+03    Multiplicity= 1.83399E+00
+ proton  = 6.05746E+00    Multiplicity= 3.09366E-03
+ deuteron= 2.05483E-01    Multiplicity= 1.04944E-04
+ triton  = 1.97609E-04    Multiplicity= 1.00923E-07
+ helium-3= 1.34545E-15    Multiplicity= 6.87148E-19
+ alpha   = 3.74363E-01    Multiplicity= 1.91195E-04
 
  4. Residual production cross sections
 
@@ -2458,34 +2455,34 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.29757E+00    0    5.16828E-01  0.39831
-                                 1    7.80740E-01  0.60169   1.38500E+09 sec. 
-   50 120 (120Sn) 2.90475E+02    0    2.90475E+02  1.00000
-   49 120 (120In) 5.92961E+00    0    2.11381E+00  0.35648
-                                 1    2.64976E+00  0.44687   4.62000E+01 sec. 
-                                 2    1.16604E+00  0.19665   4.73000E+01 sec. 
-   50 119 (119Sn) 1.65822E+03    0    6.52133E+02  0.39327
-                                 2    1.00608E+03  0.60673   2.53200E+07 sec. 
-   49 119 (119In) 4.26985E-01    0    3.10114E-01  0.72629
-                                 1    1.16871E-01  0.27371   1.08000E+03 sec. 
-   50 118 (118Sn) 2.86652E-01    0    2.86652E-01  1.00000
-   48 117 (117Cd) 3.68392E-01    0    1.43824E-01  0.39041
-                                 2    2.24568E-01  0.60959   1.21000E+04 sec. 
-   48 116 (116Cd) 6.14492E-03    0    6.14492E-03  1.00000
+   50 121 (121Sn) 1.28400E+00    0    5.11419E-01  0.39830
+                                 1    7.72576E-01  0.60170   1.38500E+09 sec. 
+   50 120 (120Sn) 3.08758E+02    0    3.08758E+02  1.00000
+   49 120 (120In) 5.79914E+00    0    2.05577E+00  0.35450
+                                 1    2.60203E+00  0.44869   4.62000E+01 sec. 
+                                 2    1.14134E+00  0.19681   4.73000E+01 sec. 
+   50 119 (119Sn) 1.64006E+03    0    6.45004E+02  0.39328
+                                 2    9.95053E+02  0.60672   2.53200E+07 sec. 
+   49 119 (119In) 4.62531E-01    0    3.42065E-01  0.73955
+                                 1    1.20466E-01  0.26045   1.08000E+03 sec. 
+   50 118 (118Sn) 2.82531E-01    0    2.82531E-01  1.00000
+   48 117 (117Cd) 3.67737E-01    0    1.43623E-01  0.39056
+                                 2    2.24115E-01  0.60944   1.21000E+04 sec. 
+   48 116 (116Cd) 6.09664E-03    0    6.09664E-03  1.00000
 
    b. Per mass
 
    A  cross section
 
-  121 1.29757E+00
-  120 2.96405E+02
-  119 1.65864E+03
-  118 2.86652E-01
-  117 3.68392E-01
-  116 6.14492E-03
+  121 1.28400E+00
+  120 3.14558E+02
+  119 1.64052E+03
+  118 2.82531E-01
+  117 3.67737E-01
+  116 6.09664E-03
 
- Total residual production cross section:  1957.0064697
- Non-elastic cross section              :  1958.0200195
+ Total residual production cross section: 1.95702E+03
+ Non-elastic cross section              : 1.95802E+03
 
  ########## RESULTS FOR E=  17.00000 ##########
 
@@ -2506,33 +2503,33 @@
  Total           = 4.44206E+03
    Shape elastic   = 2.49915E+03
    Reaction        = 1.94291E+03
-     Compound elastic= 4.38081E-06
+     Compound elastic= 4.33626E-06
      Non-elastic     = 1.94291E+03
-       Direct          = 6.16169E+01
-       Pre-equilibrium = 4.72848E+02
-       Giant resonance = 2.60946E+01
-       Compound non-el = 1.38235E+03
+       Direct          = 6.17330E+01
+       Pre-equilibrium = 4.67980E+02
+       Giant resonance = 4.49589E+01
+       Compound non-el = 1.36824E+03
      Total elastic   = 2.49915E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.59160E+00
- neutron = 1.92884E+03
- proton  = 9.20574E+00
- deuteron= 5.86774E-01
- triton  = 3.87492E-03
- helium-3= 5.25348E-13
- alpha   = 6.79777E-01
+ gamma   = 3.55470E+00
+ neutron = 1.92894E+03
+ proton  = 9.02426E+00
+ deuteron= 7.09090E-01
+ triton  = 5.05011E-03
+ helium-3= 5.20056E-13
+ alpha   = 6.78630E-01
 
  3. Total particle production cross sections
 
- gamma   = 2.97904E+03    Multiplicity= 1.53329E+00
- neutron = 3.61123E+03    Multiplicity= 1.85867E+00
- proton  = 9.21198E+00    Multiplicity= 4.74133E-03
- deuteron= 5.86774E-01    Multiplicity= 3.02008E-04
- triton  = 3.87492E-03    Multiplicity= 1.99439E-06
- helium-3= 5.25348E-13    Multiplicity= 2.70392E-16
- alpha   = 6.80139E-01    Multiplicity= 3.50062E-04
+ gamma   = 2.97038E+03    Multiplicity= 1.52883E+00
+ neutron = 3.59334E+03    Multiplicity= 1.84946E+00
+ proton  = 9.03061E+00    Multiplicity= 4.64798E-03
+ deuteron= 7.09090E-01    Multiplicity= 3.64963E-04
+ triton  = 5.05011E-03    Multiplicity= 2.59925E-06
+ helium-3= 5.20056E-13    Multiplicity= 2.67668E-16
+ alpha   = 6.78988E-01    Multiplicity= 3.49470E-04
 
  4. Residual production cross sections
 
@@ -2541,37 +2538,37 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 1.10801E+00    0    4.21986E-01  0.38085
-                                 1    6.86021E-01  0.61915   1.38500E+09 sec. 
-   50 120 (120Sn) 2.68277E+02    0    2.68277E+02  1.00000
-   49 120 (120In) 8.32671E+00    0    2.82030E+00  0.33871
-                                 1    3.80372E+00  0.45681   4.62000E+01 sec. 
-                                 2    1.70269E+00  0.20448   4.73000E+01 sec. 
-   50 119 (119Sn) 1.64511E+03    0    6.14436E+02  0.37349
-                                 2    1.03068E+03  0.62651   2.53200E+07 sec. 
-   49 119 (119In) 1.46997E+00    0    1.07822E+00  0.73350
-                                 1    3.91750E-01  0.26650   1.08000E+03 sec. 
-   50 118 (118Sn) 1.69108E+01    0    1.69108E+01  1.00000
-   49 118 (118In) 3.87556E-03    0    2.13835E-03  0.55175
-                                 1    1.40617E-03  0.36283   2.67000E+02 sec. 
-                                 3    3.31031E-04  0.08542   8.50000E+00 sec. 
-   48 117 (117Cd) 6.47484E-01    0    2.27116E-01  0.35077
-                                 2    4.20368E-01  0.64923   1.21000E+04 sec. 
-   48 116 (116Cd) 3.20920E-02    0    3.20920E-02  1.00000
+   50 121 (121Sn) 1.09676E+00    0    4.17699E-01  0.38085
+                                 1    6.79057E-01  0.61915   1.38500E+09 sec. 
+   50 120 (120Sn) 2.86137E+02    0    2.86137E+02  1.00000
+   49 120 (120In) 8.14013E+00    0    2.74328E+00  0.33701
+                                 1    3.72982E+00  0.45820   4.62000E+01 sec. 
+                                 2    1.66703E+00  0.20479   4.73000E+01 sec. 
+   50 119 (119Sn) 1.62752E+03    0    6.07868E+02  0.37349
+                                 2    1.01965E+03  0.62651   2.53200E+07 sec. 
+   49 119 (119In) 1.59757E+00    0    1.19316E+00  0.74686
+                                 1    4.04416E-01  0.25314   1.08000E+03 sec. 
+   50 118 (118Sn) 1.67248E+01    0    1.67248E+01  1.00000
+   49 118 (118In) 5.05085E-03    0    3.44512E-03  0.68209
+                                 1    1.25423E-03  0.24832   2.67000E+02 sec. 
+                                 3    3.51504E-04  0.06959   8.50000E+00 sec. 
+   48 117 (117Cd) 6.46559E-01    0    2.26873E-01  0.35089
+                                 2    4.19686E-01  0.64911   1.21000E+04 sec. 
+   48 116 (116Cd) 3.18718E-02    0    3.18718E-02  1.00000
 
    b. Per mass
 
    A  cross section
 
-  121 1.10801E+00
-  120 2.76603E+02
-  119 1.64658E+03
-  118 1.69147E+01
-  117 6.47484E-01
-  116 3.20920E-02
+  121 1.09676E+00
+  120 2.94277E+02
+  119 1.62912E+03
+  118 1.67299E+01
+  117 6.46559E-01
+  116 3.18718E-02
 
- Total residual production cross section:  1941.8902588
- Non-elastic cross section              :  1942.9100342
+ Total residual production cross section: 1.94190E+03
+ Non-elastic cross section              : 1.94291E+03
 
  ########## RESULTS FOR E=  18.00000 ##########
 
@@ -2592,33 +2589,33 @@
  Total           = 4.32613E+03
    Shape elastic   = 2.39560E+03
    Reaction        = 1.93053E+03
-     Compound elastic= 1.77165E-06
+     Compound elastic= 1.75487E-06
      Non-elastic     = 1.93053E+03
-       Direct          = 6.03580E+01
-       Pre-equilibrium = 5.07619E+02
-       Giant resonance = 2.68988E+01
-       Compound non-el = 1.33565E+03
+       Direct          = 6.03458E+01
+       Pre-equilibrium = 5.02538E+02
+       Giant resonance = 4.51102E+01
+       Compound non-el = 1.32254E+03
      Total elastic   = 2.39560E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.50969E+00
- neutron = 1.91156E+03
- proton  = 1.28939E+01
- deuteron= 1.42509E+00
- triton  = 3.21051E-02
- helium-3= 4.40185E-11
- alpha   = 1.11168E+00
+ gamma   = 3.47481E+00
+ neutron = 1.91184E+03
+ proton  = 1.26552E+01
+ deuteron= 1.41175E+00
+ triton  = 4.32269E-02
+ helium-3= 4.35674E-11
+ alpha   = 1.10988E+00
 
  3. Total particle production cross sections
 
- gamma   = 3.25316E+03    Multiplicity= 1.68511E+00
- neutron = 3.65508E+03    Multiplicity= 1.89330E+00
- proton  = 1.29068E+01    Multiplicity= 6.68563E-03
- deuteron= 1.42509E+00    Multiplicity= 7.38184E-04
- triton  = 3.21051E-02    Multiplicity= 1.66302E-05
- helium-3= 4.40185E-11    Multiplicity= 2.28013E-14
- alpha   = 1.11255E+00    Multiplicity= 5.76295E-04
+ gamma   = 3.24224E+03    Multiplicity= 1.67946E+00
+ neutron = 3.63729E+03    Multiplicity= 1.88409E+00
+ proton  = 1.26683E+01    Multiplicity= 6.56207E-03
+ deuteron= 1.41175E+00    Multiplicity= 7.31278E-04
+ triton  = 4.32269E-02    Multiplicity= 2.23912E-05
+ helium-3= 4.35674E-11    Multiplicity= 2.25676E-14
+ alpha   = 1.11075E+00    Multiplicity= 5.75358E-04
 
  4. Residual production cross sections
 
@@ -2627,37 +2624,37 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 9.24883E-01    0    3.38832E-01  0.36635
-                                 1    5.86051E-01  0.63365   1.38500E+09 sec. 
-   50 120 (120Sn) 2.48771E+02    0    2.48771E+02  1.00000
-   49 120 (120In) 1.07943E+01    0    3.46792E+00  0.32127
-                                 1    5.00171E+00  0.46337   4.62000E+01 sec. 
-                                 2    2.32465E+00  0.21536   4.73000E+01 sec. 
-   50 119 (119Sn) 1.58977E+03    0    5.46713E+02  0.34389
-                                 2    1.04306E+03  0.65611   2.53200E+07 sec. 
-   49 119 (119In) 3.53434E+00    0    2.60255E+00  0.73636
-                                 1    9.31789E-01  0.26364   1.08000E+03 sec. 
-   50 118 (118Sn) 7.43552E+01    0    7.43552E+01  1.00000
-   49 118 (118In) 3.21085E-02    0    1.80178E-02  0.56115
-                                 1    1.10397E-02  0.34383   2.67000E+02 sec. 
-                                 3    3.05094E-03  0.09502   8.50000E+00 sec. 
-   48 117 (117Cd) 9.93414E-01    0    3.08439E-01  0.31048
-                                 2    6.84975E-01  0.68952   1.21000E+04 sec. 
-   48 116 (116Cd) 1.18434E-01    0    1.18434E-01  1.00000
+   50 121 (121Sn) 9.15764E-01    0    3.35489E-01  0.36635
+                                 1    5.80274E-01  0.63365   1.38500E+09 sec. 
+   50 120 (120Sn) 2.66268E+02    0    2.66268E+02  1.00000
+   49 120 (120In) 1.05870E+01    0    3.39185E+00  0.32038
+                                 1    4.92194E+00  0.46490   4.62000E+01 sec. 
+                                 2    2.27322E+00  0.21472   4.73000E+01 sec. 
+   50 119 (119Sn) 1.57331E+03    0    5.41059E+02  0.34390
+                                 2    1.03225E+03  0.65610   2.53200E+07 sec. 
+   49 119 (119In) 3.48985E+00    0    2.56659E+00  0.73544
+                                 1    9.23262E-01  0.26456   1.08000E+03 sec. 
+   50 118 (118Sn) 7.35801E+01    0    7.35801E+01  1.00000
+   49 118 (118In) 4.32295E-02    0    2.91890E-02  0.67521
+                                 1    1.08018E-02  0.24987   2.67000E+02 sec. 
+                                 3    3.23871E-03  0.07492   8.50000E+00 sec. 
+   48 117 (117Cd) 9.92282E-01    0    3.08198E-01  0.31060
+                                 2    6.84083E-01  0.68940   1.21000E+04 sec. 
+   48 116 (116Cd) 1.17768E-01    0    1.17768E-01  1.00000
 
    b. Per mass
 
    A  cross section
 
-  121 9.24883E-01
-  120 2.59565E+02
-  119 1.59330E+03
-  118 7.43873E+01
-  117 9.93414E-01
-  116 1.18434E-01
+  121 9.15764E-01
+  120 2.76855E+02
+  119 1.57680E+03
+  118 7.36233E+01
+  117 9.92282E-01
+  116 1.17768E-01
 
- Total residual production cross section:  1929.2935791
- Non-elastic cross section              :  1930.5300293
+ Total residual production cross section: 1.92931E+03
+ Non-elastic cross section              : 1.93053E+03
 
  ########## RESULTS FOR E=  19.00000 ##########
 
@@ -2678,33 +2675,33 @@
  Total           = 4.20868E+03
    Shape elastic   = 2.28813E+03
    Reaction        = 1.92055E+03
-     Compound elastic= 7.72443E-07
+     Compound elastic= 7.65497E-07
      Non-elastic     = 1.92055E+03
-       Direct          = 5.89091E+01
-       Pre-equilibrium = 5.42262E+02
-       Giant resonance = 2.71592E+01
-       Compound non-el = 1.29222E+03
+       Direct          = 5.95578E+01
+       Pre-equilibrium = 5.36973E+02
+       Giant resonance = 4.48344E+01
+       Compound non-el = 1.27918E+03
      Total elastic   = 2.28813E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.44568E+00
- neutron = 1.89594E+03
- proton  = 1.71922E+01
- deuteron= 2.13250E+00
- triton  = 1.31962E-01
- helium-3= 1.36479E-09
- alpha   = 1.71014E+00
+ gamma   = 3.41149E+00
+ neutron = 1.89561E+03
+ proton  = 1.70925E+01
+ deuteron= 2.59272E+00
+ triton  = 1.35971E-01
+ helium-3= 1.35150E-09
+ alpha   = 1.70723E+00
 
  3. Total particle production cross sections
 
- gamma   = 3.37338E+03    Multiplicity= 1.75647E+00
- neutron = 3.74229E+03    Multiplicity= 1.94855E+00
- proton  = 1.72174E+01    Multiplicity= 8.96483E-03
- deuteron= 2.13250E+00    Multiplicity= 1.11036E-03
- triton  = 1.31962E-01    Multiplicity= 6.87106E-05
- helium-3= 1.36479E-09    Multiplicity= 7.10623E-13
- alpha   = 1.71198E+00    Multiplicity= 8.91400E-04
+ gamma   = 3.36021E+03    Multiplicity= 1.74961E+00
+ neutron = 3.72247E+03    Multiplicity= 1.93823E+00
+ proton  = 1.71180E+01    Multiplicity= 8.91306E-03
+ deuteron= 2.59272E+00    Multiplicity= 1.34999E-03
+ triton  = 1.35971E-01    Multiplicity= 7.07978E-05
+ helium-3= 1.35150E-09    Multiplicity= 7.03704E-13
+ alpha   = 1.70905E+00    Multiplicity= 8.89877E-04
 
  4. Residual production cross sections
 
@@ -2713,37 +2710,37 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 7.50154E-01    0    2.76232E-01  0.36823
-                                 1    4.73923E-01  0.63177   1.38500E+09 sec. 
-   50 120 (120Sn) 2.34869E+02    0    2.34869E+02  1.00000
-   49 120 (120In) 1.31861E+01    0    4.03751E+00  0.30619
-                                 1    6.15993E+00  0.46715   4.62000E+01 sec. 
-                                 2    2.98866E+00  0.22665   4.73000E+01 sec. 
-   50 119 (119Sn) 1.48567E+03    0    4.62693E+02  0.31144
-                                 2    1.02298E+03  0.68856   2.53200E+07 sec. 
-   49 119 (119In) 6.16033E+00    0    4.50697E+00  0.73161
-                                 1    1.65336E+00  0.26839   1.08000E+03 sec. 
-   50 118 (118Sn) 1.76661E+02    0    1.76661E+02  1.00000
-   49 118 (118In) 1.31962E-01    0    7.24959E-02  0.54937
-                                 1    4.58371E-02  0.34735   2.67000E+02 sec. 
-                                 3    1.36292E-02  0.10328   8.50000E+00 sec. 
-   48 117 (117Cd) 1.38238E+00    0    3.84330E-01  0.27802
-                                 2    9.98054E-01  0.72198   1.21000E+04 sec. 
-   48 116 (116Cd) 3.28968E-01    0    3.28968E-01  1.00000
+   50 121 (121Sn) 7.42942E-01    0    2.73575E-01  0.36823
+                                 1    4.69367E-01  0.63177   1.38500E+09 sec. 
+   50 120 (120Sn) 2.52085E+02    0    2.52085E+02  1.00000
+   49 120 (120In) 1.31438E+01    0    3.95488E+00  0.30089
+                                 1    6.13259E+00  0.46658   4.62000E+01 sec. 
+                                 2    3.05630E+00  0.23253   4.73000E+01 sec. 
+   50 119 (119Sn) 1.46996E+03    0    4.57788E+02  0.31143
+                                 2    1.01218E+03  0.68857   2.53200E+07 sec. 
+   49 119 (119In) 6.56356E+00    0    4.91141E+00  0.74828
+                                 1    1.65215E+00  0.25172   1.08000E+03 sec. 
+   50 118 (118Sn) 1.74812E+02    0    1.74812E+02  1.00000
+   49 118 (118In) 1.35971E-01    0    7.73630E-02  0.56897
+                                 1    4.38921E-02  0.32280   2.67000E+02 sec. 
+                                 3    1.47158E-02  0.10823   8.50000E+00 sec. 
+   48 117 (117Cd) 1.38111E+00    0    3.84120E-01  0.27812
+                                 2    9.96993E-01  0.72188   1.21000E+04 sec. 
+   48 116 (116Cd) 3.27326E-01    0    3.27326E-01  1.00000
 
    b. Per mass
 
    A  cross section
 
-  121 7.50154E-01
-  120 2.48055E+02
-  119 1.49183E+03
-  118 1.76793E+02
-  117 1.38238E+00
-  116 3.28968E-01
+  121 7.42942E-01
+  120 2.65229E+02
+  119 1.47653E+03
+  118 1.74948E+02
+  117 1.38111E+00
+  116 3.27326E-01
 
- Total residual production cross section:  1919.1396484
- Non-elastic cross section              :  1920.5500488
+ Total residual production cross section: 1.91915E+03
+ Non-elastic cross section              : 1.92055E+03
 
  ########## RESULTS FOR E=  20.00000 ##########
 
@@ -2764,33 +2761,33 @@
  Total           = 4.09262E+03
    Shape elastic   = 2.18081E+03
    Reaction        = 1.91181E+03
-     Compound elastic= 3.75979E-07
+     Compound elastic= 3.73137E-07
      Non-elastic     = 1.91181E+03
-       Direct          = 5.80672E+01
-       Pre-equilibrium = 5.84448E+02
-       Giant resonance = 2.68825E+01
-       Compound non-el = 1.24241E+03
+       Direct          = 5.88355E+01
+       Pre-equilibrium = 5.78895E+02
+       Giant resonance = 4.41332E+01
+       Compound non-el = 1.22995E+03
      Total elastic   = 2.18081E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 3.40448E+00
- neutron = 1.87956E+03
- proton  = 2.25219E+01
- deuteron= 3.53160E+00
- triton  = 3.37527E-01
- helium-3= 2.18661E-08
- alpha   = 2.45353E+00
+ gamma   = 3.37118E+00
+ neutron = 1.87916E+03
+ proton  = 2.23598E+01
+ deuteron= 4.12809E+00
+ triton  = 3.43854E-01
+ helium-3= 2.16692E-08
+ alpha   = 2.44915E+00
 
  3. Total particle production cross sections
 
- gamma   = 3.24725E+03    Multiplicity= 1.69852E+00
- neutron = 3.88231E+03    Multiplicity= 2.03070E+00
- proton  = 2.25771E+01    Multiplicity= 1.18093E-02
- deuteron= 3.53160E+00    Multiplicity= 1.84726E-03
- triton  = 3.37527E-01    Multiplicity= 1.76549E-04
- helium-3= 2.18661E-08    Multiplicity= 1.14374E-11
- alpha   = 2.45701E+00    Multiplicity= 1.28517E-03
+ gamma   = 3.23529E+03    Multiplicity= 1.69227E+00
+ neutron = 3.86094E+03    Multiplicity= 2.01952E+00
+ proton  = 2.24159E+01    Multiplicity= 1.17250E-02
+ deuteron= 4.12809E+00    Multiplicity= 2.15926E-03
+ triton  = 3.43854E-01    Multiplicity= 1.79858E-04
+ helium-3= 2.16692E-08    Multiplicity= 1.13344E-11
+ alpha   = 2.45260E+00    Multiplicity= 1.28287E-03
 
  4. Residual production cross sections
 
@@ -2799,37 +2796,37 @@
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   50 121 (121Sn) 6.36315E-01    0    2.35031E-01  0.36936
-                                 1    4.01284E-01  0.63064   1.38500E+09 sec. 
-   50 120 (120Sn) 2.27120E+02    0    2.27120E+02  1.00000
-   49 120 (120In) 1.56536E+01    0    4.57841E+00  0.29248
-                                 1    7.33601E+00  0.46865   4.62000E+01 sec. 
-                                 2    3.73920E+00  0.23887   4.73000E+01 sec. 
-   50 119 (119Sn) 1.31524E+03    0    3.75026E+02  0.28514
-                                 2    9.40216E+02  0.71486   2.53200E+07 sec. 
-   49 119 (119In) 1.04512E+01    0    7.82505E+00  0.74873
-                                 1    2.62611E+00  0.25127   1.08000E+03 sec. 
-   50 118 (118Sn) 3.38295E+02    0    3.38295E+02  1.00000
-   49 118 (118In) 3.37527E-01    0    1.74172E-01  0.51602
-                                 1    1.23266E-01  0.36520   2.67000E+02 sec. 
-                                 3    4.00896E-02  0.11877   8.50000E+00 sec. 
-   48 117 (117Cd) 1.72773E+00    0    4.31758E-01  0.24990
-                                 2    1.29598E+00  0.75010   1.21000E+04 sec. 
-   48 116 (116Cd) 7.28519E-01    0    7.28519E-01  1.00000
+   50 121 (121Sn) 6.30322E-01    0    2.32817E-01  0.36936
+                                 1    3.97506E-01  0.63064   1.38500E+09 sec. 
+   50 120 (120Sn) 2.44058E+02    0    2.44058E+02  1.00000
+   49 120 (120In) 1.55768E+01    0    4.48232E+00  0.28776
+                                 1    7.29785E+00  0.46851   4.62000E+01 sec. 
+                                 2    3.79659E+00  0.24373   4.73000E+01 sec. 
+   50 119 (119Sn) 1.30138E+03    0    3.71048E+02  0.28512
+                                 2    9.30337E+02  0.71488   2.53200E+07 sec. 
+   49 119 (119In) 1.09635E+01    0    8.33417E+00  0.76018
+                                 1    2.62930E+00  0.23982   1.08000E+03 sec. 
+   50 118 (118Sn) 3.34799E+02    0    3.34799E+02  1.00000
+   49 118 (118In) 3.43854E-01    0    1.78521E-01  0.51918
+                                 1    1.22287E-01  0.35564   2.67000E+02 sec. 
+                                 3    4.30466E-02  0.12519   8.50000E+00 sec. 
+   48 117 (117Cd) 1.72655E+00    0    4.31608E-01  0.24998
+                                 2    1.29494E+00  0.75002   1.21000E+04 sec. 
+   48 116 (116Cd) 7.25303E-01    0    7.25303E-01  1.00000
 
    b. Per mass
 
    A  cross section
 
-  121 6.36315E-01
-  120 2.42774E+02
-  119 1.32569E+03
-  118 3.38632E+02
-  117 1.72773E+00
-  116 7.28519E-01
+  121 6.30322E-01
+  120 2.59635E+02
+  119 1.31235E+03
+  118 3.35143E+02
+  117 1.72655E+00
+  116 7.25303E-01
 
- Total residual production cross section:  1910.1909180
- Non-elastic cross section              :  1911.8100586
+ Total residual production cross section: 1.91021E+03
+ Non-elastic cross section              : 1.91181E+03
 
  ########## EXCITATION FUNCTIONS ###########
 
@@ -2881,6 +2878,6 @@ file: rp048117.L00
 file: rp048117.L02
 file: rp048116.tot
 
- Execution time:  0 hours  0 minutes  2.50 seconds 
+ Execution time:  0 hours  0 minutes  4.63 seconds 
 
  The TALYS team congratulates you with this successful calculation.

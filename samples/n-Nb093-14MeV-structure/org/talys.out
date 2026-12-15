@@ -1,12 +1,12 @@
 
-    TALYS-2.26 (Version: November 18, 2026)
+    TALYS-2.26 (Version: December 8, 2026)
 
  Copyright (C) 2026  A.J. Koning, S. Hilaire and S. Goriely
 
  Dimensions - Cross sections: mb, Energies: MeV, Angles: degrees
 
  User: Arjan Koning
- Date: 2026-11-29
+ Date: 2026-12-15
 
  ########## USER INPUT ##########
 
@@ -179,6 +179,7 @@
  globalwtable        y flagglobalwtable flag for global average wtable value instead of 1.
  strengthjp          n   flagstrengthjp flag for J,P-dependent photon strength function
  gnorm               n     flaggnorm    flag to normalize PSF to average radiative width
+ egaf                 0     egafmodel    EGAF thermal capture model
  #
  # Pre-equilibrium
  #
@@ -310,11 +311,11 @@
 
  Q(n,g):  7.22754
  Q(n,n):  0.00000
- Q(n,p):  0.69161
- Q(n,d): -3.81839
- Q(n,t): -6.19563
- Q(n,h): -7.72093
- Q(n,a):  4.93077
+ Q(n,p):  0.69163
+ Q(n,d): -3.81837
+ Q(n,t): -6.19560
+ Q(n,h): -7.72077
+ Q(n,a):  4.93068
 
  Level densities for Z= 41 N= 52 (Nb93) 
 
@@ -373,33 +374,33 @@ file: cross_g.tot
  Total           = 3.98195E+03
    Shape elastic   = 2.21132E+03
    Reaction        = 1.77063E+03
-     Compound elastic= 5.51310E-04
+     Compound elastic= 5.51111E-04
      Non-elastic     = 1.77063E+03
-       Direct          = 3.67180E+01
-       Pre-equilibrium = 4.12336E+02
-       Giant resonance = 4.55037E+01
-       Compound non-el = 1.27607E+03
+       Direct          = 3.69771E+01
+       Pre-equilibrium = 4.12197E+02
+       Giant resonance = 4.58444E+01
+       Compound non-el = 1.27561E+03
      Total elastic   = 2.21132E+03
 
  2. Binary non-elastic cross sections (non-exclusive)
 
- gamma   = 2.25868E+00
- neutron = 1.69666E+03
- proton  = 3.82162E+01
- deuteron= 5.17515E+00
- triton  = 1.74070E-01
- helium-3= 6.73111E-10
- alpha   = 2.81417E+01
+ gamma   = 2.25787E+00
+ neutron = 1.69668E+03
+ proton  = 3.82030E+01
+ deuteron= 5.17391E+00
+ triton  = 1.74069E-01
+ helium-3= 6.73353E-10
+ alpha   = 2.81400E+01
 
  3. Total particle production cross sections
 
- gamma   = 1.87313E+03    Multiplicity= 1.05789E+00
- neutron = 3.10935E+03    Multiplicity= 1.75607E+00
- proton  = 4.09033E+01    Multiplicity= 2.31010E-02
- deuteron= 5.17515E+00    Multiplicity= 2.92277E-03
- triton  = 1.74070E-01    Multiplicity= 9.83096E-05
- helium-3= 6.73111E-10    Multiplicity= 3.80153E-13
- alpha   = 2.86468E+01    Multiplicity= 1.61789E-02
+ gamma   = 1.87305E+03    Multiplicity= 1.05784E+00
+ neutron = 3.10891E+03    Multiplicity= 1.75582E+00
+ proton  = 4.08894E+01    Multiplicity= 2.30931E-02
+ deuteron= 5.17391E+00    Multiplicity= 2.92207E-03
+ triton  = 1.74069E-01    Multiplicity= 9.83089E-05
+ helium-3= 6.73353E-10    Multiplicity= 3.80290E-13
+ alpha   = 2.86449E+01    Multiplicity= 1.61778E-02
 
  4. Residual production cross sections
 
@@ -408,34 +409,34 @@ file: cross_g.tot
    Z   A  nuclide    total     level   isomeric    isomeric    lifetime
                  cross section       cross section  ratio
 
-   41  94 ( 94Nb) 1.27935E+00    0    5.83174E-01  0.45584
-                                 1    6.96177E-01  0.54416   3.75800E+02 sec. 
-   41  93 ( 93Nb) 2.92037E+02    0    2.51252E+02  0.86034
-                                 1    4.07854E+01  0.13966   5.08700E+08 sec. 
-   40  93 ( 93Zr) 3.05172E+01    0    3.05172E+01  1.00000
-   41  92 ( 92Nb) 1.40185E+03    0    8.34350E+02  0.59518
-                                 1    5.67500E+02  0.40482   8.77000E+05 sec. 
-   40  92 ( 92Zr) 1.55623E+01    0    1.55623E+01  1.00000
-   40  91 ( 91Zr) 1.74073E-01    0    1.74073E-01  1.00000
-   39  90 ( 90Y ) 2.59822E+01    0    1.15787E+01  0.44564
-                                 2    1.44035E+01  0.55436   1.14800E+04 sec. 
-   39  89 ( 89Y ) 2.66130E+00    0    1.24357E+00  0.46728
-                                 1    1.41774E+00  0.53272   1.56600E+01 sec. 
+   41  94 ( 94Nb) 1.27890E+00    0    5.82967E-01  0.45584
+                                 1    6.95930E-01  0.54416   3.75800E+02 sec. 
+   41  93 ( 93Nb) 2.92507E+02    0    2.51471E+02  0.85971
+                                 1    4.10368E+01  0.14029   5.08700E+08 sec. 
+   40  93 ( 93Zr) 3.05065E+01    0    3.05065E+01  1.00000
+   41  92 ( 92Nb) 1.40140E+03    0    8.34077E+02  0.59518
+                                 1    5.67321E+02  0.40482   8.77000E+05 sec. 
+   40  92 ( 92Zr) 1.55578E+01    0    1.55578E+01  1.00000
+   40  91 ( 91Zr) 1.74072E-01    0    1.74072E-01  1.00000
+   39  90 ( 90Y ) 2.59810E+01    0    1.15782E+01  0.44564
+                                 2    1.44028E+01  0.55436   1.14800E+04 sec. 
+   39  89 ( 89Y ) 2.66064E+00    0    1.24329E+00  0.46729
+                                 1    1.41735E+00  0.53271   1.56600E+01 sec. 
 
    b. Per mass
 
    A  cross section
 
-   94 1.27935E+00
-   93 3.22554E+02
-   92 1.41741E+03
-   91 1.74073E-01
-   90 2.59822E+01
-   89 2.66130E+00
+   94 1.27890E+00
+   93 3.23014E+02
+   92 1.41696E+03
+   91 1.74072E-01
+   90 2.59810E+01
+   89 2.66064E+00
 
- Total residual production cross section:  1770.0632324
- Non-elastic cross section              :  1770.6293945
+ Total residual production cross section: 1.77006E+03
+ Non-elastic cross section              : 1.77063E+03
 
- Execution time:  0 hours  0 minutes  0.52 seconds 
+ Execution time:  0 hours  0 minutes  0.86 seconds 
 
  The TALYS team congratulates you with this successful calculation.
