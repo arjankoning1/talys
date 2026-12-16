@@ -200,6 +200,7 @@ subroutine levelmaker
     do 
       read(11, '(2(5x, i5))', iostat = istat) ia, nlevR
       if (istat ==-1) exit
+      if (istat > 0) write(*,'("Error reading level for ", a)') trim(levfile)
       if (nlevR <= 0) cycle
       in = ia - iz
       levelR = 0
@@ -216,10 +217,12 @@ subroutine levelmaker
       EbandR = '   '
       stringR = '                  '
       do i = 1, nlevR
-        read(11, '(i3, 2x, f9.6, 1x, f5.1, i3, 1x, e10.2, i3, 1x, a1, a3, 3x, a18)') &
+        read(11, '(i3, 2x, f9.6, 1x, f5.1, i3, 1x, e10.2, i3, 1x, a1, a3, 3x, a18)', iostat = istat) &
           levelR(i), edisR(i), jdisR(i), pdisR(i), tauR(i), nbranchR(i), identR(i), EbandR(i), stringR(i)
+        if (istat > 0) write(*,'("Error reading level for ", a, i4)') trim(levfile), levelR(i)
         do j = 1, nbranchR(i)
-          read(11, '(39x, i4, 22x, 2e11.3)') lb, bp, cv
+          read(11, '(39x, i4, 22x, 2e11.3)', iostat = istat) lb, bp, cv
+          if (istat > 0) write(*,'("Error reading BR for ", a, i4)') trim(levfile), lb
           if (j <= numlev2) then
             branchlevelR(i, j) = abs(lb)
             branchpR(i, j) = bp
@@ -554,8 +557,8 @@ subroutine levelmaker
 ! 3. Create merged level database
 !
     do in = nbeg, nend
-!     Preserve at most the first 101 experimental records in the final file.
-      NL = min(nlev(1, in), nlevmin)
+!     Preserve all experimental records in the final file.
+      NL = nlev(1, in)
       nlev(3, in) = NL
       do i = 0, NL
         edis(3, in, i) = edis(1, in, i)

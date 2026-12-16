@@ -32,6 +32,7 @@ subroutine npxsmaker
       proj = 'N'
       pname = 'neutrons'
     else
+      proj = 'P'
       pname = 'protons '
     endif
     ENHfile = trim(path)//'data/breakup/ENHratio'//proj//'.dat'
