@@ -84,6 +84,10 @@ subroutine compprepare(Zcomp, Ncomp, J2, parity)
 ! *** Declaration of local data
 !
   implicit none
+  real(sgl), parameter :: tthresh_lo(5) = (/ 1.e-30**(1./1.), 1.e-30**(1./2.), &
+ &  1.e-30**(1./3.), 1.e-30**(1./4.), 1.e-30**(1./5.) /)
+  real(sgl), parameter :: tthresh_hi(5) = (/ 1.e30**(1./1.), 1.e30**(1./2.), &
+ &  1.e30**(1./3.), 1.e30**(1./4.), 1.e30**(1./5.) /)
   integer   :: i           ! counter
   integer   :: ihill       ! counter for Hill-Wheeler magnitude
   integer   :: Ir          ! residual spin
@@ -200,7 +204,7 @@ subroutine compprepare(Zcomp, Ncomp, J2, parity)
           transjl(0, tnum) = 1.
           do i = 1, wpower
             transjl(i, tnum) = 0.
-            if (Tinc > 1.e-30 **(1. / i)) transjl(i, tnum) = Tinc **i
+            if (Tinc > tthresh_lo(i)) transjl(i, tnum) = Tinc **i
           enddo
         else
           if ( .not. flagcompang) feed = feed + Tinc
@@ -359,7 +363,7 @@ subroutine compprepare(Zcomp, Ncomp, J2, parity)
                     transjl(0, tnum) = rho
                     do i = 1, wpower
                       transjl(i, tnum) = 0.
-                      if (Tout > 1.e-30 **(1. / i)) transjl(i, tnum) = rho * (Tout **i)
+                      if (Tout > tthresh_lo(i)) transjl(i, tnum) = rho * (Tout **i)
                     enddo
                   endif
                 endif
@@ -404,7 +408,7 @@ subroutine compprepare(Zcomp, Ncomp, J2, parity)
         transjl(0, tnum) = max(rhofisA(J, parity, ihill), 1.d0)
         do i = 1, wpower
           transjl(i, tnum) = 0.
-          if (tfishill > 1.e-30 **(1. / i)) transjl(i, tnum) = transjl(0, tnum) * (tfishill **i) / (transjl(0, tnum) **i)
+          if (tfishill > tthresh_lo(i)) transjl(i, tnum) = transjl(0, tnum) * (tfishill **i) / (transjl(0, tnum) **i)
         enddo
       enddo
     endif
@@ -414,7 +418,7 @@ subroutine compprepare(Zcomp, Ncomp, J2, parity)
     transjl(0, tnum + 1) = 1.
     do i = 1, wpower
       transjl(i, tnum + 1) = 0.
-      if (gamwidth > 1.e-30 **(1. / i) .and. gamwidth < 1.e30 **(1. / i)) transjl(i, tnum + 1) = gamwidth **i
+      if (gamwidth > tthresh_lo(i) .and. gamwidth < tthresh_hi(i)) transjl(i, tnum + 1) = gamwidth **i
     enddo
   endif
   return
