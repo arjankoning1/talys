@@ -101,7 +101,7 @@ subroutine input_gammapar
   upbend = 0.
   fiso = -1.
   fisom = -1.
-  fisominit = 1.
+  fisominit = -1.
   gamadjust = .false.
   gamgam = 0.
   gamgamadjust = 1.
