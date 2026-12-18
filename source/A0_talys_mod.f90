@@ -1669,6 +1669,7 @@ module A0_talys_mod
   real(sgl), dimension(0:numpar, 0:numlev2)  :: xspreeqdisc    ! preequilibrium cross section for discrete state
   real(sgl)                                  :: xspreeqdiscsum !  total preequilibrium cross section for discrete states
   real(sgl), dimension(0:numpar)             :: xspreeqdisctot ! preequilibrium cross section summed over discrete state
+  logical,   dimension(0:numpar)             :: flagpreeqbound ! flag to indicate boundary bin nendisc was scaled in preeqcorrect
 !
 ! preeqtotal
 !
