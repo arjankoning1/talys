@@ -131,6 +131,7 @@ subroutine preeq
 ! Direct contributions are subtracted from the pre-equilibrium cross sections and pre-equilibrium cross sections are collapsed onto
 ! discrete states.
 !
+  flagpreeqbound = .false.
   if (k0 > 0) call preeqcorrect
 !
 ! The total pre-equilibrium cross sections are assembled.
