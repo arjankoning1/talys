@@ -96,7 +96,7 @@ subroutine preeqtotal
     if (parskip(type)) cycle
     NL = Nlast(parZ(type), parN(type), 0)
     Elast = eoutdis(type, NL)
-    if (Elast > 0.) then
+    if (Elast > 0. .and. .not. flagpreeqbound(type)) then
       frac = Etop(nendisc(type)) - Elast
     else
       frac = 0.
