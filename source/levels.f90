@@ -85,6 +85,7 @@ subroutine levels(Zix, Nix)
   integer           :: istat             ! logical for file access
   integer           :: j                 ! counter
   integer           :: k                 ! counter
+  integer           :: m                 ! number of earlier branches to the same final level
   integer           :: klev(numlev)      ! level number
   integer           :: Lis               ! isomer number
   integer           :: N                 ! neutron number of residual nucleus
@@ -173,9 +174,22 @@ subroutine levels(Zix, Nix)
 ! Branching ratio from input
 !
         if (nbranch(Zix, Nix, i) > 0) then
+!
+! The branching ratios are already set: given in the input, or by an earlier call of
+! this routine, which removed the zero branching ratios. The position of a branch
+! in the level file then does not match its index, so we match by final level.
+! A level can have several branches to the same final level: take them in order.
+!
           do j = 1, nbranch(Zix, Nix, i)
-            conv(Zix, Nix, i, j) = con(j)
-            bassign(Zix, Nix, i, j) = bas(j)
+            m = count(branchlevel(Zix, Nix, i, 1:j - 1) == branchlevel(Zix, Nix, i, j))
+            do ii = 1, nb
+              if (klev(ii) /= branchlevel(Zix, Nix, i, j)) cycle
+              conv(Zix, Nix, i, j) = con(ii)
+              bassign(Zix, Nix, i, j) = bas(ii)
+              if (br(ii) == 0.) cycle
+              if (m == 0) exit
+              m = m - 1
+            enddo
           enddo
         else
 !
