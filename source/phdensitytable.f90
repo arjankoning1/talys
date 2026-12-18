@@ -69,7 +69,7 @@ subroutine phdensitytable(Zix, Nix)
 !
   Z = ZZ(Zix, Nix, 0)
   A = AA(Zix, Nix, 0)
-  denchar = trim(nuc(Z))//'.ld'
+  denchar = trim(nuc(Z))//'.ph'
   denfile = trim(path)//'density/ph/'//denchar
 !
 ! Check existence of file and read data from the tables.
@@ -95,7 +95,7 @@ subroutine phdensitytable(Zix, Nix)
       read(2, '(///)')
       do nex = 1, nenphdens
         read(2, '(7x, 86(e9.2))', iostat = istat) (phden2(nex, i), i = 1, Nphconf2), (phden(nex, i), i = 1, Nphconf1)
-        if (istat /= 0) call read_error(denfile, istat, ival = nex, xval = real(phden2(nex, i)))
+        if (istat /= 0) call read_error(denfile, istat, ival = nex)
       enddo
       read(2, '()')
       if (flag2comp) then
