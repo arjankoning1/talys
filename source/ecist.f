@@ -3425,8 +3425,8 @@ c relativistic c.-m. energy ecm=sqrt((m1+m2)**2+2*m2*elab))-m1-m2.      lecl-123
 c 6 wv(3,1)=cm*(dsqrt((wv(1,1)+wv(2,1))**2+2.d0*wv(2,1)*e/cm)-wv(1,1)-  lecl-124
 c    1wv(2,1))                                                          lecl-125
 c cancellation-free form of the same expression (exact at low e)
-    6 wv(3,1)=2.d0*wv(2,1)*e/(dsqrt((wv(1,1)+wv(2,1))**2+2.d0*          lecl-124
-     1wv(2,1)*e/cm)+wv(1,1)+wv(2,1))                                    lecl-125
+    6 wv(3,1)=2.d0*wv(2,1)*e/(dsqrt((wv(1,1)+wv(2,1))**2+2.d0*          ak000000
+     1wv(2,1)*e/cm)+wv(1,1)+wv(2,1))                                    ak000000
       wv(4,1)=dsqrt(0.125d0*ck*wv(3,1)*(wv(3,1)/cm+2.d0*wv(1,1)+2.d0*wv(lecl-126
      12,1))*(wv(3,1)/cm+2.d0*wv(1,1))*(wv(3,1)/cm+2.d0*wv(2,1)))/(wv(3,1lecl-127
      2)/cm+wv(1,1)+wv(2,1))                                             lecl-128
