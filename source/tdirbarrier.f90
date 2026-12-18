@@ -176,9 +176,9 @@ subroutine tdirbarrier(Zcomp, Ncomp, J2, parity, ibar, ibar2, trfis, rhof, Eex)
         ibar3 = (ibar2 + ibar) / 2
           trfisthree = twkbint(Eeff, ibar3, Zcomp, Ncomp)
         if (twkbphaseint(Eeff, ibar, Zcomp, Ncomp) > 0) then
-          trfisonetwo = rho * trfisone * trfisthree / (1 + (1. - trfisone) * (1. - trfisthree))
+          trfisonetwo = trfisone * trfisthree / (1 + (1. - trfisone) * (1. - trfisthree))
         else
-          trfisonetwo = rho * trfisone * trfisthree
+          trfisonetwo = trfisone * trfisthree
         endif
         if (twkbphaseint(Eeff, ibar3, Zcomp, Ncomp) > 0) then
           trfis = trfis + rho * trfisonetwo * trfistwo / (1 + (1. - trfisonetwo) * (1. - trfistwo))
