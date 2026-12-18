@@ -130,6 +130,7 @@ subroutine preeqcorrect
         Elast = eoutdis(type, NL)
         Rboundary = (Etop(nen) - Elast) / deltaE(nen)
         if (abs(Rboundary) > 1.) Rboundary = 0.
+        if (Rboundary /= 0.) flagpreeqbound(type) = .true.
         if (type /= k0) xs1 = xspreeq(type, nen) * Rboundary * deltaE(nen)
         xspreeq(type, nen) = xspreeq(type, nen) * (1. - Rboundary)
         xspreeqps(type, nen) = xspreeqps(type, nen) * (1. - Rboundary)
