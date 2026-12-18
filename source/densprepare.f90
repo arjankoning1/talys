@@ -147,6 +147,7 @@ subroutine densprepare(Zcomp, Ncomp, idfis)
   real(sgl)         :: tb        ! transmission coefficient
   real(sgl)         :: tc        ! transmission coefficient
   real(sgl)         :: tint      ! help variable
+  real(sgl)         :: p2w1, p2w2, p2w3 ! hoisted Lagrange weights for pol2
   real(sgl)         :: weight    ! weight of discrete level
   real(dbl)         :: density   ! level density
 !
@@ -366,12 +367,15 @@ subroutine densprepare(Zcomp, Ncomp, idfis)
         Ea = egrid(na)
         Eb = egrid(nb)
         Ec = egrid(nc)
+        p2w1 = (Eout - Eb) * (Eout - Ec) / ((Ea - Eb) * (Ea - Ec))
+        p2w2 = (Eout - Ea) * (Eout - Ec) / ((Eb - Ea) * (Eb - Ec))
+        p2w3 = (Eout - Ea) * (Eout - Eb) / ((Ec - Ea) * (Ec - Eb))
         do updown = - 1, 1
           do l = 0, lmax(type, nen)
             ta = Tjl(type, na, updown, l)
             tb = Tjl(type, nb, updown, l)
             tc = Tjl(type, nc, updown, l)
-            call pol2(Ea, Eb, Ec, ta, tb, tc, Eout, tint)
+            tint = p2w1 * ta + p2w2 * tb + p2w3 * tc
             if (tint < transeps) tint = 0.
             Tjlnex(l, updown, type, nexout) = Fnorm(type) * tint
           enddo
@@ -381,7 +385,7 @@ subroutine densprepare(Zcomp, Ncomp, idfis)
             ta = Tl(type, na, l)
             tb = Tl(type, nb, l)
             tc = Tl(type, nc, l)
-            call pol2(Ea, Eb, Ec, ta, tb, tc, Eout, tint)
+            tint = p2w1 * ta + p2w2 * tb + p2w3 * tc
             if (tint < transeps) tint = 0.
             Tlnex(l, type, nexout) = Fnorm(type) * tint
           enddo

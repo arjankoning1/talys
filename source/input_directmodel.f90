@@ -90,6 +90,8 @@ subroutine input_directmodel
   else
     flagecissave = .false.
   endif
+  flageciscache = .false.
+  eciscachedir = '.talys_ecis_cache'
   if (k0 == 1 .or. k0 == 2) then
     flaggiant0 = .true.
   else
@@ -198,6 +200,16 @@ Loop1: do i2 = 2, 40
       if (ch == 'n') flagecissave = .false.
       if (ch == 'y') flagecissave = .true.
       if (ch /= 'y' .and. ch /= 'n') call read_error(line, istat)
+      cycle
+    endif
+    if (key == 'eciscache') then
+      if (ch == 'n') flageciscache = .false.
+      if (ch == 'y') flageciscache = .true.
+      if (ch /= 'y' .and. ch /= 'n') call read_error(line, istat)
+      cycle
+    endif
+    if (key == 'eciscachedir') then
+      eciscachedir = word(2)
       cycle
     endif
     if (key == 'outdirect') then

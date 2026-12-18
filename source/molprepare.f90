@@ -58,7 +58,7 @@ subroutine molprepare(tjl, numtjl, st, npmold, xmo, wmo, tav, vnu, product, numt
 ! Initialisation and average transmission coefficients
 !
   tgamma = 0.
-  do i = 1, numtr
+  do i = 1, min(numtjl + 1, numtr)
     tav(i) = 0.
     vnu(i) = 1.
   enddo

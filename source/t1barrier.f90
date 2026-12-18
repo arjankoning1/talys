@@ -50,6 +50,10 @@ subroutine t1barrier(Zcomp, Ncomp, J2, parity, ibar, trfis, rhof, Eex, iloop)
   integer           :: i           ! level
   integer           :: ibar        ! fission barrier
   integer           :: ihill       ! counter for Hill-Wheeler magnitude
+  integer, save :: c_Z = -1, c_N = -1, c_ibar = -1, c_fmod = -1, c_nb = -1
+  real(sgl), save :: c_Eex = -1., c_bfis = -1., c_wfis = -1.
+  real(dbl), allocatable, save :: c_trfis(:)
+  logical :: c_hit
   integer           :: iloop       ! loop counter
   integer           :: itr         ! counter
   integer           :: J           ! spin of level
@@ -148,9 +152,32 @@ subroutine t1barrier(Zcomp, Ncomp, J2, parity, ibar, trfis, rhof, Eex, iloop)
 ! 2. Continuum
 !
   if (Eex >= fecont(Zcomp, Ncomp, ibar)) then
+    c_hit = (c_Z == Zcomp .and. c_N == Ncomp .and. c_ibar == ibar .and. &
+ &    c_fmod == fismodelx(Zcomp, Ncomp) .and. c_nb == nbintfis(ibar) .and. &
+ &    c_Eex == Eex .and. c_bfis == bfis .and. c_wfis == wfis)
+    if (.not. c_hit) then
+      if (.not. allocated(c_trfis)) then
+        allocate(c_trfis(max(nbintfis(ibar), 1)))
+      else if (size(c_trfis) < nbintfis(ibar)) then
+        deallocate(c_trfis)
+        allocate(c_trfis(nbintfis(ibar)))
+      endif
+      c_Z = Zcomp; c_N = Ncomp; c_ibar = ibar; c_fmod = fismodelx(Zcomp, Ncomp)
+      c_nb = nbintfis(ibar); c_Eex = Eex; c_bfis = bfis; c_wfis = wfis
+      do i = 1, nbintfis(ibar) - 2, 2
+        if (eintfis(i, ibar) > Eex) exit
+        emid = min(eintfis(i + 1, ibar), Eex)
+        Eeff = Eex - emid
+        if (fismodelx(Zcomp, Ncomp) >= 5) then
+          c_trfis(i) = twkbint(Eeff, ibar, Zcomp, Ncomp)
+        else
+          c_trfis(i) = thill(Eeff, bfis, wfis)
+        endif
+      enddo
+    endif
     do i = 1, nbintfis(ibar) - 2, 2
       elow = eintfis(i, ibar)
-      if (elow > Eex) cycle
+      if (elow > Eex) exit
       emid = min(eintfis(i + 1, ibar), Eex)
       eup = min(eintfis(i + 2, ibar), Eex)
       dE1 = emid - elow
@@ -166,12 +193,7 @@ subroutine t1barrier(Zcomp, Ncomp, J2, parity, ibar, trfis, rhof, Eex, iloop)
       else
         rho = rho2 * (dE1 + dE2)
       endif
-      Eeff = Eex - emid
-      if (fismodelx(Zcomp, Ncomp) >= 5) then
-        trfisone = twkbint(Eeff, ibar, Zcomp, Ncomp)
-      else
-        trfisone = thill(Eeff, bfis, wfis)
-      endif
+      trfisone = c_trfis(i)
       rhotr = rho * trfisone
       trfis = trfis + rhotr
       rhof = rhof + rho

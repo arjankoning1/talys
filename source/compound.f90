@@ -377,7 +377,7 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
               if (flagpop) then
                 xspopnucP(Pprime, Nix, Zix) = xspopnucP(Pprime, Nix, Zix) + factor
                 pop(Zix,Nix)%xspopexP(nexout, Pprime) = pop(Zix,Nix)%xspopexP(nexout, Pprime) + factor
-                popdecay(Ir, Pprime, nexout, type) = popdecay(Ir, Pprime, nexout, type) + factor
+                if (flagpop) popdecay(Ir, Pprime, nexout, type) = popdecay(Ir, Pprime, nexout, type) + factor
                 partdecay(Pprime, type) = partdecay(Pprime, type) + factor
                 partdecaytot(type) = partdecaytot(type) + factor
               endif
@@ -420,7 +420,7 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
           Ir = int(jdis(Zcomp, Ncomp, nexout))
           Pprime = parlev(Zcomp, Ncomp, nexout)
           pop(Zcomp,Ncomp)%xspop(Ir, Pprime, nexout) = pop(Zcomp,Ncomp)%xspop(Ir, Pprime, nexout) + leftover
-          popdecay(Ir, Pprime, nexout, 0) = popdecay(Ir, Pprime, nexout, 0) + leftover
+          if (flagpop) popdecay(Ir, Pprime, nexout, 0) = popdecay(Ir, Pprime, nexout, 0) + leftover
           mcontrib(0, nex, nexout) = mcontrib(0, nex, nexout) + leftover
         enddo
       endif

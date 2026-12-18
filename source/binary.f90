@@ -206,7 +206,7 @@ subroutine binary
         if (flagpop) then
           xspopnucP(parity, Nix, Zix) = xspopnucP(parity, Nix, Zix) + term
           pop(Zix,Nix)%xspopexP(nex, parity) = pop(Zix,Nix)%xspopexP(nex, parity) + term
-          popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
+          if (flagpop) popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
           partdecay(parity, type) = partdecay(parity, type) + term
         endif
       endif
@@ -250,7 +250,7 @@ subroutine binary
             if (flagpop) then
               xspopnucP(parity, Nix, Zix) = xspopnucP(parity, Nix, Zix) + term
               pop(Zix,Nix)%xspopexP(nex, parity) = pop(Zix,Nix)%xspopexP(nex, parity) + term
-              popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
+              if (flagpop) popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
               partdecay(parity, type) = partdecay(parity, type) + term
             endif
           enddo
@@ -287,7 +287,7 @@ subroutine binary
           if (flagpop) then
             xspopnucP(parity, Nix, Zix) = xspopnucP(parity, Nix, Zix) + term
             pop(Zix,Nix)%xspopexP(nex, parity) = pop(Zix,Nix)%xspopexP(nex, parity) + term
-            popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
+            if (flagpop) popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
             partdecay(parity, type) = partdecay(parity, type) + term
           endif
         endif
@@ -301,7 +301,7 @@ subroutine binary
             if (flagpop) then
               xspopnucP(parity, Nix, Zix) = xspopnucP(parity, Nix, Zix) + term
               pop(Zix,Nix)%xspopexP(nex, parity) = pop(Zix,Nix)%xspopexP(nex, parity) + term
-              popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
+              if (flagpop) popdecay(J, parity, nex, type) = popdecay(J, parity, nex, type) + term
               partdecay(parity, type) = partdecay(parity, type) + term
             endif
           enddo

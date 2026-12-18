@@ -565,6 +565,8 @@ module A0_talys_mod
   logical                      :: flagdisc     ! flag for output of discrete state cross sections
   logical                      :: flageciscalc ! flag for new ECIS calculation for outgoing channels
   logical                      :: flagecissave ! flag for saving ECIS input and output files
+  logical                      :: flageciscache ! flag for content-addressed ECIS/CC caching (default .false.)
+  character(len=132)           :: eciscachedir  ! directory for optional ECIS/CC cache
   logical                      :: flaggiant0   ! flag for collective contribution from giant resonances
   logical                      :: flaginccalc  ! flag for new ECIS calculation for incident channel
   logical                      :: flaglegendre ! flag for output of Legendre coefficients
