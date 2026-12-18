@@ -68,7 +68,7 @@ subroutine cascade(Zcomp, Ncomp, nex)
     if (egaf_applied .and. egafmodel >= 3 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) &
  &    intens = xsJP * egaf_branch_ratio(Zcomp, Ncomp, nex, i)
     pop(Zcomp,Ncomp)%xspop(Jres, Pres, k) = pop(Zcomp,Ncomp)%xspop(Jres, Pres, k) + intens
-    popdecay(Jres, Pres, k, 0) = popdecay(Jres, Pres, k, 0) + intens
+    if (flagpop) popdecay(Jres, Pres, k, 0) = popdecay(Jres, Pres, k, 0) + intens
     pop(Zcomp,Ncomp)%xspopex(k) = pop(Zcomp,Ncomp)%xspopex(k) + intens
     pop(Zcomp,Ncomp)%xspopex(nex) = pop(Zcomp,Ncomp)%xspopex(nex) - intens
     xspartial(0, nex) = xspartial(0, nex) + intens

@@ -280,7 +280,7 @@ subroutine multipreeq(Zcomp, Ncomp, nex)
           do J = 0, maxJ(nexout, Nix, Zix)
             Jterm = 0.5 * (2 * J + 1) * RnJ(2, J) / RnJsum(2) * term(type, nexout)
             pop(Zix,Nix)%xspop(J, parity, nexout) = pop(Zix,Nix)%xspop(J, parity, nexout) + Jterm
-            popdecay(J, parity, nexout, type) = popdecay(J, parity, nexout, type) + Jterm
+            if (flagpop) popdecay(J, parity, nexout, type) = popdecay(J, parity, nexout, type) + Jterm
           enddo
         enddo
       enddo

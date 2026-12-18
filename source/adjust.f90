@@ -55,6 +55,7 @@ subroutine adjust(E, key, Zix, Nix, type, ibar, factor)
 ! ************************* OMP Wv function ****************************
 !
   factor = 1.
+  if (Nadjust == 0) return
   Eadj(0) = 0.
   Dadj(0) = 1.
   intpar = ibar

@@ -47,20 +47,17 @@ subroutine moldauer(numtjl, na, nb, st, npmold, xmo, tav, vnu, product, res, num
 !
 ! Loop over integration points
 !
-  do im = 1, npmold
-    x = xmo(im)
-!
-! Final result
-!
-    if (nb == numtjl + 1) then
-!
-! Special case for capture
-!
+  if (nb == numtjl + 1) then
+    do im = 1, npmold
+      x = xmo(im)
       res = res + product(im) / (1. + x * factora)
-    else
+    enddo
+  else
+    do im = 1, npmold
+      x = xmo(im)
       res = res + product(im) * factor / ((1. + x * factora) * (1. + x * factorb))
-    endif
-  enddo
+    enddo
+  endif
   return
 end subroutine moldauer
 ! Copyright A.J. Koning 2021

@@ -671,7 +671,7 @@ Loop1:  do type = 1, 6
 ! tfissionout: subroutine for output of fission transmission coefficients
 !
               if (pop(Zcomp,Ncomp)%xspop(J, parity, nex) < cutgoodJP) cycle
-              popdecay = 0.
+              if (flagpop) popdecay = 0.
               partdecay = 0.
               partdecaytot = 0.
               xsp = pop(Zcomp,Ncomp)%xspop(J, parity, nex)

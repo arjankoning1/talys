@@ -1,4 +1,4 @@
-      subroutine ecist(ecisinp,ecisout,eciscs,ecisin,ecistr,            ak000000
+      subroutine ecist_raw(ecisinp,ecisout,eciscs,ecisin,ecistr,        ak000000
      +  ecisang,ecisleg,ecispot)                                        ak000000
 c 19/04/07                                                      ecis06  ecis-000
 c                                                                       ecis-001
