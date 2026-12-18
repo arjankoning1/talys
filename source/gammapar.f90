@@ -181,7 +181,7 @@ subroutine gammapar(Zix, Nix)
 !
   do irad = 0, 1
     do l = 1, gammax
-      if (egr(Zix, Nix, irad, l, 2) /= 0..and. sgr(Zix, Nix, irad, l, 2) /= 0..and. egr(Zix, Nix, irad, l, 2) /= 0.) &
+      if (egr(Zix, Nix, irad, l, 2) /= 0..and. sgr(Zix, Nix, irad, l, 2) /= 0..and. ggr(Zix, Nix, irad, l, 2) /= 0.) &
  &      ngr(Zix, Nix, irad, l) = 2
     enddo
   enddo
