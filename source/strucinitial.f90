@@ -14,8 +14,6 @@ subroutine strucinitial
 !
 ! Variables for levels
 !   bassign        ! flag for assignment of branching ratio
-!   branchlevel    ! level to which branching takes place
-!   branchratio    ! gamma-ray branching ratio to level
 !   conv           ! conversion coefficient
 !   edis           ! energy of level
 !   ENSDF          ! string from original ENSDF discrete level file
@@ -302,8 +300,6 @@ subroutine strucinitial
   Etop = 0.
   Nrescue = 0
   bassign = ' '
-  branchlevel = 0
-  branchratio = 0.
   conv = 0.
   eassign = ' '
   jassign = ' '
@@ -317,7 +313,6 @@ subroutine strucinitial
   tauripl = 0.
   ENSDF = ' '
   Lisomer = 0
-  nbranch = 0
   Nisomer = 0
   nlevmax2 = 0
   branchdone = 0
