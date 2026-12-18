@@ -497,9 +497,9 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
     upbende = upbendadjust(Zcomp, Ncomp, irad, l, 2) * upbend(Zcomp, Ncomp, irad, l, 2)
     upbendf = upbendadjust(Zcomp, Ncomp, irad, l, 3) * upbend(Zcomp, Ncomp, irad, l, 3)
     if ((strengthM1 == 8 .or. strengthM1 == 10) .and. flagM1 .and. Zcomp + Ncomp >= 105) upbendf=0.
-    if (flagE1) then
+    if (flagE1 .and. upbendc /= 0.) then
       e = min(Efs, 20.) + S(Zcomp, Ncomp, k0) 
-      if (e > 1) fstrength = fstrength + upbendc * e / (1. + exp(Egamma - upbende))
+      if (e > 1.) fstrength = fstrength + upbendc * e / (1. + exp(Egamma - upbende))
     endif
 !
 ! Inclusion of an additional low-E upbend of M1 nature
