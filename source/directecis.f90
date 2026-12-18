@@ -204,7 +204,7 @@ subroutine directecis
         Jlevel(2) = jdis(Zix, Nix, i)
         Plevel(2) = cparity(parlev(Zix, Nix, i))
       else
-        if (nlev(Zix, Nix) == 1 .or. (i == 1 .and. jcore(Zix, Nix, i) == 0)) then
+        if (nlev(Zix, Nix) == 1 .or. pcore(Zix, Nix, i) == 0 .or. (i == 1 .and. jcore(Zix, Nix, i) == 0)) then
           Jlevel(2) = 2.
           Plevel(2) = '+'
         else
