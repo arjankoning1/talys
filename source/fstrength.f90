@@ -78,6 +78,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
   integer           :: nen                 ! energy counter
   integer           :: nT                  ! temperature index
   integer           :: nT0                 ! temperature index
+  integer           :: jx                  ! temperature column used for extrapolation
   integer           :: Zcomp               ! proton number index for compound nucleus
   real(sgl)         :: denom               ! help variable
   real(sgl)         :: e                   ! energy
@@ -406,8 +407,10 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
           else
             eb = Eq(numgamqrpa - 1)
             ee = Eq(numgamqrpa)
-            gamb = qrpa(Zcomp,Ncomp)%f(numgamqrpa-1,jt,irad,1)
-            game = qrpa(Zcomp,Ncomp)%f(numgamqrpa,jt,irad,1)
+            jx = jt
+            if (.not. model11 .and. qrpa(Zcomp,Ncomp)%f(numgamqrpa,jt,irad,1) <= 0.) jx = 1
+            gamb = qrpa(Zcomp,Ncomp)%f(numgamqrpa-1,jx,irad,1)
+            game = qrpa(Zcomp,Ncomp)%f(numgamqrpa,jx,irad,1)
             if (gamb > 0. .and. game > 0.) then
               f1 = log10(gamb) + (Egamma - eb) / (ee - eb) * (log10(game) - log10(gamb))
               f2 = 10. **f1
