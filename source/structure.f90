@@ -84,7 +84,8 @@ subroutine structure(Zix, Nix)
     call resonancepar(Zix, Nix)
     call gammapar(Zix, Nix)
   endif
-  if ((Zix + Nix > 0 .and. Zix <= 2 .and. Nix <= 2) .or. flagompall) call omppar(Zix, Nix)
+  if ((Zix + Nix > 0 .and. Zix <= 2 .and. Nix <= 2) .or. flagompall .or. &
+ &  (flagracap .and. Zix == 0 .and. Nix == 0)) call omppar(Zix, Nix)
   if (flagjlm .or. alphaomp >= 3 .and. alphaomp <= 5) call radialtable(Zix, Nix)
   if (alphaomp == 10) call atomki_initgrid(Zix, Nix)
   if (flagomponly .and. .not. flagcomp) return
