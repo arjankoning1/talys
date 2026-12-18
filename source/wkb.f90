@@ -182,17 +182,17 @@ subroutine wkb(Z, A, Zix, Nix, nbar)
         Twkbdir(Zix, Nix, i, 1) = tdir
         if (uexc < Vwell) then
           Twkbtrans(Zix, Nix, i, 1) = 0.
-        else if (uexc > Vtop) then
+        else if (Vtop <= Vwell .or. b1 <= 0. .or. uexc >= Vtop) then
           Twkbtrans(Zix, Nix, i, 1) = 1.
         else
-          Twkbtrans(Zix, Nix, i, 1) = (uexc**2 - Vwell**2) / ( (Vtop**2 - Vwell**2) * exp(-(uexc - Vtop) / b1) )
+          Twkbtrans(Zix, Nix, i, 1) = ((uexc**2 - Vwell**2) / (Vtop**2 - Vwell**2)) * exp((uexc - Vtop) / b1)
         endif
         if (uexc < Vwell2) then
-          Twkbtrans(Zix, Nix, i, 2)=0.
-        else if (uexc > Vtop2) then
+          Twkbtrans(Zix, Nix, i, 2) = 0.
+        else if (Vtop2 <= Vwell2 .or. b2 <= 0. .or. uexc >= Vtop2) then
           Twkbtrans(Zix, Nix, i, 2) = 1.
         else
-          Twkbtrans(Zix, Nix, i, 2) = (uexc**2 - Vwell2**2)/ ( (Vtop2**2 -Vwell2**2) * exp(-(uexc - Vtop2) / b2) )
+          Twkbtrans(Zix, Nix, i, 2) = ((uexc**2 - Vwell2**2) / (Vtop2**2 - Vwell2**2)) * exp((uexc - Vtop2) / b2)
         endif
       else
         Twkbdir(Zix,Nix,i,1)=0.
