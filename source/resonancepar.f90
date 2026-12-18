@@ -84,7 +84,7 @@ subroutine resonancepar(Zix, Nix)
 ! 2. Search for the isotope under consideration and read information
 !
     do
-      read(2, '(4x, 2i4, 8es15.6, i4)', iostat = istat) ia, L, Df, dDf, Sf, dSf, gamgamf, dgamgamf, Rf, dRf, Nrrf
+      read(2, '(4x, 2i4, 8es15.6, 1x, i4)', iostat = istat) ia, L, Df, dDf, Sf, dSf, gamgamf, dgamgamf, Rf, dRf, Nrrf
       if (istat == -1) exit
       if (A == ia) then
         if (L == 0) then
