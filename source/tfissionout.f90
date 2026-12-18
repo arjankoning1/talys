@@ -77,8 +77,8 @@ subroutine tfissionout(Zcomp, Ncomp, nex)
     call write_residual(indent,Z,A,finalnuclide) 
   endif
   un = ''
-  un(4)= 'eV'
-  un(5)= 'eV'
+  un(4)= 'MeV'
+  un(5)= 'MeV'
   un(6)= 'sec'
   un(7)= 'sec'
   un(8)= 'MeV^-1'
