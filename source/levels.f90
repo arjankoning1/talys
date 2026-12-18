@@ -123,8 +123,11 @@ subroutine levels(Zix, Nix)
   jassign(Zix, Nix, 1) = 'J'
   eassign(Zix, Nix, 1) = 'E'
   passign(Zix, Nix, 1) = 'P'
-  branchratio(Zix, Nix, 1, 1) = 1.
-  nbranch(Zix, Nix, 1) = 1
+  if (nbranch(Zix, Nix, 1) == 0) then
+    branchlevel(Zix, Nix, 1, 1) = 0
+    branchratio(Zix, Nix, 1, 1) = 1.
+    nbranch(Zix, Nix, 1) = 1
+  endif
   bassign(Zix, Nix, 1, 0) = 'B'
   conv(Zix, Nix, 1, 0) = 0.
   tau(Zix, Nix, 1) = 0.
