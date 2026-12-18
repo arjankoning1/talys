@@ -299,7 +299,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
           f1 = log10(gamb) + (Tnuc-Eq(nen)) / (Eq(nen+1) - Eq(nen)) * (log10(game) - log10(gamb))
           f1 = 10.**f1
         else
-          f1 = gamb + (Egamma-eb) / (ee-eb)*(game-gamb)
+          f1 = gamb + (Tnuc-Eq(nen)) / (Eq(nen+1) - Eq(nen))*(game-gamb)
         endif
         if (Egamma == Tnuc) then
           fstrength=f1
@@ -335,7 +335,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
             f2 = log10(gamb)+(Ti-Eq(nen)) / (Eq(nen+1)-Eq(nen)) * (log10(game)-log10(gamb))
             f2 = 10.**f2
           else
-            f2 = gamb + (Egamma-eb)/(ee-eb)*(game-gamb)
+            f2 = gamb + (Ti-Eq(nen))/(Eq(nen+1)-Eq(nen))*(game-gamb)
           endif
 !
 ! estimate de-excitation PSF at effective Egamma=Egeff and U=Ti
@@ -353,9 +353,13 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
             f0 = log10(gamb)+(egeff-Eq(nen))/(Eq(nen+1)-Eq(nen))*(log10(game)-log10(gamb))
             f0 = 10.**f0
           else
-            f0 = gamb + (Egamma-eb)/(ee-eb)*(game-gamb)
+            f0 = gamb + (egeff-Eq(nen))/(Eq(nen+1)-Eq(nen))*(game-gamb)
           endif
-          g0 = f0*(1.+(f1/f2-1.)*(1.+exp(-1.))/(1.+exp(-(Egeff-Ti))))
+          if (f2 > 0.) then
+            g0 = f0*(1.+(f1/f2-1.)*(1.+exp(-1.))/(1.+exp(-(Egeff-Ti))))
+          else
+            g0 = f0
+          endif
           if (it == 1) then   
             gb=g0
           else 
