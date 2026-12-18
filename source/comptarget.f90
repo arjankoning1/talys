@@ -404,7 +404,7 @@ subroutine comptarget
 ! Loop over total angular momentum J (J2) of compound nucleus
 !
     do J2 = J2beg, J2end, 2
-      popdecay=0.
+      if (flagpop) popdecay=0.
       partdecay = 0.
       partdecaytot = 0.
       J = J2 / 2
@@ -704,7 +704,7 @@ subroutine comptarget
                   if (flagpop) then
                     xspopnucP(Pprime, Nix, Zix) = xspopnucP(Pprime, Nix, Zix) + sumjl
                     pop(Zix,Nix)%xspopexP(nexout, Pprime) = pop(Zix,Nix)%xspopexP(nexout, Pprime) + sumjl
-                    popdecay(Ir, Pprime, nexout, type) = popdecay(Ir, Pprime, nexout, type) + sumjl
+                    if (flagpop) popdecay(Ir, Pprime, nexout, type) = popdecay(Ir, Pprime, nexout, type) + sumjl
                     partdecay(Pprime, type) = partdecay(Pprime, type) + sumjl
                     partdecaytot(type) = partdecaytot(type) + sumjl
                   endif
