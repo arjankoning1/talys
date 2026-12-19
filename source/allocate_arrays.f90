@@ -26,12 +26,12 @@ subroutine allocate_arrays
   if (phmodel == 2) then
     if (flag2comp) then
       allocate(phexist2(0:numZ,0:numN,0:numexc,0:numexc,0:numexc,0:numexc))
-      allocate(phtable2(0:1, 0:1, 0:numexc, 0:numexc, 0:numexc, 0:numexc, 0:numdens))
+      allocate(phtable2(0:min(numZ,numZph), 0:min(numN,numNph), 0:numexc, 0:numexc, 0:numexc, 0:numexc, 0:numdens))
       phexist2 = .false.
       phtable2 = 0.
     else
       allocate(phexist1(0:numZ,0:numN,0:numexc,0:numexc))
-      allocate(phtable1(0:1, 0:1, 0:numexc, 0:numexc, 0:numdens))
+      allocate(phtable1(0:min(numZ,numZph), 0:min(numN,numNph), 0:numexc, 0:numexc, 0:numdens))
       phexist1 = .false.
       phtable1 = 0.
     endif
