@@ -175,9 +175,9 @@ subroutine deformpar(Zix, Nix)
               irot = irot + 1
               if (irot > maxrot+1) leveltype1 = 'D'
             endif
-            leveltype(Zix, Nix, nex) = leveltype1
             vibband(Zix, Nix, i) = vibband1
             if (colltype(Zix, Nix) == 'R' .and. vibband1 > maxband) leveltype1 = 'D'
+            leveltype(Zix, Nix, nex) = leveltype1
 !
 ! Check that the ground-state band of an even-even nucleus is 0+, 2+, 4+, ... (catches level numbers that are out of date)
 !
