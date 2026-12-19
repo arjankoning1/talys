@@ -109,7 +109,7 @@ subroutine giant
       enddo
       if (sumgauss /= 0.) then
         do nen = ebegin(k0), eend(k0)
-          weight = gauss(nen) / sumgauss
+          weight = gauss(nen) / sumgauss / deltaE(nen)
           xsgrstate(k0, l, i, nen) = weight * xsgrcoll(k0, l, i)
           xsgr(k0, nen) = xsgr(k0, nen) + xsgrstate(k0, l, i, nen)
           if (flagddx) then
