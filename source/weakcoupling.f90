@@ -101,7 +101,7 @@ subroutine weakcoupling(Zix, Nix, type)
 !
   do i = 0, numlev2
     if (i == 0 .and. type == k0) cycle
-    if (leveltype(Zixcore, Nixcore, i) == 'R' .or. leveltype(Zixcore, Nixcore, i) == 'V') cycle
+    if (leveltype(Zix, Nix, i) == 'R' .or. leveltype(Zix, Nix, i) == 'V') cycle
     if (deform(Zixcore, Nixcore, i) /= 0.) then
 !
 ! Determine corresponding energy region in odd nucleus
