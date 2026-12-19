@@ -480,7 +480,7 @@ subroutine multiple
           write(1, '(3x, a8, 4x, es15.6)') parname(type), fisom(type)
         enddo
       endif
-      do type = 0, 6
+      do type = -1, 6
         fisom(type) = fisominit(type)
       enddo
 !
