@@ -72,7 +72,7 @@ subroutine cascade(Zcomp, Ncomp, nex)
     pop(Zcomp,Ncomp)%xspopex(k) = pop(Zcomp,Ncomp)%xspopex(k) + intens
     pop(Zcomp,Ncomp)%xspopex(nex) = pop(Zcomp,Ncomp)%xspopex(nex) - intens
     xspartial(0, nex) = xspartial(0, nex) + intens
-    if (Zcomp <= numZchan .and. Ncomp <= numNchan) mcontrib(0, nex, k) = intens
+    if (Zcomp <= numZchan .and. Ncomp <= numNchan) mcontrib(0, nex, k) = mcontrib(0, nex, k) + intens
 !
 ! ************ Storage of discrete gamma line intensities **************
 !
@@ -83,7 +83,7 @@ subroutine cascade(Zcomp, Ncomp, nex)
         xsgamma = intens
       endif
       xsgamdistot(Zcomp, Ncomp) = xsgamdistot(Zcomp, Ncomp) + xsgamma
-      if (flaggamdis .or. (flagffruns .and. flagspec)) xsgamdis(Zcomp, Ncomp, nex, k) = xsgamma
+      if (flaggamdis .or. (flagffruns .and. flagspec)) xsgamdis(Zcomp, Ncomp, nex, k) = xsgamdis(Zcomp, Ncomp, nex, k) + xsgamma
     endif
   enddo
   return
