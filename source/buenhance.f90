@@ -169,7 +169,11 @@ subroutine buenhance(Z00, N00, BFsum, Ebu)
      enddo
     write(8, 999)Ebu, type, BFenhance(type)
     enddo
-     write(8, *)'                 BFsum=', BFsum, '  for  Z=', Z, ' A=', Z+N, nuc(Z)
+    if (Z >= lbound(nuc, 1) .and. Z <= ubound(nuc, 1)) then
+      write(8, *) '                 BFsum=', BFsum, '  for  Z=', Z, ' A=', Z+N, nuc(Z)
+    else
+      write(8, *) '                 BFsum=', BFsum, '  for  Z=', Z, ' A=', Z+N
+    endif
 !
 999     Format(2x, f8.3, 1x, I3, 3x, f12.5, 3x, f8.3, 1x, f8.3, 1x, f8.3, 1x, f8.3, &
          4x, f8.3, 3x, f8.3, 4x, f8.3, 4x, f8.3, 4x, f8.3, 4x, f8.3)
