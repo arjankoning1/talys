@@ -42,7 +42,7 @@ module A0_talys_mod
   integer, parameter :: numadj=500                           ! maximum number of adjustable parameters
   integer, parameter :: numenadj=1000                        ! maximum number of energies for adjustable parameters
   integer, parameter :: numlev=99                            ! maximum number of discrete levels
-  integer, parameter :: numlevdef=40                         ! maximum number of discrete levels for coupled-channels
+  integer, parameter :: numlevdef=40                         ! maximum number of discrete levels for coupled channels
   integer, parameter :: numisom=10                           ! number of isomers
   integer, parameter :: numresgrid=1000                      ! number of energies on resonance grid
   integer, parameter :: numflux=100                          ! number of integral experiments
@@ -188,7 +188,6 @@ module A0_talys_mod
   character(len=10)  :: date     ! date
   character(len=132) :: bestpath ! alternative directory for best values
   character(len=132) :: bestfile ! file with best parameters
-  character(len=1024):: keywordfile ! file with valid input keywords
   character(len=132) :: nulldev  ! null device
   character(len=132) :: path     ! directory containing files to be read
 !
