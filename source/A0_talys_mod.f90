@@ -188,6 +188,7 @@ module A0_talys_mod
   character(len=10)  :: date     ! date
   character(len=132) :: bestpath ! alternative directory for best values
   character(len=132) :: bestfile ! file with best parameters
+  character(len=1024):: keywordfile ! file with valid input keywords
   character(len=132) :: nulldev  ! null device
   character(len=132) :: path     ! directory containing files to be read
 !
