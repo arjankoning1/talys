@@ -312,7 +312,7 @@ Loop1: do i = 2, ndef(Zix, Nix)
   endif
   type = 2 * Zix + Nix
   betafactor = 0.3
-  do k = 0, numlev
+  do k = 0, min(numlev, numlevdef)
     if (k == 0 .and. type == k0) cycle
     if (colltype(Zix, Nix) /= 'S' .and. leveltype(Zix, Nix, k) == 'V') cycle
     if (colltype(Zix, Nix) == 'A' .and. leveltype(Zix, Nix, k) == 'R') cycle
