@@ -58,7 +58,6 @@ subroutine machine
 ! Structure database
 !
   path = trim(code_dir)//'structure/'
-  keywordfile = trim(path)//'keywords.txt'
 !
 ! The null device is a "black hole" for output that is produced, but not of interest to the user.
 ! Some ECIS output files are written to it.
