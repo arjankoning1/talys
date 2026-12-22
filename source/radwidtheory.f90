@@ -113,7 +113,7 @@ subroutine radwidtheory(Zcomp, Ncomp, E)
     endif
     Exgam(nex) = edis(Zcomp, Ncomp, nex)
   enddo
-  nexgam = 10 * numex
+  nexgam = 10 * (numlevdef + numbins)
   dEx = (Sn - Exgam(NL)) / (nexgam - NL)
   do nex = NL + 1, nexgam
     Exgam(nex) = Exgam(NL) + (nex - NL) * dEx
