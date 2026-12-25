@@ -54,7 +54,6 @@ subroutine gammaout(Zcomp, Ncomp)
 !  Variables for gamma-ray strength functions
 !   kgr           ! constant for gamma - ray strength function
 !   ngr           ! number of GR
-!   nTqrpa        ! number of temperatures for QRPA
 ! Variables for resonance parameters
 !   D0theo        ! mean s - wave resonance spacing
 !   D1theo        ! mean p - wave resonance spacing
