@@ -61,7 +61,6 @@ subroutine gammapar(Zix, Nix)
 !   fqrpa         ! tabulated QRPA strength function
 !   kgr           ! constant for gamma - ray strength functio
 !   ngr           ! number of GR
-!   nTqrpa        ! number of temperatures for QRPA
 !   qrpaexist     ! flag for existence of tabulated QRPA st
 !   Tqrpa         ! temperature for QRPA
 ! Error handling
@@ -91,6 +90,7 @@ subroutine gammapar(Zix, Nix)
   integer           :: Jend             ! help variable
   integer           :: Pend             ! help variable
   integer           :: Nblock           ! help variable
+  integer           :: nTqrpa
   real(sgl)         :: dE               ! delta energy
   real(sgl)         :: denom            ! help variable
   real(sgl)         :: dtemp            ! temperature increment
@@ -126,7 +126,6 @@ subroutine gammapar(Zix, Nix)
 !
 ! GDR parameters from the table can always be overruled by a value given in the input file.
 !
-  nTqrpa = 1
   Z = ZZ(Zix, Nix, 0)
   A = AA(Zix, Nix, 0)
   N = A - Z
@@ -321,6 +320,7 @@ subroutine gammapar(Zix, Nix)
             enddo
           endif
           qrpa(Zix,Nix)%nT(1,1) = nTqrpa
+          qrpa(Zix,Nix)%nE(1,1) = numgamqrpa
           qrpaexist(Zix, Nix, 1, 1) = .true.
           exit
         else
@@ -341,7 +341,9 @@ subroutine gammapar(Zix, Nix)
 !
 ! strengthM1: model for M1 gamma-ray strength function
 !
-  nTqrpa = 1
+  Jend = 0
+  Pend = -1
+  Nblock = 1
   if (strengthM1 <= 2 .or. strengthM1 == 4) then
     if (egr(Zix, Nix, 0, 1, 1) == 0.) egr(Zix, Nix, 0, 1, 1) = 41. * A **( - onethird)
     if (ggr(Zix, Nix, 0, 1, 1) == 0.) ggr(Zix, Nix, 0, 1, 1) = 4.
@@ -487,7 +489,9 @@ subroutine gammapar(Zix, Nix)
             enddo
           endif
           qrpa(Zix,Nix)%nT(0,1) = nTqrpa
+          qrpa(Zix,Nix)%nE(0,1) = numgamqrpa
           qrpaexist(Zix, Nix, 0, 1) = .true.
+          nTqrpa=1
           exit
         else
           do nen = 1, Nblock * (numgamqrpa + 1)
@@ -519,7 +523,6 @@ subroutine gammapar(Zix, Nix)
 !
 ! External strength functions
 !
-  nTqrpa = 1
   do irad = 0, 1
     do l = 1, gammax
       if (Exlfile(Zix, Nix, irad, l)(1:1) /= ' ') then
@@ -556,8 +559,11 @@ subroutine gammapar(Zix, Nix)
           if (nen == numgamqrpa) exit
         enddo
         close (unit = 2)
-        if (nen > 0) qrpaexist(Zix, Nix, irad, l) = .true.
-        qrpa(Zix,Nix)%nT(irad,l) = 1
+        if (nen > 0) then
+          qrpa(Zix,Nix)%nT(irad,l) = 1
+          qrpa(Zix,Nix)%nE(irad,l) = nen
+          qrpaexist(Zix,Nix,irad,l) = .true.
+        endif
       endif
     enddo
   enddo
