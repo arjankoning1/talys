@@ -78,7 +78,6 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
   integer           :: nT0                 ! temperature index
   integer           :: jx                  ! temperature column used for extrapolation
   integer           :: Zcomp               ! proton number index for compound nucleus
-  integer           :: nTqrpa              ! number of temperatures for QRPA
   integer           :: nE0                 ! number of energy points in QRPA table
   real(sgl)         :: denom               ! help variable
   real(sgl)         :: e                   ! energy
@@ -391,8 +390,9 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
             et = Te
           endif
           if (jt > nT0) jt = nT0
-          if (Egamma <= Eq(numgamqrpa)) then
-            call locate(Eq,0,numgamqrpa,Egamma,nen)
+          if (Egamma <= Eq(nE0)) then
+            call locate(Eq,0,nE0,Egamma,nen)
+            nen = max(0,min(nen,nE0-1))
             eb = Eq(nen)
             ee = Eq(nen+1)
 !
