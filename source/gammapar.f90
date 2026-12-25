@@ -5,7 +5,7 @@ subroutine gammapar(Zix, Nix)
 !
 ! Author    : Arjan Koning
 !
-! 2026-09-02: Original code
+! 2026-12-25: Original code
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -317,9 +317,10 @@ subroutine gammapar(Zix, Nix)
             temp = - dtemp
             do it = 1, nTqrpa
               temp = temp + dtemp
-              Tqrpa(it) = temp
+              qrpa(Zix,Nix)%T(it,1,1) = temp
             enddo
           endif
+          qrpa(Zix,Nix)%nT(1,1) = nTqrpa
           qrpaexist(Zix, Nix, 1, 1) = .true.
           exit
         else
@@ -340,6 +341,7 @@ subroutine gammapar(Zix, Nix)
 !
 ! strengthM1: model for M1 gamma-ray strength function
 !
+  nTqrpa = 1
   if (strengthM1 <= 2 .or. strengthM1 == 4) then
     if (egr(Zix, Nix, 0, 1, 1) == 0.) egr(Zix, Nix, 0, 1, 1) = 41. * A **( - onethird)
     if (ggr(Zix, Nix, 0, 1, 1) == 0.) ggr(Zix, Nix, 0, 1, 1) = 4.
@@ -396,7 +398,7 @@ subroutine gammapar(Zix, Nix)
       temp = - dtemp
       do it = 1, nTqrpa
         temp = temp + dtemp
-        Tqrpa(it) = temp
+        qrpa(Zix,Nix)%T(it,0,1) = temp
       enddo
       if (flagstrengthjp .and. Zix <= numZph .and. Nix <= numNph) then
         Jend = 9
@@ -484,6 +486,7 @@ subroutine gammapar(Zix, Nix)
               enddo
             enddo
           endif
+          qrpa(Zix,Nix)%nT(0,1) = nTqrpa
           qrpaexist(Zix, Nix, 0, 1) = .true.
           exit
         else
@@ -516,6 +519,7 @@ subroutine gammapar(Zix, Nix)
 !
 ! External strength functions
 !
+  nTqrpa = 1
   do irad = 0, 1
     do l = 1, gammax
       if (Exlfile(Zix, Nix, irad, l)(1:1) /= ' ') then
@@ -553,7 +557,7 @@ subroutine gammapar(Zix, Nix)
         enddo
         close (unit = 2)
         if (nen > 0) qrpaexist(Zix, Nix, irad, l) = .true.
-        nTqrpa = 1
+        qrpa(Zix,Nix)%nT(irad,l) = 1
       endif
     enddo
   enddo
