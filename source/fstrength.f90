@@ -48,9 +48,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
 !   fqrpa         ! tabulated QRPA strength function
 !   kgr           ! constant for gamma - ray strength function
 !   ngr           ! number of GR
-!   nTqrpa        ! number of temperatures for QRPA
 !   qrpaexist     ! flag for existence of tabulated QRPA strength func.
-!   Tqrpa         ! temperature for QRPA
 ! Variables for level density
 !   delta         ! energy shift
 ! Variables for masses
@@ -80,6 +78,8 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
   integer           :: nT0                 ! temperature index
   integer           :: jx                  ! temperature column used for extrapolation
   integer           :: Zcomp               ! proton number index for compound nucleus
+  integer           :: nTqrpa              ! number of temperatures for QRPA
+  integer           :: nE0                 ! number of energy points in QRPA table
   real(sgl)         :: denom               ! help variable
   real(sgl)         :: e                   ! energy
   real(sgl)         :: eb                  ! help variable
@@ -223,10 +223,11 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
 ! gamb      : tabulated QRPA strength function
 ! game      : tabulated QRPA strength function
 !
-    if ((strength == 3 .or. strength == 4 .or. strength >= 6 .or. Exlfile(Zcomp, Ncomp, 1, 1)(1:1) /= ' ') .and. &
- &    ((qrpaexist(Zcomp, Ncomp, 1, 1) .and. flagE1) .or. (qrpaexist(Zcomp, Ncomp, 0, 1) .and. strengthM1 >= 8 .and. flagM1))) then
-!     Use the current nucleus table; nTqrpa is shared between nuclei and models.
+    if ((flagE1 .and. qrpaexist(Zcomp,Ncomp,1,1) .and. (strength == 3 .or. strength == 4 .or. strength >= 6 .or. &
+ &    Exlfile(Zcomp,Ncomp,1,1)(1:1) /= ' ')) .or. (flagM1 .and. qrpaexist(Zcomp,Ncomp,0,1) .and. &
+      (strengthM1 >= 8 .or. Exlfile(Zcomp,Ncomp,0,1)(1:1) /= ' '))) then
       nT0 = qrpa(Zcomp,Ncomp)%nT(irad,l)
+      nE0 = qrpa(Zcomp,Ncomp)%nE(irad,l)
       if (.not. model11 .and. (irad /= 1 .or. l /= 1)) nT0 = 1
       if (model11) then
         if (Zcomp == 0 .and. Ncomp == 0 .and. flagupbend) then
@@ -265,20 +266,21 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
         itemp = 1
         nT = 1
       endif
-      do nen = 0, numgamqrpa
-        Eq(nen) = qrpa(Zcomp,Ncomp)%e(nen,irad,1)
+      do nen = 0, nE0
+        Eq(nen) = qrpa(Zcomp,Ncomp)%e(nen,irad,l)
       enddo
-      if (Egamma.le.Eq(numgamqrpa)) then
-        call locate(Eq,0,numgamqrpa,Egamma,nen)
+      if (Egamma <= Eq(nE0)) then
+        call locate(Eq,0,nE0,Egamma,nen)
+        nen = max(0,min(nen,nE0-1))
       else
-        nen=numgamqrpa-1
+        nen = nE0 - 1
       endif
-      eb=Eq(nen)
-      ee=Eq(nen+1)
+      eb = Eq(nen)
+      ee = Eq(nen+1)
 !
 ! Special case for the interpolation of strength=11 PSF
 !
-      if (model11 .and. nT0 > 1 .and. nT < nT0 .and. Egamma <= Eq(numgamqrpa)) then
+      if (model11 .and. nT0 > 1 .and. nT < nT0 .and. Egamma <= Eq(nE0)) then
         if (Egamma < Eq(0) .or. Egamma > Tnuc + 0.01) then
           fstrength=0.
           return
@@ -287,7 +289,8 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
 !
 ! Estimate the photoabs PSF at initial excitation energy Tnuc
 !
-        call locate(Eq,0,numgamqrpa,Tnuc,nen)
+        call locate(Eq,0,nE0,Tnuc,nen)
+        nen = max(0,min(nen,nE0-1))
         if (nen == numgamqrpa) nen = numgamqrpa - 1
         if (flagstrengthjp) then
           gamb = qrpa(Zcomp,Ncomp)%fJP(nen,1,irad,J,iP)
@@ -323,7 +326,8 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
 !
 ! estimate the photoabs PSF at bordering excitation energy Ti= Tb and Te 
 !
-          call locate(Eq,0,numgamqrpa,Ti,nen)
+          call locate(Eq,0,nE0,Ti,nen)
+          nen = max(0,min(nen,nE0-1))
           if (nen == numgamqrpa) nen = numgamqrpa-1
           if (flagstrengthjp) then
             gamb = qrpa(Zcomp,Ncomp)%fJP(nen,1,irad,J,iP)
@@ -341,7 +345,8 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
 !
 ! estimate de-excitation PSF at effective Egamma=Egeff and U=Ti
 !
-          call locate(Eq,0,numgamqrpa,egeff,nen)
+          call locate(Eq,0,nE0,egeff,nen)
+          nen = max(0,min(nen,nE0-1))
           if (nen == numgamqrpa) nen=numgamqrpa-1
           if (flagstrengthjp) then
             gamb = qrpa(Zcomp,Ncomp)%fJP(nen,jt,irad,J,iP)
@@ -410,12 +415,12 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
               f2 = gamb+(Egamma-eb)/(ee-eb)*(game-gamb)
             endif
           else
-            eb = Eq(numgamqrpa - 1)
-            ee = Eq(numgamqrpa)
+            eb = Eq(nE0-1)
+            ee = Eq(nE0)
             jx = jt
-            if (.not. model11 .and. qrpa(Zcomp,Ncomp)%f(numgamqrpa,jt,irad,1) <= 0.) jx = 1
-            gamb = qrpa(Zcomp,Ncomp)%f(numgamqrpa-1,jx,irad,1)
-            game = qrpa(Zcomp,Ncomp)%f(numgamqrpa,jx,irad,1)
+            if (.not. model11 .and. qrpa(Zcomp,Ncomp)%f(nE0,jt,irad,l) <= 0.) jx = 1
+            gamb = qrpa(Zcomp,Ncomp)%f(nE0-1,jx,irad,l)
+            game = qrpa(Zcomp,Ncomp)%f(nE0,jx,irad,l)
             if (gamb > 0. .and. game > 0.) then
               f1 = log10(gamb) + (Egamma - eb) / (ee - eb) * (log10(game) - log10(gamb))
               f2 = 10. **f1
