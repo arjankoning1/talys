@@ -184,6 +184,7 @@ subroutine gammapar(Zix, Nix)
  &      ngr(Zix, Nix, irad, l) = 2
     enddo
   enddo
+  nTqrpa=1
   Jend = 0
   Pend = -1
   Nblock = 1
@@ -341,6 +342,7 @@ subroutine gammapar(Zix, Nix)
 !
 ! strengthM1: model for M1 gamma-ray strength function
 !
+  nTqrpa=1
   Jend = 0
   Pend = -1
   Nblock = 1
@@ -394,7 +396,6 @@ subroutine gammapar(Zix, Nix)
       else
         gamfile = trim(path)//'gamma/d1m-intra-m1/'// gamchar
       endif
-      nTqrpa=1
       if (flagupbend) nTqrpa=31
       dtemp = 1.
       temp = - dtemp
@@ -491,7 +492,6 @@ subroutine gammapar(Zix, Nix)
           qrpa(Zix,Nix)%nT(0,1) = nTqrpa
           qrpa(Zix,Nix)%nE(0,1) = numgamqrpa
           qrpaexist(Zix, Nix, 0, 1) = .true.
-          nTqrpa=1
           exit
         else
           do nen = 1, Nblock * (numgamqrpa + 1)
@@ -523,6 +523,7 @@ subroutine gammapar(Zix, Nix)
 !
 ! External strength functions
 !
+  nTqrpa=1
   do irad = 0, 1
     do l = 1, gammax
       if (Exlfile(Zix, Nix, irad, l)(1:1) /= ' ') then
@@ -553,9 +554,7 @@ subroutine gammapar(Zix, Nix)
           endif
           nen = nen + 1
           qrpa(Zix,Nix)%e(nen,irad,l) = ee + et
-          do it = 1, nTqrpa
-            qrpa(Zix,Nix)%f(nen,it,irad,l) = onethird * pi2h2c2 * fe1t * ft
-          enddo
+          qrpa(Zix,Nix)%f(nen,1,irad,l) = onethird * pi2h2c2 * fe1t * ft
           if (nen == numgamqrpa) exit
         enddo
         close (unit = 2)
@@ -576,13 +575,13 @@ subroutine gammapar(Zix, Nix)
         wt = wtable(Zix, Nix, irad, l) * wtableadjust(Zix, Nix, irad, l)
         Emid = 0.
         fmax = 0.
-        do nen = 1, numgamqrpa
+        do nen = 1, qrpa(Zix,Nix)%nE(irad,l)
           if (qrpa(Zix,Nix)%f(nen,1,irad,l) > fmax) then
             fmax = qrpa(Zix,Nix)%f(nen,1,irad,l)
             Emid = qrpa(Zix,Nix)%e(nen,irad,l)
           endif
         enddo
-        do nen = 1, numgamqrpa
+        do nen = 1, qrpa(Zix,Nix)%nE(irad,l)
           Eq = qrpa(Zix,Nix)%e(nen,irad,l)
           dE = Eq - Emid
           qrpa(Zix,Nix)%e(nen,irad,l) = Emid + dE * wt
