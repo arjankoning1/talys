@@ -474,6 +474,8 @@ subroutine strucinitial
       if (allocated(qrpa(Zix,Nix)%e)) deallocate(qrpa(Zix,Nix)%e)
       if (allocated(qrpa(Zix,Nix)%f)) deallocate(qrpa(Zix,Nix)%f)
       if (allocated(qrpa(Zix,Nix)%fJP)) deallocate(qrpa(Zix,Nix)%fJP)
+      qrpa(Zix,Nix)%nT = 0
+      qrpa(Zix,Nix)%T = 0.
     enddo
   enddo
   qrpaexist = .false.
