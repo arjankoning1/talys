@@ -137,7 +137,7 @@ subroutine input_gammapar
         endif
       endif
       if (strengthM1 == 8 .or. strengthM1 == 10) then
-        if (Ainit >= 105) then
+        if (Ainit - Zix - Nix >= 105) then
           upbend(Zix, Nix, 0, 1, 1) = 1.e-8
           upbend(Zix, Nix, 0, 1, 3) = 0.
         else
