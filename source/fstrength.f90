@@ -226,7 +226,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
     if ((strength == 3 .or. strength == 4 .or. strength >= 6 .or. Exlfile(Zcomp, Ncomp, 1, 1)(1:1) /= ' ') .and. &
  &    ((qrpaexist(Zcomp, Ncomp, 1, 1) .and. flagE1) .or. (qrpaexist(Zcomp, Ncomp, 0, 1) .and. strengthM1 >= 8 .and. flagM1))) then
 !     Use the current nucleus table; nTqrpa is shared between nuclei and models.
-      nT0 = size(qrpa(Zcomp,Ncomp)%f,2)
+      nT0 = qrpa(Zcomp,Ncomp)%nT(irad,l)
       if (.not. model11 .and. (irad /= 1 .or. l /= 1)) nT0 = 1
       if (model11) then
         if (Zcomp == 0 .and. Ncomp == 0 .and. flagupbend) then
@@ -246,14 +246,15 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
         if (model11) Tnuc = Efs + S(Zcomp, Ncomp, k0)
         nT = nT0
         do it = 1, nT0
-          if (Tqrpa(it) > Tnuc) then
+          if (qrpa(Zcomp,Ncomp)%T(it,irad,l) > Tnuc) then
             nT = it - 1
             exit
           endif
         enddo
-        Tb = Tqrpa(max(nT,1))
+        nT = max(nT,1)
+        Tb = qrpa(Zcomp,Ncomp)%T(nT,irad,l)
         if (nT < nT0) then
-          Te = Tqrpa(nT + 1)
+          Te = qrpa(Zcomp,Ncomp)%T(nT+1,irad,l)
         else
           Te = Tb
         endif
@@ -496,7 +497,7 @@ function fstrength(Zcomp, Ncomp, Efs, Egamma, irad, l, J, parity)
     upbendc = upbendadjust(Zcomp, Ncomp, irad, l, 1) * upbend(Zcomp, Ncomp, irad, l, 1)
     upbende = upbendadjust(Zcomp, Ncomp, irad, l, 2) * upbend(Zcomp, Ncomp, irad, l, 2)
     upbendf = upbendadjust(Zcomp, Ncomp, irad, l, 3) * upbend(Zcomp, Ncomp, irad, l, 3)
-    if ((strengthM1 == 8 .or. strengthM1 == 10) .and. flagM1 .and. Zcomp + Ncomp >= 105) upbendf=0.
+    if ((strengthM1 == 8 .or. strengthM1 == 10) .and. flagM1 .and. Ainit - Zcomp - Ncomp >= 105) upbendf=0.
     if (flagE1 .and. upbendc /= 0.) then
       e = min(Efs, 20.) + S(Zcomp, Ncomp, k0) 
       if (e > 1.) fstrength = fstrength + upbendc * e / (1. + exp(Egamma - upbende))
