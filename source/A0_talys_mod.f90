@@ -946,6 +946,7 @@ module A0_talys_mod
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
   type qrpa_type
+    integer :: nE(0:1,numgam) = 0
     integer :: nT(0:1,numgam) = 0
     real(sgl) :: T(numTqrpa,0:1,numgam) = 0.
     real(sgl), allocatable :: e(:,:,:) ! energy grid for QRPA strength function
@@ -958,13 +959,11 @@ module A0_talys_mod
   logical, dimension(0:numZ,0:numN,0:1,numgam)                         :: qrpaexist  ! flag for existence of tabulated QRPA PSF
   integer, dimension(0:numpar, 0:numen)                                :: lmax       ! maximal l-value for transmission coefficients
   integer, dimension(0:numZ,0:numN,0:1,numgam)                         :: ngr        ! number of GR
-  integer                                                              :: nTqrpa     ! number of temperatures for QRPA
 ! real(sgl), dimension(0:numZ,0:numN,0:numgamqrpa,0:1,numgam)          :: eqrpa      ! energy grid for QRPA strength function
 ! real(sgl), allocatable                                               :: fqrpa(:,:,:,:,:,:) ! tabulated QRPA strength function
 ! real(sgl), allocatable                                               :: fqrpaJP(:,:,:,:,:,:,:) ! tabulated QRPA strength function
   real(sgl), dimension(250)                                            :: gamkopecky ! rad. width in eV by spline fit of Kopecky
   real(sgl), dimension(numgam)                                         :: kgr        ! constant for gamma-ray strength function
-  real(sgl), dimension(numTqrpa)                                       :: Tqrpa      ! temperature for QRPA
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
 ! Variables for OMP
