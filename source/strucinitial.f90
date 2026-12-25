@@ -140,7 +140,6 @@ subroutine strucinitial
 !   lmax          ! maximal l-value for transmission coefficients
 !   ngr           ! number of GR
 !   qrpaexist     ! flag for existence of tabulated QRPA strength func.
-!   Tqrpa         ! temperature for QRPA
 ! Variables for level density
 !   aldcrit         ! critical level density parameter
 !   Dcrit           ! critical determinant
@@ -479,7 +478,6 @@ subroutine strucinitial
     enddo
   enddo
   qrpaexist = .false.
-  Tqrpa = 0.
   ngr = 1
   do l = 1, numgam
     kgr(l) = pi2h2c2 / (2 * l + 1.)
