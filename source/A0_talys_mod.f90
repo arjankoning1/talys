@@ -7,7 +7,7 @@ module A0_talys_mod
 ! Author    : Arjan Koning
 !
 ! 2025-12-30: Original code
-! 2026-12-09: Current version
+! 2026-12-25: Current version
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
@@ -946,9 +946,11 @@ module A0_talys_mod
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
   type qrpa_type
-    real(sgl), allocatable :: e(:,:,:)       ! energy grid for QRPA strength function
-    real(sgl), allocatable :: f(:,:,:,:)     ! tabulated QRPA strength function
-    real(sgl), allocatable :: fjp(:,:,:,:,:) ! J,P-dependent tabulated QRPA strength function
+    integer :: nT(0:1,numgam) = 0
+    real(sgl) :: T(numTqrpa,0:1,numgam) = 0.
+    real(sgl), allocatable :: e(:,:,:) ! energy grid for QRPA strength function
+    real(sgl), allocatable :: f(:,:,:,:)    ! tabulated QRPA strength function
+    real(sgl), allocatable :: fJP(:,:,:,:,:) ! J,P-dependent tabulated QRPA strength function
   end type qrpa_type
 
   type(qrpa_type), dimension(0:numZ,0:numN) :: qrpa
