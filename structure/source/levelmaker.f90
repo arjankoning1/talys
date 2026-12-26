@@ -393,10 +393,31 @@ subroutine levelmaker
       do ii = 1, nlevR
         if (levelskip(ii)) cycle
         i = i + 1
-        do j = 1, nbranch(1, in, i)
-          branchp(1, in, i, j) = branchpR(ii, j)
-          conv(1, in, i, j) = max(convR(ii, j), 0.)
-          branchlevel(1, in, i, j) = -1
+        j1 = 0
+
+        do j = 1, nbranchR(ii)
+
+          lb = -1
+        
+          do k = 0, i - 1
+            if (level(1, in, k) == branchlevelR(ii, j)) then
+              lb = k
+              exit
+            endif
+          enddo
+
+          if (lb < 0) then
+            write(*, '("Removed branch: Z=", i3, " A=", i3, &
+         &    " level=", i4, " destination=", i4, " BR=", f10.6)') &
+         &    iz, ia, levelR(ii), branchlevelR(ii, j), branchpR(ii, j)
+            cycle
+          endif
+
+          j1 = j1 + 1
+
+          branchlevel(1, in, i, j1) = lb
+          branchp(1, in, i, j1) = branchpR(ii, j)
+          conv(1, in, i, j1) = max(convR(ii, j), 0.)
 
           do k = 0, i - 1
             if (level(1, in, k) == branchlevelR(ii, j)) then
@@ -405,6 +426,7 @@ subroutine levelmaker
             endif
           enddo
         enddo
+        nbranch(1, in, i) = j1
       enddo
     enddo
     close (11)
@@ -645,7 +667,6 @@ subroutine levelmaker
 !
         if (nlev(mode, in) >= 0) levexist(mode) = .true.
         Loop1: do i = 1, nlev(mode, in)
-          levexist(mode) = .true.
           if (nbranch(mode, in, i) == 0) then
             Nbr = 0
 !
