@@ -982,6 +982,7 @@ subroutine checkvalue
       call range_real_error('alimit', alimit(Zix, Nix), 1., 100., default = 0.,  index1 = Z, name1 = 'Z', index2 = A, name2 = 'A')
       call range_real_error('gammald', gammald(Zix, Nix), 0., 1., default = -1.,  index1 = Z, name1 = 'Z', index2 = A, name2 = 'A')
       call range_real_error('risomer', Risomer(Zix, Nix), 0.1, 10., index1 = Z, name1 = 'Z', index2 = A, name2 = 'A')
+      call range_real_error('rspincascade', Rspincascade(Zix, Nix), 0.1, 10., index1 = Z, name1 = 'Z', index2 = A, name2 = 'A')
       do ibar = 0, numbar
         call range_real_error('deltaW', deltaW(Zix, Nix, ibar), -20., 20., default = 0.,  index1 = Z, name1 = 'Z', &
  &        index2 = A, name2 = 'A', index3 = ibar, name3 = 'barrier')
