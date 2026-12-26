@@ -424,8 +424,8 @@ subroutine levelmaker
         if (totbranch == 0.) then
           do j = 1, nbranch(1, in, i)
             branchratio(1, in, i, j) = 1. / nbranch(1, in, i)
+            bassign(1, in, i, j) = 'B'
           enddo
-          bassign(1, in, i, j) = 'B'
         else
           do j = 1, nbranch(1, in, i)
             branchratio(1, in, i, j) = branchp(1, in, i, j) / totbranch
