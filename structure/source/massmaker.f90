@@ -211,14 +211,17 @@ subroutine massmaker
     endif
     N = i
     imin = min(N, 3)
-    write(4, '(i6, f12.6, 3(i8, f12.6))') za(0), ratio(0), (za(j), ratio(j), j = 1, imin)
-    L = N / 3
-    do i = 1, L - 1
-      write(4, '(18x, 3(i8, f12.6))') (za(j), ratio(j), j = 3*i+1, 3*i+3)
+
+    if (ratio(0) > 0.d0) then
+      write(4, '(i6, f12.6, 3(i8, f12.6))') za(0), ratio(0), (za(j), ratio(j), j = 1, imin)
+    else
+      write(4, '(18x, 3(i8, f12.6))') (za(j), ratio(j), j = 1, imin)
+    endif
+    
+    do i = 4, N, 3
+      imin = min(i + 2, N)
+      write(4, '(18x, 3(i8, f12.6))') (za(j), ratio(j), j = i, imin)
     enddo
-    nrest = N - 3 * L
-    if (nrest == 1) write(4, '(18x, i8, f12.6)') za(3*L+1), ratio(3*L+1)
-    if (nrest == 2) write(4, '(18x, 2(i8, f12.6))') za(3 * L + 1), ratio(3 * L + 1), za(3 * L + 2), ratio(3 * L + 2)
   enddo
   close (unit = 4)
   return
