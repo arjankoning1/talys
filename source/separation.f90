@@ -45,11 +45,11 @@ subroutine separation
       do type = 1, 6
         Zr = Zix + parZ(type)
         Nr = Nix + parN(type)
-        if (expmexc(Zix, Nix) /= 0. .and. expmexc(Zr, Nr) /= 0.) then
+        if (expmass(Zix, Nix) > 0. .and. expmass(Zr, Nr) > 0.) then
           S(Zix, Nix, type) = expmexc(Zr, Nr) - expmexc(Zix, Nix) + excmass(type) * amu
           cycle
         endif
-        if (thmexc(Zix, Nix) /= 0. .and. thmexc(Zr, Nr) /= 0.) then
+        if (thmass(Zix, Nix) /= 0. .and. thmass(Zr, Nr) /= 0.) then
           S(Zix, Nix, type) = thmexc(Zr, Nr) - thmexc(Zix, Nix) + excmass(type) * amu
         else
           S(Zix, Nix, type) = dumexc(Zr, Nr) - dumexc(Zix, Nix) + excmass(type) * amu
