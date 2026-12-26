@@ -31,6 +31,7 @@ subroutine levelmaker
   character(len=1)   :: jassign(nummode, 0:numN, 0:numlev)   ! flag for assignment of spin
   character(len=1)   :: Eassign(nummode, 0:numN, 0:numlev)   !
   character(len=1)   :: itmp                                 ! help variable
+  character(len=1)   :: batmp                                ! help variable
   character(len=2)   :: E23                                  !
   character(len=3)   :: Eband(nummode, 0:numN, 0:numlev)     ! help variable
   character(len=3)   :: EbandR(numlev)                       !
@@ -120,6 +121,7 @@ subroutine levelmaker
   real(sgl)          :: jnew                                 !
   real(sgl)          :: jtheo(0:numN, 0:numlevT)             !
   real(sgl)          :: jtmp                                 !
+  real(sgl)          :: brtmp
   real(sgl)          :: spin(0:numlev)                       ! spin of incident particle
   real(sgl)          :: estep                                ! extrapolated level spacing
   real(sgl)          :: tau(nummode, 0:numN, 0:numlev)       ! lifetime of state in seconds
@@ -133,7 +135,6 @@ subroutine levelmaker
 !
 ! ********************* Read discrete levels from file *****************
 !
-  nlevmin = 100
   Nmode = 3
   dir(1) = 'exp/'
   dir(2) = 'hfb/'
@@ -144,6 +145,8 @@ subroutine levelmaker
 ! mode 3: merged
 !
   do iz = 1, numZ
+    nlevmin = 100
+    if (iz <= 8) nlevmin = 0
     write( * , * ) " Z = ", iz
     levexist = .false.
     nbeg = 0
@@ -393,7 +396,9 @@ subroutine levelmaker
         do j = 1, nbranch(1, in, i)
           branchp(1, in, i, j) = branchpR(ii, j)
           conv(1, in, i, j) = max(convR(ii, j), 0.)
-          do k = 0, nlev(1, in)
+          branchlevel(1, in, i, j) = -1
+
+          do k = 0, i - 1
             if (level(1, in, k) == branchlevelR(ii, j)) then
               branchlevel(1, in, i, j) = k
               exit
@@ -638,6 +643,7 @@ subroutine levelmaker
 !
 ! Assign branching ratios
 !
+        if (nlev(mode, in) >= 0) levexist(mode) = .true.
         Loop1: do i = 1, nlev(mode, in)
           levexist(mode) = .true.
           if (nbranch(mode, in, i) == 0) then
@@ -703,20 +709,31 @@ subroutine levelmaker
           endif
         enddo Loop1
 !
-! Sort again (dangerous coding)
+! Sort again
 !
         do i = 1, nlev(mode, in)
           do j1 = 1, nbranch(mode, in, i)
             do j2 = j1 + 1, nbranch(mode, in, i)
-              if (branchlevel(mode, in, i, j1) < branchlevel(mode, in, i, j2)) then
+              if (branchlevel(mode, in, i, j1) < &
+                  branchlevel(mode, in, i, j2)) then
+        
                 brlevtmp = branchlevel(mode, in, i, j1)
+                brtmp = branchratio(mode, in, i, j1)
+                ctmp0 = conv(mode, in, i, j1)
+                batmp = bassign(mode, in, i, j1)
+        
                 branchlevel(mode, in, i, j1) = branchlevel(mode, in, i, j2)
+                branchratio(mode, in, i, j1) = branchratio(mode, in, i, j2)
+                conv(mode, in, i, j1) = conv(mode, in, i, j2)
+                bassign(mode, in, i, j1) = bassign(mode, in, i, j2)
+        
                 branchlevel(mode, in, i, j2) = brlevtmp
+                branchratio(mode, in, i, j2) = brtmp
+                conv(mode, in, i, j2) = ctmp0
+                bassign(mode, in, i, j2) = batmp
+        
               endif
             enddo
-          enddo
-          do j1 = 1, nbranch(mode, in, i)
-            if (branchlevel(mode, in, i, j1) >= i) branchlevel(mode, in, i, j1) = i - 1
           enddo
         enddo
 !
