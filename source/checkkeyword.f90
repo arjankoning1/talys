@@ -6,7 +6,7 @@ subroutine checkkeyword
 ! Author    : Arjan Koning
 !
 ! 2021-12-30: Original code
-! 2026-12-09: Latest version
+! 2026-12-26: Latest version
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -20,7 +20,7 @@ subroutine checkkeyword
 ! *** Declaration of local data
 !
   implicit none
-  integer, parameter :: numkey=453        ! number of keywords
+  integer, parameter :: numkey=454        ! number of keywords
   integer            :: i                 ! counter
   integer            :: j                 ! counter
   character(len=132) :: key               ! keyword
@@ -76,8 +76,8 @@ subroutine checkkeyword
  &  'pshiftadjust', 'pshiftconstant', 'ptable', 'ptableadjust', 'racap', & 
  &  'radialfile', 'radialmodel', 'radiounit', 'rcadjust', 'rclass2mom', 'reaction', 'recoil', 'recoilaverage', 'relativistic', &
  &  'rescuefile', 'reslib', 'resonance', 'rfiseps', 'rgamma', 'rho', 'riplomp', 'riplrisk', 'risomer', 'rmiufiscor', &
- &  'rmiufiscoradjust', 'rnunu', 'rnupi', 'rotational', 'rpevap', 'rpinu', 'rpipi', 'rprime', 'rspincut', 'rspincutff', &
- &  'rspincutpreeq', 'rtransmom', 'rvadjust', 'rvadjustf', 'rvdadjust', &
+ &  'rmiufiscoradjust', 'rnunu', 'rnupi', 'rotational', 'rpevap', 'rpinu', 'rpipi', 'rprime', 'rspincascade', 'rspincut',  &
+ &  'rspincutff', 'rspincutpreeq', 'rtransmom', 'rvadjust', 'rvadjustf', 'rvdadjust', &
  &  'rvdadjustf', 'rvsoadjust', 'rvsoadjustf', 'rwadjust', 'rwadjustf', 'rwdadjust', 'rwdadjustf', 'rwsoadjust', 'rwsoadjustf', &
  &  's2adjust', 'sacs', 'segment', 'sfexp', 'sffactor', 'sfth', 'sgr', 'sgradjust', 'shellmodel', 'skipcn', 'soswitch', 'soukho', &
  &  'source', 'spherical', 'spincutmodel', 'spr', 'spradjust', 'statepot', 'strength', 'strengthjp', 'strengthm1', 'strucpath', &
