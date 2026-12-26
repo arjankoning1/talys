@@ -77,10 +77,10 @@ subroutine thermalmaker
       if (ia == 0) cycle
       in = ia - iz
       thZexist(iz) = 1
-      thexist(iz, in, isoT, isoF) = 1
       if (type == 2) isoF = 0
       if (type == 3) isoF = 1
       if (type == 4) isoF = 2
+      thexist(iz, in, isoT, isoF) = 1
       if (type <= 4) then
         xsng(iz, in, isoT, isoF) = 1000. * xs
         dxsng(iz, in, isoT, isoF) = 1000. * dxs
@@ -100,6 +100,7 @@ subroutine thermalmaker
       Zmax = max(Zmax, iz)
       Nmax = max(Nmax, in)
     enddo
+    close (unit = 22)
   enddo
 !
 ! ****************** Create thermal cross section files ****************
