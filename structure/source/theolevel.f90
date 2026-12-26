@@ -114,12 +114,18 @@ subroutine theolevel(Z, A, Elev, Jlev, Plev, Nlev)
     do J = 0, 29
       Nend = 0.
       do nex = 1, nendens
-        if (ld(nex, J, parity) <= 1.e30) Nend(nex) = Nend(nex - 1) + real(ld(nex, J, parity)) * dE
+        dE = Ex(nex) - Ex(nex - 1)
+        if (dE <= 0.) error stop 'Invalid level density energy grid'
+        Nend(nex) = Nend(nex - 1)
+        if (ld(nex, J, parity) >= 0.d0 .and. ld(nex, J, parity) <= 1.d30) then
+          Nend(nex) = Nend(nex - 1) + real(ld(nex, J, parity), sgl) * dE
+        endif
       enddo
       do lev = 1, 20
         Rlev = real(lev)
+        if (Rlev > Nend(nendens)) exit
         call locate(Nend, 0, nendens, Rlev, nen)
-        if (nen == nendens) cycle
+        if (nen < 0 .or. nen >= nendens) cycle
         Na = Nend(nen)
         Nb = Nend(nen + 1)
         if (Na == Nb) cycle
