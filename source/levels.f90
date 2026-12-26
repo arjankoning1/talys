@@ -383,7 +383,8 @@ subroutine levels(Zix, Nix)
         do j = i+1, nlev2
           do k = 1, nbranch(Zix,Nix,j)
             lbr = branchlevel(Zix,Nix,j,k)
-            if (brexist(lbr)) branchratio(Zix,Nix,j,k) = Risomer(Zix,Nix) * branchratio(Zix,Nix,j,k)
+            if (brexist(lbr) .and. bassign(Zix,Nix,j,k) == 'B') &
+ &            branchratio(Zix,Nix,j,k) = Risomer(Zix,Nix) * branchratio(Zix,Nix,j,k)
           enddo
         enddo
       endif
