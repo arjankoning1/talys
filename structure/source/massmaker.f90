@@ -131,8 +131,6 @@ subroutine massmaker
       enddo
     enddo
   enddo
-  excmass(1, 6, 6) = 0.00001
-  excmass(2, 6, 6) = 0.00001
 !
 ! ****************** Create mass files *********************************
 !
@@ -202,7 +200,14 @@ subroutine massmaker
     enddo
     if (ratio(0) == 0.) then
       in = mainis(iz) - iz
-      ratio(0) = mass(1, iz, in) / neumass
+      if (in >= 0 .and. in <= numN) then
+        if (mass(1, iz, in) > 0.d0) then
+          ratio(0) = mass(1, iz, in) / neumass
+        endif
+      endif
+      if (ratio(0) == 0.) then
+        write(*, '("No reference isotope mass for Z=", i4)') iz
+      endif
     endif
     N = i
     imin = min(N, 3)
