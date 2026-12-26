@@ -53,16 +53,11 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   real(sgl)          :: J1                    !
   real(sgl)          :: Jlev(0:Nlev)          !
   real(sgl)          :: pi                    ! pi
-  real(sgl)          :: sgn(20)               ! +1 for even argument, -1 for odd argument
   real(sgl)          :: sum                   ! help variable
   real(sgl)          :: Tgam                  ! gamma transmission coefficients
 !
 ! *************************** Read PSF *********************************
 !
-  do l = 2, numl, 2
-    sgn(l) = 1.
-    sgn(l - 1) = - 1.
-  enddo
   pi = 3.1415926535
   fgam = 0.
   Egam = 0.
@@ -98,6 +93,7 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
       endif
     enddo
     close(2)
+    if (Nqrpa < 2) cycle
     do k = 0, Nlev - 1
       Egam(k) = Elev(Nlev) - Elev(k)
     
@@ -126,10 +122,12 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   P0 = Plev(Nlev)
   iNbr = 0
   Nbr = 0
+  if (J0 < 0. .or. abs(P0) /= 1) return
 
   do k = 0, Nlev - 1
     J1 = Jlev(k)
     P1 = Plev(k)
+    if (J1 < 0. .or. abs(P1) /= 1) cycle
   
     if (Egam(k) <= 0.) cycle
     if (abs(J1 - J0) > 1.) cycle
