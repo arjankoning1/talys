@@ -71,7 +71,9 @@ subroutine resonancemaker
         if (istat == -1) exit
         if (line(1:1) == '#') cycle
         read(line, *, iostat = istat) iz, ia, Liso, xf, dxf
+        if (istat /= 0) error stop 'Invalid resonance record'
         if (ia == 0) cycle
+        if (Liso /= 0) cycle
         ia = ia + 1
         resZexist(iz) = 1
         in = ia - iz
