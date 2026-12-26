@@ -5,7 +5,7 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
 !
 ! Author    : Arjan Koning
 !
-! 2021-12-30: Original code
+! 2026-12-26: Original code
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 ! *** Use data from other modules
@@ -139,11 +139,26 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
   real(dbl) :: totalrho    ! help variable
   real(dbl) :: Tgamprefix(0:numl + 1, 0:1) ! parity-specific prefix sums of gamma transmission coefficients
   real(dbl) :: Tprefix(0:numl + 1, 0:1) ! parity-specific prefix sums of averaged transmission coefficients
+  logical   :: flagspincascade          ! flag for adjustment of cascade spin distribution
+  real(dbl) :: gammasum                 ! original total gamma width
+  real(dbl) :: gammasumnew              ! adjusted total gamma width
+  real(dbl) :: gammanorm                ! gamma width normalization factor
+  real(dbl) :: cascadeweight(0:numJ)    ! spin-dependent cascade weighting factor
 !
 ! **************************** Initialization **************************
 !
   J = J2 / 2
   denomhf = 0.
+  flagspincascade = Rspincascade(Zcomp, Ncomp) /= 1.
+  if (egaf_applied .and. egafmodel >= 2 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) flagspincascade = .false.
+  gammasum = 0.d0
+  gammasumnew = 0.d0
+  gammanorm = 1.d0
+  if (flagspincascade) then
+    do Ir = 0, numJ
+      cascadeweight(Ir) = real(Rspincascade(Zcomp, Ncomp), dbl)**(Ir - J)
+    enddo
+  endif
 !
 ! ********************* Loop over outgoing channels ********************
 !
@@ -359,6 +374,10 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
               totalrho = rho * total
               enumhf(Ir, Pprime, type, nexout) = totalrho
               denomhf = denomhf + totalrho
+              if (flagspincascade .and. type == 0) then
+                gammasum = gammasum + totalrho
+                gammasumnew = gammasumnew + totalrho * cascadeweight(Ir)
+              endif
             enddo
           enddo
         else
@@ -372,6 +391,8 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
           do Pprime = Pprimebeg, Pprimeend, 2
             do Irspin2 = Irspin2beg, Irspin2end, 2
               Ir = Irspin2 / 2
+              if (flagspincascade .and. type == 0) &
+ &              enumhf(Ir, Pprime, type, nexout) = enumhf(Ir, Pprime, type, nexout) * cascadeweight(Ir) * gammanorm
               factor = real(feed * enumhf(Ir, Pprime, type, nexout))
               pop(Zix,Nix)%xspop(Ir, Pprime, nexout) = pop(Zix,Nix)%xspop(Ir, Pprime, nexout) + factor
               if (flagpop) then
@@ -402,6 +423,13 @@ subroutine compound(Zcomp, Ncomp, nex, J2, parity)
 ! ** Create feeding term for compound nucleus decay in the second loop *
 !
     if (iloop == 1) then
+      if (flagspincascade) then
+        if (gammasumnew > 0.d0) then
+          gammanorm = gammasum / gammasumnew
+        else
+          flagspincascade = .false.
+        endif
+      endif
       if (denomhf /= 0.) then
         feed = (1. - Dmulti(nex)) * pop(Zcomp,Ncomp)%xspop(J, parity, nex) / denomhf
         if (egaf_applied .and. egafmodel >= 2 .and. k0 == 1 .and. Zcomp == 0 .and. Ncomp == 0) &
