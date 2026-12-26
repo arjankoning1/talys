@@ -84,7 +84,6 @@ subroutine theolevel(Z, A, Elev, Jlev, Plev, Nlev)
   inquire (file = denfile, exist = lexist)
   if ( .not. lexist) return
   open (unit = 2, status = 'unknown', file = denfile)
-  dE = 0.25
   nendens = 60
   Ex = 0.
   ld = 0.
