@@ -92,6 +92,7 @@ subroutine input_levels
   allocate(branchratio(0:numZ,0:numN,0:numlev,0:numlev))
   branchratio = 0.
   Risomer = 1.
+  Rspincascade = 1.
   flagpseudores = .false.
   Emaxpseudores = -1.
   pseudoreswidth = 0.3
@@ -267,6 +268,12 @@ subroutine input_levels
       class = 1
       call getvalues(class, word, Zix, Nix, type, ibar, irad, lval, igr, val, ival, cval, flagassign)
       if (flagassign) Risomer(Zix, Nix) = val
+      cycle
+    endif
+    if (key == 'rspincascade') then
+      class = 1
+      call getvalues(class, word, Zix, Nix, type, ibar, irad, lval, igr, val, ival, cval, flagassign)
+      if (flagassign) Rspincascade(Zix, Nix) = val
       cycle
     endif
   enddo
