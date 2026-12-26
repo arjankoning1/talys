@@ -159,6 +159,7 @@ subroutine partable(Zix, Nix)
     write(51, '("gadjust        ", 2i4, f10.5)') Z, A, gadjust(Zix, Nix)
   endif
   write(51, '("Risomer        ", 2i4, f10.5)') Z, A, Risomer(Zix, Nix)
+  write(51, '("Rspincascade   ", 2i4, f10.5)') Z, A, Rspincascade(Zix, Nix)
 !
 ! ************************ Gamma-ray parameters ************************
 !
