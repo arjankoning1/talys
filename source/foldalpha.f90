@@ -195,7 +195,7 @@ subroutine foldalpha(Zix, Nix, E)
 !
 !--------------------------------------------------------------------------------------------------
 !
-  if (expmexc(Zix - 2, Nix - 2) /= 0..and.expmexc(Zix + 2, Nix + 2) /= 0.) then
+  if (expmass(Zix - 2, Nix - 2) > 0. .and. expmass(Zix + 2, Nix + 2) > 0.) then
     am1 = expmexc(Zix + 2, Nix + 2)
     am2 = expmexc(Zix - 2, Nix - 2)
   else
