@@ -21,7 +21,7 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   character(len=80)  :: psffile               !
   character(len=80)  :: string                ! line with parameter value
   integer            :: A                     ! mass number of target nucleus
-  integer            :: brl(0:numpsf)         !
+  integer            :: brl(0:numlev)
   integer            :: brltmp                !
   integer            :: ia                    ! mass number from abundance table
   integer            :: iNbr                  !
@@ -37,17 +37,17 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   integer            :: P1                    !
   integer            :: Plev(0:Nlev)          !
   integer            :: Z                     ! charge number of target nucleus
-  real(sgl)          :: br(0:numpsf)          ! branching ratio multiplied by initial flux
+  real(sgl)          :: br(0:numlev)      ! branching ratio multiplied by initial flux
   real(sgl)          :: brtmp                 ! help variable
   real(sgl)          :: E1                    ! incident energy for MF1 (in ENDF-6 format)
   real(sgl)          :: E2                    ! incident energy for MF2
-  real(sgl)          :: Egam(0:numpsf)        ! gamma energy
   real(sgl)          :: Elev(0:Nlev)          ! excitation energy in the target nucleus
   real(sgl)          :: Epsf(0:numpsf)        !
+  real(sgl)          :: Egam(0:numlev)      ! gamma energy
+  real(sgl)          :: fgam(0:1, 0:numlev)
   real(sgl)          :: f1                    ! help variable
   real(sgl)          :: f2                    ! help variable
   real(sgl)          :: fg                    !
-  real(sgl)          :: fgam(0:1, 0:numpsf)   !
   real(sgl)          :: fqrpa(0:numpsf)       ! tabulated QRPA strength function
   real(sgl)          :: J0                    !
   real(sgl)          :: J1                    !
@@ -65,6 +65,7 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   enddo
   pi = 3.1415926535
   fgam = 0.
+  Egam = 0.
   do irad = 0, 1
     psfchar = trim(nuc(Z))//'.psf'
     if (irad == 0) then
@@ -87,26 +88,35 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
         read(2, '()')
         nen = 1
         do
+          if (nen > numpsf) exit
           read(2, * , iostat = istat) Epsf(nen), fqrpa(nen)
           if (istat /= 0) exit
           nen = nen + 1
         enddo
-        Nqrpa = nen
+        Nqrpa = nen - 1
         exit
       endif
     enddo
     close(2)
-    if (Nqrpa == 0) cycle
-    Egam = 0.
     do k = 0, Nlev - 1
       Egam(k) = Elev(Nlev) - Elev(k)
+    
+      if (Egam(k) <= 0.) cycle
+      if (Egam(k) > Epsf(Nqrpa)) cycle
+    
       call locate(Epsf, 0, Nqrpa, Egam(k), nen)
+      nen = max(0, min(nen, Nqrpa - 1))
+    
       E1 = Epsf(nen)
       E2 = Epsf(nen + 1)
       f1 = fqrpa(nen)
       f2 = fqrpa(nen + 1)
+    
+      if (E2 <= E1) error stop 'Invalid PSF energy grid'
+    
       call pol1(E1, E2, f1, f2, Egam(k), fg)
-      fgam(irad, k) = fg
+    
+      fgam(irad, k) = max(0., fg)
     enddo
   enddo
 !
@@ -116,23 +126,25 @@ subroutine theobranch(Z, A, Nlev, Elev, Jlev, Plev, Nbr, brl, br)
   P0 = Plev(Nlev)
   iNbr = 0
   Nbr = 0
-  do l = 1, numl - 1
-    do irad = 1, 0, - 1
-      do k = 0, Nlev - 1
-        J1 = Jlev(k)
-        P1 = Plev(k)
-        if (abs(J1 - J0) == l) then
-          if (irad == 1 .and. P0 /= P1 * sgn(l)) cycle
-          if (irad == 0 .and. P0 /= P1 * sgn(l + 1)) cycle
-          if (fgam(irad, k) > 0.) then
-            Tgam = 2. * pi * fgam(irad, k) * (Egam(k) * (2 * l + 1))
-            iNbr = iNbr + 1
-            br(iNbr) = Tgam * (8.e-4 **(l - 1))
-            brl(iNbr) = k
-          endif
-        endif
-      enddo
-    enddo
+
+  do k = 0, Nlev - 1
+    J1 = Jlev(k)
+    P1 = Plev(k)
+  
+    if (Egam(k) <= 0.) cycle
+    if (abs(J1 - J0) > 1.) cycle
+    if (J1 + J0 < 1.) cycle
+  
+    irad = 0
+    if (P0 /= P1) irad = 1
+  
+    if (fgam(irad, k) <= 0.) cycle
+  
+    Tgam = 2. * pi * fgam(irad, k) * Egam(k)**3
+  
+    iNbr = iNbr + 1
+    br(iNbr) = Tgam
+    brl(iNbr) = k
   enddo
 !
 ! Only include the Nbrmax largest transitions
