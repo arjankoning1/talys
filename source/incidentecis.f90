@@ -151,6 +151,7 @@ subroutine incidentecis
   logical            :: vibrational    ! flag for vibrational input
   character(len=132) :: inelfile       ! file for inelastic scattering cross sections
   character(len=132) :: outfile        ! output file
+  character(len=13)  :: potfile        ! output file
   integer            :: i              ! counter
   integer            :: A              ! mass number of target nucleus
   integer            :: Z              ! charge number of target nucleus
@@ -368,7 +369,12 @@ subroutine incidentecis
   else
     outfile = nulldev
   endif
-  call ecist('ecisinc.inp  ',outfile,'ecis.inccs   ',inelfile,'ecis.inctr   ','ecis.incang  ','ecis.incleg  ','ecis.pot     ')
+  if (flagoutomp) then
+    potfile = 'ecis.pot'
+  else
+    potfile = 'null'
+  endif
+  call ecist('ecisinc.inp  ',outfile,'ecis.inccs   ',inelfile,'ecis.inctr   ','ecis.incang  ','ecis.incleg  ',potfile)
   open (unit = 9, file = 'ecisinc.inp', status = 'unknown')
   close (unit = 9, status = ecisstatus)
   return
