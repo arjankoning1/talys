@@ -7,7 +7,7 @@ module A0_talys_mod
 ! Author    : Arjan Koning
 !
 ! 2025-12-30: Original code
-! 2026-12-25: Current version
+! 2026-12-26: Current version
 !-----------------------------------------------------------------------------------------------------------------------------------
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
@@ -389,6 +389,7 @@ module A0_talys_mod
   real(sgl), dimension(0:numZ,0:numN,0:numbar)   :: ptable            ! constant to adjust tabulated level densities
   real(sgl), dimension(0:numZ,0:numN,0:numbar)   :: ptableadjust      ! adjustable correction to adjust tabulated level densities
   real(sgl), dimension(0:numZ,0:numN,0:numbar)   :: Rclass2mom        ! norm. constant for moment of inertia for class 2 states
+  real(sgl), dimension(0:numZ,0:numN)            :: Rspincascade
   real(sgl), dimension(0:numZ,0:numN)            :: Risomer           ! adjustable correction to level branching ratios
   real(sgl)                                      :: Rspincut          ! adjustable constant (global) for spin cutoff factor
   real(sgl), dimension(0:numZ,0:numN,0:numbar)   :: Rtransmom         ! norm. constant for moment of inertia for transition states
