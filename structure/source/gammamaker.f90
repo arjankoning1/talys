@@ -109,6 +109,8 @@ subroutine gammamaker
   do
     read(32, '(i4, i5, a1, 7x, 60x, e12.4, 60x, e12.4)', iostat = istat) iz, ia, isosym, xs, dxs
     if (istat == -1) exit
+    if (istat /= 0) error stop 'Invalid KADoNiS record'
+    if (isosym /= ' ') cycle
     gamZexist(iz) = 1
     in = ia - iz
     macs(iz, in) = xs
