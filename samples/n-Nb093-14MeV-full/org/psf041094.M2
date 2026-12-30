@@ -1,8 +1,8 @@
 # header: 
 #   title: Nb94 M2 photon strength function
-#   source: TALYS-2.26
+#   source: TALYS-2.3
 #   user: Arjan Koning
-#   date: 2026-12-26
+#   date: 2026-12-30
 #   format: YANDF-0.4
 # residual: 
 #   Z: 41
