@@ -61,7 +61,7 @@ subroutine input_basicpar
   isomer = 1.
   Lisoinp = -1
   outtype = ' '
-  source = 'TALYS-2.26'
+  source = 'TALYS-2.3'
   oformat = 'YANDF-0.4'
   flagfit = .false.
 !
